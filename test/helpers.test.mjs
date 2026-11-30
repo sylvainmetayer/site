@@ -6,6 +6,7 @@ import { mastodonAccount } from '../src/11ty/fediverse.js';
 import markdown from '../src/utils/markdown.js';
 import check from '../src/11ty/front-matter.js';
 import { concerts } from '../src/11ty/concerts.js';
+import { playlistVideos } from '../src/11ty/playlist.js';
 import { JSDOM } from 'jsdom';
 import { videoLength } from '../src/11ty/shortcodes/youtube.js';
 import { markAbbreviations } from '../src/transforms/abbreviations.js';
@@ -148,4 +149,14 @@ test('blogroll: feeds of an OPML, sorted, web links only', async () => {
     { title: 'Zed', url: 'https://z.example/', feed: 'https://z.example/feed?a=1&b=2' },
   ]);
   assert.deepEqual(blogroll(''), []);
+});
+
+test('playlistVideos: only the videos no session links to, newest first', () => {
+  const entry = (id, title, date) => `<entry><yt:videoId>${id}</yt:videoId><title>${title}</title><published>${date}T10:00:00+00:00</published></entry>`;
+  const xml = `<feed><title>Talks</title>${entry('aaaaaaaaaaa', 'Known', '2024-01-01')}${entry('bbbbbbbbbbb', 'Old &amp; new', '2023-05-02')}${entry('ccccccccccc', 'Latest', '2025-03-04')}</feed>`;
+  const talks = [{ sessions: [{ video: 'https://www.youtube.com/watch?v=aaaaaaaaaaa&list=PL1' }, { slides: 'https://example.org' }] }];
+  assert.deepEqual(playlistVideos(xml, talks), [
+    { title: 'Latest', date: '2025-03-04', url: 'https://www.youtube.com/watch?v=ccccccccccc' },
+    { title: 'Old & new', date: '2023-05-02', url: 'https://www.youtube.com/watch?v=bbbbbbbbbbb' },
+  ]);
 });

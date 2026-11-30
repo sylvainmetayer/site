@@ -155,6 +155,7 @@ export default {
     'talks.video': 'vidéo',
     'talks.inFrench': '',
     'talks.recaps': 'Retours de conférence',
+    'talks.otherVideos': 'Autres vidéos',
     'talks.slidesAndReplays': 'Slides et replays',
 
     'cv.desc': 'Parcours de Sylvain MÉTAYER : expériences, talks, formations, certifications et compétences.',
@@ -336,6 +337,7 @@ export default {
     'talks.video': 'video',
     'talks.inFrench': 'in French',
     'talks.recaps': 'Conference recaps',
+    'talks.otherVideos': 'Other videos',
     'talks.slidesAndReplays': 'Slides and recordings',
 
     'cv.desc': 'Career of Sylvain MÉTAYER: experience, talks, education, certifications and skills.',
