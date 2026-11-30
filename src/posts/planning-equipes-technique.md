@@ -18,7 +18,7 @@ metaDesc: "Retour d'expérience sur Planning Équipes (Quarkus, Timefold, Angula
 
 Cet article est la suite technique de [la présentation de Planning Équipes](/article/planning-equipes/), l'outil qui place animateurs et bénévoles sur les stands d'un événement. Il s'adresse aux développeurs.
 
-La quasi-totalité du code de ce projet a été écrite par des agents de code, et je n'ai pas l'intention de faire comme si c'était moi qui avais tout tapé. 😅 Je voudrais plutôt raconter ici ce que ça change dans la façon de travailler, avec ce que j'ai décidé, ce que j'ai délégué, ce qui a dérapé, et ce que je ne maîtrise pas (encore).
+La quasi-totalité du code de ce projet a été écrite par des agents de code. Je voudrais raconter ici ce que ça change dans la façon de travailler, avec ce que j'ai décidé, ce que j'ai délégué, ce qui a dérapé, et ce que je ne maîtrise pas (encore).
 
 ## Le problème, et pourquoi un solveur
 
@@ -35,13 +35,6 @@ Le modèle est un classique du _shift rostering_ : des animateurs, des stands, d
 - **soft** : une préférence, qui départage deux plannings valides.
 
 Il y en a 39 aujourd'hui. L'écran « Règles du planning » les affiche toutes, et [la documentation](https://planning.sylvain.dev/docs/comprendre/pourquoi-ces-regles/) explique pourquoi elles existent.
-
-![Écran Règles du planning : les obligations légales en lecture seule, avec leurs articles du Code du travail et leurs seuils, puis la politique de l'organisation où chaque règle reçoit un niveau (obligatoire, forte, normale, légère)](/images/planning-equipes/regles.webp "Les règles côté interface : la loi ne se règle pas, la politique de l'organisation se dose.")
-
-Pour donner une idée, voici deux choix de modélisation :
-
-- **Le statut de mineur n'est jamais stocké.** Il se déduit de la date de naissance, à la date du créneau. Trois régimes légaux en dépendent, et un booléen finirait par se désynchroniser.
-- **Une pause est un trou dans la grille, ou un relais.** Soit la personne n'a rien pendant la durée de la pause, soit un collègue du même stand tient sa place.
 
 Le tout tient dans [un seul service](https://planning.sylvain.dev/docs/comprendre/vue-d-ensemble/) : un Quarkus (Java 25) qui embarque le solveur dans la même JVM, sert l'interface Angular déjà compilée et parle à PostgreSQL. Il n'y a donc pas de micro-service, avec pour contrepartie qu'un seul calcul tourne à la fois (les autres attendent dans une file).
 
@@ -66,7 +59,7 @@ Ce que j'ai délégué, c'est l'écriture du code, des tests et d'une bonne part
 
 Au début, la base ne contenait qu'un seul référentiel. Préparer l'édition suivante revenait donc à écraser la précédente. Avec la décision retenue ([ADR 0001](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0001-cloisonnement-par-edition.md)), toutes les tables métier portent un `edition_id`, avec une clé primaire composite `(edition_id, id)`, et le client désigne son édition par un en-tête `X-Edition-Id` à chaque requête. Deux onglets peuvent ainsi travailler sur deux éditions différentes.
 
-Ça paraît simple, et pourtant un bug est passé, avant même la première version publique. Cocher une option sur une catégorie de jeu dans une édition l'effaçait en silence dans toutes les autres. Une requête `UPDATE` avait contourné l'outil qui pose le prédicat d'édition, et le prédicat était parti avec. Le bug a tenu deux versions avant d'être vu. 🥲
+Ça paraît simple, et pourtant un bug est passé, avant même la première version publique. Cocher une option sur une catégorie de jeu dans une édition l'effaçait en silence dans toutes les autres. Une requête `UPDATE` avait contourné l'outil qui pose le prédicat d'édition, et le prédicat était parti avec. Le bug a tenu deux versions avant d'être vu.
 
 Relire plus attentivement n'aurait pas suffi. Depuis, un test ([`IsolationEditionStructurelleTest`](https://github.com/sylvainmetayer/planning-equipes/blob/main/src/test/java/dev/sylvain/planning/service/IsolationEditionStructurelleTest.java)) lit le SQL de tout le backend et échoue sur toute requête qui vise une table métier sans ce prédicat. Et s'il tombe sur du SQL qu'il ne sait pas lire, il échoue aussi.
 
@@ -90,10 +83,11 @@ Les données viennent d'un dump que l'hôte restaure toutes les trente minutes. 
 
 Côté hébergement, je suis parti du principe qu'une démo publique est un service hostile par défaut.
 
-- **Un serveur à part**, séparé de la production. Une vague de visiteurs ne peut rien prendre à une instance réelle.
-- **Des sorties réseau filtrées** sur l'hôte. Même compromise, l'application ne peut ni envoyer de courrier ni joindre un réseau privé. Ça fait une seconde barrière, en plus du mode démo.
-- **Un test de charge avant d'ouvrir.** Il a montré que l'application tombait sous une vague de visiteurs. Plutôt que de grossir le serveur, j'ai mis un plafond de requêtes simultanées devant elle, et une page « démo saturée » au-delà.
-- **Une base recréée à chaque fois.** À chaque remise à zéro, la base repart du dump, puis l'application est préchauffée pour que le premier visiteur n'attende pas. Il n'y a pas de sauvegarde, et c'est voulu, puisque tout est fictif et que tout revient dans la demi-heure.
+La démo a donc son propre serveur, séparé de la production, pour qu'une vague de visiteurs ne puisse rien prendre à une instance réelle. Les sorties réseau y sont filtrées sur l'hôte, ce qui fait une seconde barrière en plus du mode démo : même compromise, l'application ne peut ni envoyer de courrier ni joindre un réseau privé.
+
+Avant d'ouvrir, j'ai aussi fait un test de charge, qui a montré que l'application tombait sous une vague de visiteurs. Plutôt que de grossir le serveur, j'ai mis devant elle un plafond de requêtes simultanées, avec une page « démo saturée » au-delà.
+
+Enfin, à chaque remise à zéro, la base est recréée à partir du dump, puis l'application est préchauffée pour que le premier visiteur n'attende pas. Il n'y a pas de sauvegarde, et c'est voulu, puisque tout est fictif et que tout revient dans la demi-heure.
 
 > **Mon rôle :** le mode démo de l'application vient de l'agent, je l'ai relu. L'hébergement, ce sont mes décisions.
 
@@ -109,7 +103,7 @@ Aujourd'hui, 1 405 tests tournent sans conteneur en une minute trente, et des te
 
 ## Ce que je ne maîtrise pas (encore)
 
-Autant l'écrire moi-même. 😄
+Autant l'écrire moi-même.
 
 - **L'intérieur du second moteur de recherche.** Je trouvais le calcul trop lent, et j'ai demandé à creuser. L'agent a proposé, puis écrit, une recherche locale à la main ([ADR 0087](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0087-un-second-moteur-de-recherche-arbitre-par-timefold.md)), bien plus rapide parce qu'un déplacement ne relit que les deux personnes concernées. De mon côté, j'ai exigé un filet. Timefold note à nouveau le plan final, et si les deux scores diffèrent, le calcul échoue. Un test compare aussi les deux moteurs, règle par règle. Je sais expliquer pourquoi ce moteur existe et ce qui le rend sûr, mais je ne saurais pas réécrire sa recherche de tête.
 - **Angular.** J'en ai déjà fait, sans en être un expert. Je m'appuie sur le lint, les tests de bout en bout et un agent relecteur dédié.
@@ -122,7 +116,7 @@ Il y a aussi des pans que je ne détaille pas ici faute de pouvoir les défendre
 
 - **Poser les garde-fous plus tôt.** Les tests structurels, le lint et les contrats JSON sont tous arrivés après un bug. Sur un prochain projet, je les mettrais en place dès le début.
 - **Écrire les décisions dès le début.** Les neuf premières ont été consignées après coup, cinq semaines après le premier commit.
-- **Le montrer plus tôt.** J'ai beaucoup construit avant de le mettre dans les mains de celui qui s'en servira. Typiquement, les premières versions du solveur étaient beaucoup trop souples, et arrivaient à résoudre le problème avec moitié moins de personnes, mais en oubliant des contraintes essentielles. 😅 C'est le fait de cadrer avec l'utilisateur qui a permis de lever ces doutes et de rectifier le tir, avec des scénarios adaptés.
+- **Le montrer plus tôt.** J'ai beaucoup construit avant de le mettre dans les mains de celui qui s'en servira. Typiquement, les premières versions du solveur étaient beaucoup trop souples, et arrivaient à résoudre le problème avec moitié moins de personnes, mais en oubliant des contraintes essentielles. C'est le fait de cadrer avec l'utilisateur qui a permis de lever ces doutes et de rectifier le tir, avec des scénarios adaptés.
 
 À l'inverse, je repartirais sans hésiter sur un solveur, sur un journal de décisions, et sur des agents spécialisés qui relisent chaque changement avant moi.
 
