@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { wrap } from '../src/11ty/og-image.js';
 import { mastodonAccount } from '../src/11ty/fediverse.js';
+import { pangolinHeaders } from '../src/11ty/pangolin.js';
 import markdown from '../src/utils/markdown.js';
 import check from '../src/11ty/front-matter.js';
 import { concerts } from '../src/11ty/concerts.js';
@@ -114,6 +115,11 @@ test('freshrss: OPML kept, anything else dropped without logging the URL', async
   assert.equal(await freshrss(), '');
   assert.deepEqual(warnings, ['[freshrss] not an OPML document', '[freshrss] HTTP 401']);
   for (const name of ['FRESHRSS_OPML_URL', 'FRESHRSS_ACCESS_TOKEN_ID', 'FRESHRSS_ACCESS_TOKEN']) delete process.env[name];
+});
+
+test('pangolinHeaders: the access token of one resource, or nothing', () => {
+  assert.deepEqual(pangolinHeaders('TREK', { TREK_ACCESS_TOKEN_ID: '7', TREK_ACCESS_TOKEN: 'secret' }), { 'P-Access-Token-Id': '7', 'P-Access-Token': 'secret' });
+  assert.deepEqual(pangolinHeaders('TREK', { TREK_ACCESS_TOKEN_ID: '7' }), {});
 });
 
 test('concerts: one show per day and city, newest first, headliner first, tapes not counted', () => {

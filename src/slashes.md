@@ -49,6 +49,9 @@ Les [slash pages](https://slashpages.net/) de ce site : des pages à l'adresse c
 {% endif -%}
 - [/uses](/uses/) : le matériel et les logiciels que j'utilise.
 - [/verify](/verify/) : mes comptes en ligne, et comment les vérifier.
+{% if trek -%}
+- [/voyages](/voyages/) : mes voyages en chiffres.
+{% endif -%}
 - [/where](/where/) : où je suis.
 - [/why](/why/) : pourquoi ce site existe.
 
