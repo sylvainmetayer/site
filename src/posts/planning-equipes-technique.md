@@ -1,6 +1,6 @@
 ---
-title: "Planning Équipes sous le capot : du tableur au solveur"
-metaTitle: "Planning Équipes : Timefold, Quarkus et choix techniques · Sylvain"
+title: "Planning Équipes sous le capot : ce que j'ai décidé, ce que j'ai délégué"
+metaTitle: "Planning Équipes : Quarkus, Timefold et agents de code · Sylvain"
 date: "2026-11-24"
 draft: true
 tags:
@@ -10,122 +10,120 @@ tags:
   - timefold
   - angular
   - ia
-excerpt: "Comment on transforme les règles d'un planning d'événement en contraintes pour un solveur, pourquoi j'ai fini par écrire un second moteur de recherche, et quatre décisions d'architecture."
-metaDesc: "Planning Équipes côté technique : contraintes Timefold, second moteur de recherche, cloisonnement par édition, passé figé, démo publique et développement avec l'IA."
+excerpt: "Planning Équipes est écrit avec des agents de code. Voici ce que j'ai décidé, ce que j'ai délégué, les garde-fous qui tiennent l'ensemble, et ce que je ne maîtrise pas encore."
+metaDesc: "Retour d'expérience sur Planning Équipes (Quarkus, Timefold, Angular), écrit avec des agents de code : mes décisions, les garde-fous, et ce que je ne maîtrise pas encore."
 ---
 
 [Sources (GitHub)](https://github.com/sylvainmetayer/planning-equipes) [Documentation](https://planning.sylvain.dev/docs/) [Essayer la démo](https://planning.sylvain.dev/demo/)
 
-Cet article est la suite technique de [la présentation de Planning Équipes](/article/planning-equipes/), l'outil qui place animateurs et bénévoles sur les stands d'un événement. Il s'adresse aux développeurs. Si c'est le produit qui vous intéresse, l'autre article vous conviendra mieux.
+Cet article est la suite technique de [la présentation de Planning Équipes](/article/planning-equipes/), l'outil qui place animateurs et bénévoles sur les stands d'un événement. Il s'adresse aux développeurs.
 
-Petit rappel du point de départ : un tableur Excel très optimisé, qui demandait plusieurs dizaines d'heures de mise à jour à chaque édition d'un festival, et qui cassait au moindre changement de dernière minute. Je voulais déclarer les règles une fois, et laisser un programme chercher le planning.
+Autant le dire tout de suite : la quasi-totalité du code de ce projet a été écrite par des agents de code, et je n'ai pas l'intention de faire comme si c'était moi qui avais tout tapé. 😅 Ce que je veux raconter ici, c'est ce que ça change au travail : ce que j'ai décidé, ce que j'ai délégué, ce qui a dérapé, et ce que je ne maîtrise pas (encore).
 
-## Du tableur au solveur
+## Le problème, et pourquoi un solveur
+
+Le point de départ est un tableur Excel très optimisé, qui demandait des dizaines d'heures de mise à jour à chaque édition d'un festival, et qui cassait au moindre changement de dernière minute.
 
 Dans un tableur, une règle est une formule rangée quelque part, et le planning est un état qu'on corrige à la main. Avec un solveur, on fait l'inverse : on décrit le problème et ses règles, et on le laisse chercher une solution.
 
-J'ai utilisé [Timefold Solver](https://timefold.ai/), avec un modèle classique de _shift rostering_ : des animateurs, des stands, des créneaux, et des places à pourvoir ([`PosteAffectation`](https://github.com/sylvainmetayer/planning-equipes/blob/main/src/main/java/dev/sylvain/planning/domain/PosteAffectation.java), une instance par place) dont il faut trouver le titulaire. Les classes du domaine gardent leur nom français, celui du métier.
+Ce choix-là vient de moi. J'avais déjà travaillé avec [OptaPlanner](https://www.optaplanner.org/) au boulot, sur un projet de gestion d'espace. En cherchant où en était le projet, je suis tombé sur son successeur, [Timefold](https://timefold.ai/), et ça m'a semblé une bonne idée. Java et Quarkus ont suivi : **[à compléter : c'est aussi ton terrain au quotidien ? le dire, c'est ce qui te permet de relire]**.
 
-Les règles sont des contraintes, rangées sur les trois niveaux du `HardMediumSoftScore` de Timefold :
+Le modèle est un classique du _shift rostering_ : des animateurs, des stands, des créneaux, et des places à pourvoir ([`PosteAffectation`](https://github.com/sylvainmetayer/planning-equipes/blob/main/src/main/java/dev/sylvain/planning/domain/PosteAffectation.java), une instance par place) dont il faut trouver le titulaire. Les règles sont rangées sur trois niveaux :
 
 - **dur** : bloquant. Le cadre légal en fait partie ;
 - **medium** : fortement pénalisé, et signalé à l'organisateur ;
 - **soft** : une préférence, qui départage deux plannings valides.
 
-Le catalogue ([`ConstraintCatalog`](https://github.com/sylvainmetayer/planning-equipes/blob/main/src/main/java/dev/sylvain/planning/solver/ConstraintCatalog.java)) compte aujourd'hui 39 règles, toutes listées dans [la documentation](https://planning.sylvain.dev/docs/comprendre/pourquoi-ces-regles/). Une consigne du dépôt ne se discute pas : on ne reclasse jamais une règle dure en medium ou en soft sans validation explicite, surtout si elle touche aux mineurs.
+Il y en a 39 aujourd'hui, toutes listées dans [la documentation](https://planning.sylvain.dev/docs/comprendre/pourquoi-ces-regles/).
 
 ![Écran Règles du planning : les obligations légales en lecture seule, avec leurs articles du Code du travail et leurs seuils, puis la politique de l'organisation où chaque règle reçoit un niveau (obligatoire, forte, normale, légère)](/images/planning-equipes/regles.webp "Les règles côté interface : la loi ne se règle pas, la politique de l'organisation se dose.")
 
-Deux choix de modélisation me paraissent importants :
+Deux choix de modélisation, pour donner une idée :
 
 - **Le statut de mineur n'est jamais stocké.** Il se déduit de la date de naissance, à la date du créneau. Trois régimes légaux en dépendent, et un booléen finirait par se désynchroniser.
-- **Une pause est un trou dans la grille, ou un relais.** Soit la personne n'a rien pendant la durée de la pause, soit un collègue du même stand tient sa place pendant ce temps. L'outil ne connaît pas de troisième manière.
+- **Une pause est un trou dans la grille, ou un relais.** Soit la personne n'a rien pendant la durée de la pause, soit un collègue du même stand tient sa place.
 
-![Vue en rail d'une journée : une ligne par animateur et une frise horaire sur laquelle chaque vacation est une barre colorée selon le type de stand](/images/planning-equipes/rail.webp "Le rail : la journée de chacun sur un axe horaire.")
+Le tout tient dans [un seul service](https://planning.sylvain.dev/docs/comprendre/vue-d-ensemble/) : un Quarkus (Java 25) qui embarque le solveur dans la même JVM, sert l'interface Angular déjà compilée et parle à PostgreSQL. Pas de micro-service. Le revers : un seul calcul tourne à la fois, les autres attendent dans une file.
 
-### Tout dans la même JVM
+## Ce que j'ai décidé, ce que j'ai délégué
 
-L'application tient dans [un seul service](https://planning.sylvain.dev/docs/comprendre/vue-d-ensemble/) : un Quarkus (Java 25) qui embarque le solveur dans la même JVM, sert l'interface Angular déjà compilée et parle à PostgreSQL. Pas de micro-service, pas de serveur Node en production.
+Mon travail sur ce projet tient en trois choses.
 
-Le revers est assumé : un seul calcul tourne à la fois pour toute l'instance, les autres attendent dans une file. Quand le serveur est trop lent, le calcul peut partir sur [une autre machine](https://planning.sylvain.dev/docs/installer/calcul-sur-une-autre-machine/), avec la même image lancée en mode worker.
+**Arbitrer.** Entre deux options, c'est moi qui tranche. La décision est ensuite écrite dans le dépôt, avec les options écartées et ce qu'elle engage : c'est le journal de décisions ([`docs/decisions/`](https://github.com/sylvainmetayer/planning-equipes/tree/main/docs/decisions)), plus d'une centaine de fichiers à ce jour. Il m'arrive de refuser ce que l'agent propose **[à compléter : un exemple de refus, c'est le passage le plus convaincant de l'article]**.
 
-<!-- TODO: la raison de départ du choix Quarkus + Timefold (familiarité avec Java, autre option écartée ?). Les docs décrivent le choix mais pas son origine. -->
+**Fixer la méthode.** Un fichier unique, [`AGENTS.md`](https://github.com/sylvainmetayer/planning-equipes/blob/main/AGENTS.md), porte les conventions pour tous les agents. Six agents relecteurs spécialisés repassent sur les changements : Timefold, Angular, devops, RGPD, conformité RH et produit. Et quelques règles se sont imposées en route, que [la mémoire du projet](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/memoire-du-projet.md) a fini par écrire. Deux d'entre elles :
 
-### Un second moteur, que Timefold arbitre
+- un test écrit après un correctif ne prouve rien tant qu'on ne l'a pas vu rouge contre le code d'avant ;
+- « flaky » n'est pas une cause racine : chaque échec intermittent du dépôt s'est révélé être un vrai défaut.
 
-C'est le changement le plus récent. Pour chercher un plan, un solveur évalue des mouvements : « si je donne cette place à cette personne, que devient le score ? ». Avec les contraintes écrites en flux, chaque mouvement traverse tout le réseau de règles, même s'il n'en concerne qu'une.
+**Exploiter.** L'hébergement, le déploiement, la sécurité, les sauvegardes, la démo : c'est mon métier, et c'est la partie où je délègue le moins. **[à compléter : une phrase sur ce que tu as fait toi-même, le pen-test par exemple]**
 
-Or presque toutes nos règles ne lisent que les places d'une seule personne : ses durées, ses repos, ses pauses, ses repas. Déplacer une place ne change donc le score que de la personne qui la quitte et de celle qui la prend, et relire ces deux personnes prend quelques microsecondes.
+Ce que j'ai délégué, c'est l'écriture : le code, les tests, une bonne partie de la documentation. Relire, en revanche, ne se délègue pas, et c'est ce qui limite la vitesse.
 
-D'où un second moteur ([ADR 0087](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0087-un-second-moteur-de-recherche-arbitre-par-timefold.md)) : une recherche locale écrite à la main, qui tient son propre score à jour mouvement par mouvement. Depuis la version 3.0, c'est lui qui cherche par défaut ([ADR 0088](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0088-le-moteur-direct-devient-le-moteur-par-defaut.md)).
+## Trois décisions, et ce qui les a provoquées
 
-Le prix à payer : chaque règle est écrite deux fois, et deux écritures peuvent diverger. La parade tient en une phrase : le score du moteur direct n'est jamais cru. Une fois le meilleur plan trouvé, Timefold le note à nouveau avec les contraintes d'origine, et c'est ce second score que l'application enregistre et explique. Si les deux scores diffèrent, le calcul échoue en affichant les deux, et le plan enregistré reste intact. Il n'y a pas de repli silencieux sur l'autre moteur, parce qu'un moteur qui a dérivé des règles est une panne que je veux voir.
+### Cloisonner par édition (un bug)
 
-Timefold garde donc la définition des règles, le diagnostic et le dernier mot. [La documentation](https://planning.sylvain.dev/docs/comprendre/comment-le-planning-est-calcule/) détaille les deux moteurs.
+Au début, la base ne contenait qu'un seul référentiel. Préparer l'édition suivante revenait à écraser la précédente. La décision ([ADR 0001](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0001-cloisonnement-par-edition.md)) : toutes les tables métier portent un `edition_id`, avec une clé primaire composite `(edition_id, id)`, et le client désigne son édition par un en-tête `X-Edition-Id` à chaque requête. Deux onglets peuvent ainsi travailler sur deux éditions.
 
-![Onglet Calculer du planning : ce dont le prochain calcul tiendra compte, les boutons « Calculer le planning » et « Corriger après un changement », et la lecture du score du dernier calcul](/images/planning-equipes/film-calcul.webp "L'onglet Calculer, d'où l'on lance un calcul.")
+Sur le papier, c'est simple. En pratique, un bug est passé : marquer un type de stand sur une édition effaçait en silence celui de toutes les autres. Une requête avait contourné l'assistant qui pose le prédicat d'édition, et le prédicat était parti avec. Pendant deux versions. Et personne ne l'a vu en relecture, moi compris. 🥲
 
-## Quatre décisions d'architecture
+La réponse n'a pas été « relire plus attentivement ». Un test ([`IsolationEditionStructurelleTest`](https://github.com/sylvainmetayer/planning-equipes/blob/main/src/test/java/dev/sylvain/planning/service/IsolationEditionStructurelleTest.java)) lit désormais le SQL de tout le backend et échoue sur toute requête qui vise une table métier sans ce prédicat. Ce qu'il ne sait pas lire le fait échouer, plutôt que de passer en silence.
 
-Le dépôt tient un journal de décisions ([`docs/decisions/`](https://github.com/sylvainmetayer/planning-equipes/tree/main/docs/decisions)), une par fichier, plus d'une centaine à ce jour. En voici quatre.
+> **Mon rôle :** **[à compléter. Proposition : « j'ai trouvé le bug en testant à la main, j'ai demandé un garde-fou qui ne dépende pas de la relecture, et j'ai choisi le test structurel parmi les options. »]**
 
-### Cloisonner par édition
+### Le passé est figé (un cas de terrain)
 
-Au début, la base ne contenait qu'un seul référentiel : stands, animateurs, paramètres, planning. Préparer l'édition suivante revenait à écraser la précédente, et avec elle le résultat qu'on aurait aimé relire.
+L'événement est en cours. Un désistement tombe, l'organisateur relance un calcul, et le solveur réécrit une journée déjà travaillée parce qu'il y trouve un meilleur score. Le planning enregistré ne raconte plus ce qui s'est passé, et des gens reçoivent un « votre emploi du temps a changé » pour une journée qui est derrière eux.
 
-La décision ([ADR 0001](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0001-cloisonnement-par-edition.md)) : toutes les tables métier portent un `edition_id`, avec une clé primaire composite `(edition_id, id)`. Les identifiants saisis à la main, le nom d'un stand par exemple, peuvent ainsi rester les mêmes d'une année sur l'autre. L'alternative, préfixer les identifiants, aurait pollué les URL et les fichiers de scénario.
+L'[ADR 0044](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0044-le-passe-est-fige.md) part de trois constats : personne ne peut tenir un poste hier, le passé conditionne la suite (repos, heures de la semaine, jours d'affilée), et il ne se corrige pas. Retirer le passé du problème aurait été plus simple, mais le solveur aurait alors autorisé demain ce que la journée d'hier interdit. À la place, chaque calcul reprend du plan enregistré les places des créneaux déjà commencés, et les épingle. Elles comptent dans les règles sans jamais être reprochées. Depuis, la règle a été affinée : le passé est figé [à la minute](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0066-le-passe-est-fige-a-la-minute.md).
 
-Le client désigne son édition par un en-tête `X-Edition-Id` à chaque requête (lu par [`EditionHeaderFilter`](https://github.com/sylvainmetayer/planning-equipes/blob/main/src/main/java/dev/sylvain/planning/api/EditionHeaderFilter.java)). Ce n'est pas un état global : deux onglets peuvent travailler sur deux éditions en même temps.
+> **Mon rôle :** **[à compléter. Proposition : « le cas vient de moi, en déroulant une journée de festival ; j'ai écarté l'option la plus simple parce qu'elle rendait le planning faux. »]**
 
-Ce que je préfère dans cette décision, c'est son garde-fou. Un bug a un jour laissé passer une requête sans prédicat d'édition. Depuis, un test ([`IsolationEditionStructurelleTest`](https://github.com/sylvainmetayer/planning-equipes/blob/main/src/test/java/dev/sylvain/planning/service/IsolationEditionStructurelleTest.java)) lit le SQL de tout le backend et échoue sur toute requête qui vise une table métier sans ce prédicat. Je n'ai plus à compter sur ma vigilance en relecture. L'ADR note aussi ses limites : ce que le test ne sait pas lire le fait échouer, plutôt que de passer en silence, et le SQL exécuté par un `Statement` nu n'est pas couvert.
-
-La décision a été révisée deux fois depuis (ADR [0009](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0009-edition-unique-porteur-de-variantes.md) puis [0072](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0072-une-seule-edition-active.md)) : aujourd'hui, une seule édition est active, et elle seule parle à l'extérieur. Les ADR d'origine gardent la trace du raisonnement, ce qui aide à comprendre pourquoi le modèle a cette forme.
-
-### Un diagnostic qui ne dépend pas de l'offre du solveur
-
-Le diagnostic répond à trois questions : quelles règles sont en écart, combien de fois, et pour quelles places. Il reposait sur `SolutionManager.analyze()`, une méthode réservée à l'édition Enterprise de Timefold à partir de la version 2. Chaque écran de diagnostic ajouté rendait la migration plus coûteuse.
-
-L'[ADR 0002](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0002-diagnostic-decouple-du-solveur.md) prévoyait deux implémentations, une détaillée et une dégradée. En regardant la bibliothèque de plus près, il s'est avéré que seule la façade `analyze()` est verrouillée, et non le score director qui fait le travail derrière. L'[ADR 0013](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0013-diagnostic-par-le-score-director.md) retient donc une seule analyse, produite par le score director et exposée par [`ConstraintDiagnosticService`](https://github.com/sylvainmetayer/planning-equipes/blob/main/src/main/java/dev/sylvain/planning/service/diagnostic/ConstraintDiagnosticService.java) sous un type qui appartient au projet. L'ancienne implémentation sert d'oracle : un [test de contrat](https://github.com/sylvainmetayer/planning-equipes/blob/main/src/test/java/dev/sylvain/planning/service/diagnostic/ConstraintDiagnosticServiceContractTest.java) compare les deux, là où `analyze()` est encore disponible.
-
-La contrepartie est écrite noir sur blanc dans l'ADR : une dépendance à `ai.timefold.solver.core.impl`, un paquet qui ne promet aucune compatibilité d'une version à l'autre.
-
-![Écran Diagnostic, onglet Problèmes : la lecture du score, des compteurs par gravité, et pour chaque problème les endroits concernés avec des actions suggérées](/images/planning-equipes/diagnostic.webp "Le diagnostic : ce qui bloque, ce qui manque, ce qui est fragile.")
-
-### Le passé est figé
-
-L'événement est en cours. Un désistement tombe, l'organisateur relance un calcul, et le solveur réécrit une journée déjà travaillée parce qu'il y trouve un meilleur score. Le planning enregistré ne raconte plus ce qui s'est passé, et des gens reçoivent un « votre emploi du temps a changé » pour une journée qui est derrière eux. 🥲
-
-L'[ADR 0044](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0044-le-passe-est-fige.md) part de trois constats : personne ne peut tenir un poste hier, le passé conditionne la suite (repos, heures de la semaine, jours d'affilée), et il ne se corrige pas. Retirer le passé du problème aurait été plus simple, mais le solveur aurait alors autorisé demain ce que la journée d'hier interdit. À la place, chaque calcul reprend du plan enregistré les places des créneaux déjà commencés, et les épingle. Elles comptent dans les règles sans jamais être reprochées.
-
-L'[ADR 0066](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0066-le-passe-est-fige-a-la-minute.md) a ensuite affiné la règle pour le créneau en cours : le passé est figé à la minute, et la place d'un créneau commencé est coupée à « maintenant ».
-
-### Une démo publique qui ne peut pas être à moitié configurée
+### Une démo publique (mon métier d'ops)
 
 Ouvrir une [démo](https://planning.sylvain.dev/demo/) à tout le monde, avec des identifiants affichés, pose trois problèmes : un visiteur qui change un mot de passe ferme la porte aux suivants, une saisie peut partir vers l'extérieur (un e-mail, un webhook), et le calcul, qui occupe un cœur, peut être relancé sans fin.
 
-La configuration savait déjà presque tout faire, mais avec huit variables séparées. Une seule oubliée, et la démo envoyait des e-mails. L'[ADR 0130](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0130-un-drapeau-pour-l-instance-de-demonstration.md) retient donc un drapeau unique, `DEMO_INSTANCE=true`, qui impose ce qu'il implique, quelles que soient les variables posées à côté : e-mails simulés, webhooks et météo coupés, accès MCP fermé.
+La configuration savait déjà presque tout faire, mais avec huit variables séparées. Une seule oubliée, et la démo envoyait des e-mails. D'où un drapeau unique, `DEMO_INSTANCE=true`, qui impose ce qu'il implique, quelles que soient les variables posées à côté ([ADR 0130](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0130-un-drapeau-pour-l-instance-de-demonstration.md)). Les gestes qui changent un compte sont refusés par une annotation, et, comme pour le cloisonnement, un test structurel refuse toute méthode qui ne la porte pas sans exemption argumentée.
 
-Les gestes qui changent un compte (créer un compte, choisir un mot de passe, générer une clé) sont refusés au niveau du service, par une annotation. Et comme pour le cloisonnement, un test structurel refuse toute méthode publique de ces services qui ne porte ni l'annotation ni une exemption argumentée. Un geste ajouté plus tard ne peut donc pas l'oublier.
+Les données viennent d'un dump que l'hôte restaure toutes les trente minutes. Il n'est ni dans le dépôt ni dans l'image : l'application ne charge jamais de données de démonstration d'elle-même. [La documentation](https://planning.sylvain.dev/docs/installer/instance-de-demo/) explique comment héberger la vôtre.
 
-Les données, elles, viennent d'un dump de référence que l'hôte restaure toutes les trente minutes. Il n'est ni dans le dépôt ni dans l'image : l'application ne charge jamais de données de démonstration d'elle-même. [La documentation](https://planning.sylvain.dev/docs/installer/instance-de-demo/) explique comment héberger la vôtre.
+> **Mon rôle :** **[à compléter. Proposition : « c'est la décision où j'ai le plus pesé : le drapeau unique, le dump hors de l'image et la remise à zéro par l'hôte sont mes choix ; j'héberge l'instance. »]**
 
-## Construit avec l'IA
+## Les garde-fous valent mieux que ma vigilance
 
-Comme le dit le [README](https://github.com/sylvainmetayer/planning-equipes#readme), le projet est développé avec l'assistance d'outils d'IA, sous revue humaine systématique. Les choix d'architecture, le modèle de domaine et l'interprétation du cadre légal, je les assume.
+C'est la leçon que je retiens le plus. Sur un projet de cette taille, je ne peux pas compter sur ma relecture pour tout attraper. Chaque défaut qui est passé a donc donné un contrôle automatique. Quelques exemples, tous racontés dans [la mémoire du projet](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/memoire-du-projet.md) :
 
-Concrètement, voici comment le dépôt est organisé pour ça :
+- la règle « code et commentaires en anglais » existait depuis longtemps, et elle n'était plus suivie. À sa première exécution, le test qui la vérifie a relevé 315 blocs de prose en français ;
+- un renommage a déplacé 13 clés JSON d'un coup, avec un build vert. Un test gèle maintenant les clés de chaque type exposé ;
+- en production, toutes les icônes ont disparu à cause de la politique de sécurité du contenu. HTML valide, tests verts : seul un vrai navigateur le montrait. Un script le contrôle depuis.
 
-- **Un seul fichier de consignes.** [`AGENTS.md`](https://github.com/sylvainmetayer/planning-equipes/blob/main/AGENTS.md) est la mémoire du dépôt pour tous les agents, Copilot comme Claude Code. Il interdit de recréer un `CLAUDE.md` ou un fichier d'instructions Copilot à côté : ils y ont été fusionnés.
-- **Des garde-fous mécaniques.** Le test de cloisonnement et celui de la démo en sont deux exemples. D'après [la mémoire du projet](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/memoire-du-projet.md), une bonne moitié de ces garde-fous est née d'un défaut réellement rencontré, et ce document raconte l'incident derrière chacun.
-- **Une règle d'écriture.** Cette mémoire s'interdit d'affirmer quoi que ce soit qui ne soit pas reproductible sur un scénario versionné.
+Un détail de conception au passage : chaque test structurel vérifie aussi qu'il trouve encore quelque chose. Un scan qui ne regarde plus rien passe au vert pour la pire des raisons.
 
-<!-- TODO: ton retour d'expérience personnel sur le développement assisté (ce qui a bien marché, ce qui a posé problème, ce que tu referais). Je n'ai que ce que disent le README et les docs. -->
+## Ce que je ne maîtrise pas (encore)
 
-Si vous avez des questions sur un de ces choix, ou si vous n'êtes pas d'accord avec l'un d'eux, les [tickets GitHub](https://github.com/sylvainmetayer/planning-equipes/issues) sont ouverts !
+Je préfère l'écrire moi-même plutôt que de laisser quelqu'un le découvrir à ma place. 😄
+
+- **L'intérieur du second moteur de recherche.** Je trouvais le calcul trop lent, et j'ai demandé à creuser. L'agent a proposé, puis écrit, une recherche locale à la main ([ADR 0087](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0087-un-second-moteur-de-recherche-arbitre-par-timefold.md)), bien plus rapide parce qu'un déplacement ne relit que les deux personnes concernées. Ce que j'ai exigé, c'est le filet : Timefold note à nouveau le plan final, et si les deux scores diffèrent, le calcul échoue. Je sais expliquer pourquoi ce moteur existe et ce qui le rend sûr. Je ne saurais pas réécrire sa recherche de tête. **[à vérifier : c'est ma formulation de ta réponse]**
+- **Angular.** Ce n'est pas mon terrain. Je m'appuie sur le lint, les tests de bout en bout et un agent relecteur dédié.
+- **Le droit du travail.** Je ne suis pas juriste. Chaque règle cite son article, un agent « conformité RH » les relit, et l'organisation qui publie le planning reste l'employeur. **[à compléter : qui a validé les règles côté métier ?]**
+- **Le volume.** Plus de 2 000 commits en quelques mois : je n'ai pas lu chaque ligne avec la même attention, et je préfère le dire. C'est exactement pour ça que les garde-fous existent.
+
+Il y a aussi des pans que je ne détaille pas ici faute de pouvoir les défendre sans rouvrir le dépôt, comme le [diagnostic](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0013-diagnostic-par-le-score-director.md) d'un planning.
+
+## Ce que je referais autrement
+
+- **Poser les garde-fous plus tôt.** Les tests structurels, le lint et les contrats JSON sont tous arrivés après un bug. Les prochains projets les auront dès le premier jour.
+- **Écrire les décisions dès le début.** Les deux premiers mois n'avaient pas de journal, et il a fallu reconstituer la mémoire après coup.
+- **[à compléter : autre chose ?]**
+
+Et ce que je referais sans hésiter : **[à compléter : le solveur ? le français métier dans le domaine ? les agents relecteurs ?]**
+
+Si vous avez des questions sur un de ces choix, ou si vous n'êtes pas d'accord, les [tickets GitHub](https://github.com/sylvainmetayer/planning-equipes/issues) sont ouverts. Et si vous menez un projet de cette taille avec des agents, je suis curieux de comparer nos garde-fous !
 
 ## Pour aller plus loin
 
 - [la démo en ligne](https://planning.sylvain.dev/demo/), pour voir tout ça tourner
 - [la présentation du produit](/article/planning-equipes/)
 - [la documentation pour les développeurs](https://planning.sylvain.dev/docs/comprendre/)
-- [comment marche le calcul](https://planning.sylvain.dev/comment-marche-le-calcul/), version courte pour les organisateurs
+- [le journal de décisions](https://github.com/sylvainmetayer/planning-equipes/tree/main/docs/decisions)
