@@ -34,7 +34,7 @@ Le modèle est un classique du _shift rostering_ : des animateurs, des stands, d
 - **medium** : fortement pénalisé, et signalé à l'organisateur ;
 - **soft** : une préférence, qui départage deux plannings valides.
 
-Il y en a 39 aujourd'hui, toutes listées dans [la documentation](https://planning.sylvain.dev/docs/comprendre/pourquoi-ces-regles/).
+Il y en a 39 aujourd'hui. L'écran « Règles du planning » les affiche toutes, et [la documentation](https://planning.sylvain.dev/docs/comprendre/pourquoi-ces-regles/) explique pourquoi elles existent.
 
 ![Écran Règles du planning : les obligations légales en lecture seule, avec leurs articles du Code du travail et leurs seuils, puis la politique de l'organisation où chaque règle reçoit un niveau (obligatoire, forte, normale, légère)](/images/planning-equipes/regles.webp "Les règles côté interface : la loi ne se règle pas, la politique de l'organisation se dose.")
 
@@ -49,14 +49,14 @@ Le tout tient dans [un seul service](https://planning.sylvain.dev/docs/comprendr
 
 Mon travail sur ce projet tient en trois choses.
 
-**Arbitrer.** Entre deux options, c'est moi qui tranche. La décision est ensuite écrite dans le dépôt, avec les options écartées et ce qu'elle engage : c'est le journal de décisions ([`docs/decisions/`](https://github.com/sylvainmetayer/planning-equipes/tree/main/docs/decisions)), plus d'une centaine de fichiers à ce jour. Il m'arrive de refuser ce que l'agent propose **[à compléter : un exemple de refus, c'est le passage le plus convaincant de l'article]**.
+**Arbitrer.** Entre deux options, c'est moi qui tranche. La décision est ensuite écrite dans le dépôt, avec les options écartées et ce qu'elle engage : c'est le journal de décisions ([`docs/decisions/`](https://github.com/sylvainmetayer/planning-equipes/tree/main/docs/decisions)), environ 125 fichiers à ce jour. Et il m'arrive de refuser. Un agent m'a proposé une navigation en six étapes, affichée en permanence. Sur le papier, c'était logique. À l'écran, c'était « un écran dans l'écran ». J'ai refusé, et j'en ai tiré une règle pour tous les agents : un seul niveau de navigation, le contenu d'abord.
 
-**Fixer la méthode.** Un fichier unique, [`AGENTS.md`](https://github.com/sylvainmetayer/planning-equipes/blob/main/AGENTS.md), porte les conventions pour tous les agents. Six agents relecteurs spécialisés repassent sur les changements : Timefold, Angular, devops, RGPD, conformité RH et produit. Et quelques règles se sont imposées en route, que [la mémoire du projet](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/memoire-du-projet.md) a fini par écrire. Deux d'entre elles :
+**Fixer la méthode.** Un fichier unique, [`AGENTS.md`](https://github.com/sylvainmetayer/planning-equipes/blob/main/AGENTS.md), porte les conventions pour tous les agents. Cinq agents relecteurs spécialisés repassent sur les changements (Timefold, Angular, devops, RGPD, conformité RH), et un sixième trie et affine les tickets. Et quelques règles se sont imposées en route, que [la mémoire du projet](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/memoire-du-projet.md) a fini par écrire. Deux d'entre elles :
 
 - un test écrit après un correctif ne prouve rien tant qu'on ne l'a pas vu rouge contre le code d'avant ;
 - « flaky » n'est pas une cause racine : chaque échec intermittent du dépôt s'est révélé être un vrai défaut.
 
-**Exploiter.** L'hébergement, le déploiement, la sécurité, la démo : c'est mon métier, et c'est là que je suis le plus exigeant. Même ici, un agent écrit la configuration et déploie. Mais c'est moi qui décide (où, ouvert à qui, avec quelles limites) et qui valide chaque étape.
+**Exploiter.** L'hébergement, le déploiement, la sécurité, la démo : c'est mon métier, et c'est là que je suis le plus exigeant. Même ici, un agent écrit la configuration et déploie. Mais c'est moi qui décide (où, ouvert à qui, avec quelles limites) et qui valide chaque étape. Avant d'ouvrir la démo, par exemple, j'ai fait mener un test d'intrusion par un agent, et fait intégrer les durcissements qui en sont sortis.
 
 Ce que j'ai délégué, c'est l'écriture : le code, les tests, une bonne partie de la documentation. Relire, en revanche, ne se délègue pas, et c'est ce qui limite la vitesse.
 
@@ -66,11 +66,11 @@ Ce que j'ai délégué, c'est l'écriture : le code, les tests, une bonne partie
 
 Au début, la base ne contenait qu'un seul référentiel. Préparer l'édition suivante revenait à écraser la précédente. La décision ([ADR 0001](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0001-cloisonnement-par-edition.md)) : toutes les tables métier portent un `edition_id`, avec une clé primaire composite `(edition_id, id)`, et le client désigne son édition par un en-tête `X-Edition-Id` à chaque requête. Deux onglets peuvent ainsi travailler sur deux éditions.
 
-Sur le papier, c'est simple. En pratique, un bug est passé : marquer un type de stand sur une édition effaçait en silence celui de toutes les autres. Une requête avait contourné l'assistant qui pose le prédicat d'édition, et le prédicat était parti avec. Pendant deux versions. Et personne ne l'a vu en relecture, moi compris. 🥲
+Sur le papier, c'est simple. En pratique, un bug est passé, avant même la première version publique : cocher une option sur une catégorie de jeu dans une édition l'effaçait en silence dans toutes les autres. Une requête `UPDATE` avait contourné l'outil qui pose le prédicat d'édition, et le prédicat était parti avec. Il a tenu deux versions avant d'être vu. 🥲
 
 La réponse n'a pas été « relire plus attentivement ». Un test ([`IsolationEditionStructurelleTest`](https://github.com/sylvainmetayer/planning-equipes/blob/main/src/test/java/dev/sylvain/planning/service/IsolationEditionStructurelleTest.java)) lit désormais le SQL de tout le backend et échoue sur toute requête qui vise une table métier sans ce prédicat. Ce qu'il ne sait pas lire le fait échouer, plutôt que de passer en silence.
 
-> **Mon rôle :** **[à compléter. Proposition : « j'ai trouvé le bug en testant à la main, j'ai demandé un garde-fou qui ne dépende pas de la relecture, et j'ai choisi le test structurel parmi les options. »]**
+> **Mon rôle :** **[à compléter : le dépôt ne dit ni comment le bug a été trouvé ni qui a proposé le test structurel. Ce que tu as demandé, ce que tu as tranché.]**
 
 ### Le passé est figé (un cas de terrain)
 
@@ -105,23 +105,25 @@ C'est la leçon que je retiens le plus. Sur un projet de cette taille, je ne peu
 - un renommage a déplacé 13 clés JSON d'un coup, avec un build vert. Un test gèle maintenant les clés de chaque type exposé ;
 - en production, toutes les icônes ont disparu à cause de la politique de sécurité du contenu. HTML valide, tests verts : seul un vrai navigateur le montrait. Un script le contrôle depuis.
 
-Un détail de conception au passage : chaque test structurel vérifie aussi qu'il trouve encore quelque chose. Un scan qui ne regarde plus rien passe au vert pour la pire des raisons.
+Côté chiffres : 1 405 tests tournent sans conteneur en une minute trente, et des tests de mutation passent chaque nuit.
+
+Un détail de conception au passage : plusieurs de ces tests vérifient aussi qu'ils trouvent encore quelque chose. Un scan qui ne regarde plus rien passe au vert pour la pire des raisons.
 
 ## Ce que je ne maîtrise pas (encore)
 
 Je préfère l'écrire moi-même plutôt que de laisser quelqu'un le découvrir à ma place. 😄
 
-- **L'intérieur du second moteur de recherche.** Je trouvais le calcul trop lent, et j'ai demandé à creuser. L'agent a proposé, puis écrit, une recherche locale à la main ([ADR 0087](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0087-un-second-moteur-de-recherche-arbitre-par-timefold.md)), bien plus rapide parce qu'un déplacement ne relit que les deux personnes concernées. Ce que j'ai exigé, c'est le filet : Timefold note à nouveau le plan final, et si les deux scores diffèrent, le calcul échoue. Je sais expliquer pourquoi ce moteur existe et ce qui le rend sûr. Je ne saurais pas réécrire sa recherche de tête. **[à vérifier : c'est ma formulation de ta réponse]**
+- **L'intérieur du second moteur de recherche.** Je trouvais le calcul trop lent, et j'ai demandé à creuser. L'agent a proposé, puis écrit, une recherche locale à la main ([ADR 0087](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0087-un-second-moteur-de-recherche-arbitre-par-timefold.md)), bien plus rapide parce qu'un déplacement ne relit que les deux personnes concernées. Ce que j'ai exigé, c'est le filet : Timefold note à nouveau le plan final, et si les deux scores diffèrent, le calcul échoue. Un test compare aussi les deux moteurs, règle par règle. Je sais expliquer pourquoi ce moteur existe et ce qui le rend sûr. Je ne saurais pas réécrire sa recherche de tête. **[à vérifier : c'est ma formulation de ta réponse]**
 - **Angular.** Ce n'est pas mon terrain. Je m'appuie sur le lint, les tests de bout en bout et un agent relecteur dédié.
 - **Le droit du travail.** Je ne suis pas juriste. Chaque règle cite son article, un agent « conformité RH » les relit, et l'organisation qui publie le planning reste l'employeur. **[à compléter : qui a validé les règles côté métier ?]**
-- **Le volume.** Plus de 2 000 commits en quelques mois : je n'ai pas lu chaque ligne avec la même attention, et je préfère le dire. C'est exactement pour ça que les garde-fous existent.
+- **Le volume.** Plus de 2 000 commits en un peu plus de quatre mois : je n'ai pas lu chaque ligne avec la même attention, et je préfère le dire. C'est exactement pour ça que les garde-fous existent.
 
 Il y a aussi des pans que je ne détaille pas ici faute de pouvoir les défendre sans rouvrir le dépôt, comme le [diagnostic](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0013-diagnostic-par-le-score-director.md) d'un planning.
 
 ## Ce que je referais autrement
 
 - **Poser les garde-fous plus tôt.** Les tests structurels, le lint et les contrats JSON sont tous arrivés après un bug. Les prochains projets les auront dès le premier jour.
-- **Écrire les décisions dès le début.** Les deux premiers mois n'avaient pas de journal, et il a fallu reconstituer la mémoire après coup.
+- **Écrire les décisions dès le début.** Les neuf premières ont été consignées après coup, cinq semaines après le premier commit.
 - **[à compléter : autre chose ?]**
 
 Et ce que je referais sans hésiter : **[à compléter : le solveur ? le français métier dans le domaine ? les agents relecteurs ?]**

@@ -60,7 +60,7 @@ Trois choses à y tenter :
 
 - lancer un calcul depuis **Planning**, onglet **Calculer**, et regarder le planning se remplir ;
 - ouvrir l'espace d'un animateur, comme si vous étiez dans l'équipe ;
-- ouvrir **Aujourd'hui**, déclarer une absence, et voir qui peut prendre la place.
+- cliquer sur une case du planning, et regarder qui d'autre pourrait tenir cette place.
 
 Avant de vous lancer, sachez que :
 
@@ -78,7 +78,7 @@ Sous le capot, c'est du Java (Quarkus), un solveur[^2] (Timefold), du PostgreSQL
 
 ## Écrit avec des agents de code
 
-Comme [kdvc](/article/kdrive-version-cleaner/), ce projet est écrit avec des agents de code. Mais à une tout autre échelle : kdvc, c'était deux soirées. Ici, j'ai commencé en juillet 2026, et le projet en est à sa trentième version. **[à vérifier : ces chiffres viennent du dépôt ; ajoute le temps que tu y passes si tu veux]**
+Comme [kdvc](/article/kdrive-version-cleaner/), ce projet est écrit avec des agents de code. Mais à une tout autre échelle : kdvc, c'était deux soirées. Ici, j'ai commencé en juillet 2026, et le projet compte déjà une trentaine de versions. **[à vérifier : ces chiffres viennent du dépôt ; ajoute le temps que tu y passes si tu veux]**
 
 Soyons clairs : sans agents, ce projet n'existerait pas. Seul, sur mon temps libre, je n'aurais jamais écrit un solveur, une interface, un espace pour les animateurs, une documentation et une démo en quelques mois. D'autant que l'optimisation sous contraintes et Angular ne sont pas mon quotidien **[à ajuster : ce qui était vraiment nouveau pour toi]**. Et je n'aurais sûrement pas pris le temps de soigner ce qu'un projet perso laisse d'habitude de côté : les tests, l'accessibilité, la traduction anglaise.
 
