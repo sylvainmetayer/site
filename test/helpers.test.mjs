@@ -6,6 +6,7 @@ import { mastodonAccount } from '../src/11ty/fediverse.js';
 import { pangolinHeaders } from '../src/11ty/pangolin.js';
 import markdown from '../src/utils/markdown.js';
 import check from '../src/11ty/front-matter.js';
+import { frenchCountries } from '../src/11ty/countries.js';
 import { concerts } from '../src/11ty/concerts.js';
 import { playlistVideos } from '../src/11ty/playlist.js';
 import { JSDOM } from 'jsdom';
@@ -115,6 +116,10 @@ test('freshrss: OPML kept, anything else dropped without logging the URL', async
   assert.equal(await freshrss(), '');
   assert.deepEqual(warnings, ['[freshrss] not an OPML document', '[freshrss] HTTP 401']);
   for (const name of ['FRESHRSS_OPML_URL', 'FRESHRSS_ACCESS_TOKEN_ID', 'FRESHRSS_ACCESS_TOKEN']) delete process.env[name];
+});
+
+test('frenchCountries: French names, sorted, unknown names kept', () => {
+  assert.deepEqual(frenchCountries(['United Kingdom', 'Germany', 'France', 'Atlantis', 'germany']), ['Allemagne', 'Atlantis', 'France', 'Royaume-Uni']);
 });
 
 test('pangolinHeaders: the access token of one resource, or nothing', () => {

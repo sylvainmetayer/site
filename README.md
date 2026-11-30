@@ -79,6 +79,8 @@ Dans un article, `{% baseline 'container-queries' %}` affiche le support navigat
 
 `/voyages/` affiche les totaux de voyage (voyages, pays, villes, jours, kilomètres en avion) lus dans l'API de lecture d'une instance TREK (`GET /api/v1/stats`), si le build a `TREK_URL` et `TREK_API_KEY` (une clé limitée à `stats`) et, pour passer Pangolin, `TREK_ACCESS_TOKEN_ID` et `TREK_ACCESS_TOKEN`. Le dernier et le prochain voyage que renvoie l'API ne sont pas repris. Sinon, la page n'est pas générée.
 
+`/pays/` liste les pays visités d'après l'historique de positions d'une instance Dawarich (`GET /api/v1/countries/visited`), si le build a `DAWARICH_URL` et `DAWARICH_API_KEY` et, pour passer Pangolin, `DAWARICH_ACCESS_TOKEN_ID` et `DAWARICH_ACCESS_TOKEN`. Seuls les noms des pays sont gardés, traduits en français. Sans pays, la page n'est pas générée.
+
 `dist/_redirects` est généré (`src/redirects.njk`) : les règles écrites à la main dans `src/_redirects`, puis celles du front matter, `redirect_from: [/ancienne/url/]` et `short: code` (lien court `/s/code`).
 
 L'accueil liste les articles les plus lus sur 30 jours si le build a `CF_ANALYTICS_TOKEN` (droit Account Analytics: Read), `CF_ACCOUNT_ID` et `CF_ANALYTICS_SITE_TAG` (Cloudflare Web Analytics).
