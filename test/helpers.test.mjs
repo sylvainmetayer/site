@@ -116,6 +116,11 @@ test('freshrss: OPML kept, anything else dropped without logging the URL', async
   for (const name of ['FRESHRSS_OPML_URL', 'FRESHRSS_ACCESS_TOKEN_ID', 'FRESHRSS_ACCESS_TOKEN']) delete process.env[name];
 });
 
+test('pangolinHeaders: the access token of one resource, or nothing', () => {
+  assert.deepEqual(pangolinHeaders('TREK', { TREK_ACCESS_TOKEN_ID: '7', TREK_ACCESS_TOKEN: 'secret' }), { 'P-Access-Token-Id': '7', 'P-Access-Token': 'secret' });
+  assert.deepEqual(pangolinHeaders('TREK', { TREK_ACCESS_TOKEN_ID: '7' }), {});
+});
+
 test('concerts: one show per day and city, newest first, headliner first, tapes not counted', () => {
   const setlist = (eventDate, artist, songs) => ({
     eventDate,
@@ -149,9 +154,4 @@ test('blogroll: feeds of an OPML, sorted, web links only', async () => {
     { title: 'Zed', url: 'https://z.example/', feed: 'https://z.example/feed?a=1&b=2' },
   ]);
   assert.deepEqual(blogroll(''), []);
-});
-
-test('pangolinHeaders: the access token of one resource, or nothing', () => {
-  assert.deepEqual(pangolinHeaders('TREK', { TREK_ACCESS_TOKEN_ID: '7', TREK_ACCESS_TOKEN: 'secret' }), { 'P-Access-Token-Id': '7', 'P-Access-Token': 'secret' });
-  assert.deepEqual(pangolinHeaders('TREK', { TREK_ACCESS_TOKEN_ID: '7' }), {});
 });
