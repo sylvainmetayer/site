@@ -26,7 +26,7 @@ Le point de départ est un tableur Excel très optimisé, qui demandait des diza
 
 Dans un tableur, une règle est une formule rangée quelque part, et le planning est un état qu'on corrige à la main. Avec un solveur, on fait l'inverse : on décrit le problème et ses règles, et on le laisse chercher une solution.
 
-Ce choix-là vient de moi. J'avais déjà travaillé avec [OptaPlanner](https://www.optaplanner.org/) au boulot, sur un projet de gestion d'espace. En cherchant où en était le projet, je suis tombé sur son successeur, [Timefold](https://timefold.ai/), et ça m'a semblé une bonne idée. Java et Quarkus ont suivi : **[à compléter : c'est aussi ton terrain au quotidien ? le dire, c'est ce qui te permet de relire]**.
+Ce choix-là vient de moi. J'avais déjà travaillé avec [OptaPlanner](https://www.optaplanner.org/) au boulot, sur un projet de gestion d'espace. En cherchant où en était le projet, je suis tombé sur son successeur, [Timefold](https://timefold.ai/), et ça m'a semblé une bonne idée. Java et Quarkus ont suivi : Timefold tourne sur la JVM, et Quarkus en est l'intégration la plus directe. J'avais déjà fait du Quarkus et de l'Angular, sans être un expert de l'un ni de l'autre. Assez pour relire le code, en tout cas bien plus facilement que si c'était du Rust ou du Go.
 
 Le modèle est un classique du _shift rostering_ : des animateurs, des stands, des créneaux, et des places à pourvoir ([`PosteAffectation`](https://github.com/sylvainmetayer/planning-equipes/blob/main/src/main/java/dev/sylvain/planning/domain/PosteAffectation.java), une instance par place) dont il faut trouver le titulaire. Les règles sont rangées sur trois niveaux :
 
@@ -70,7 +70,7 @@ Sur le papier, c'est simple. En pratique, un bug est passé, avant même la prem
 
 La réponse n'a pas été « relire plus attentivement ». Un test ([`IsolationEditionStructurelleTest`](https://github.com/sylvainmetayer/planning-equipes/blob/main/src/test/java/dev/sylvain/planning/service/IsolationEditionStructurelleTest.java)) lit désormais le SQL de tout le backend et échoue sur toute requête qui vise une table métier sans ce prédicat. Ce qu'il ne sait pas lire le fait échouer, plutôt que de passer en silence.
 
-> **Mon rôle :** **[à compléter : le dépôt ne dit ni comment le bug a été trouvé ni qui a proposé le test structurel. Ce que tu as demandé, ce que tu as tranché.]**
+> **Mon rôle :** j'ai tranché le modèle (une édition par requête, pas d'état global). Le garde-fou, lui, vient de l'agent, et j'aurais dû le demander plus tôt.
 
 ### Le passé est figé (un cas de terrain)
 
@@ -78,7 +78,7 @@ L'événement est en cours. Un désistement tombe, l'organisateur relance un cal
 
 L'[ADR 0044](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0044-le-passe-est-fige.md) part de trois constats : personne ne peut tenir un poste hier, le passé conditionne la suite (repos, heures de la semaine, jours d'affilée), et il ne se corrige pas. Retirer le passé du problème aurait été plus simple, mais le solveur aurait alors autorisé demain ce que la journée d'hier interdit. À la place, chaque calcul reprend du plan enregistré les places des créneaux déjà commencés, et les épingle. Elles comptent dans les règles sans jamais être reprochées. Depuis, la règle a été affinée : le passé est figé [à la minute](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0066-le-passe-est-fige-a-la-minute.md).
 
-> **Mon rôle :** **[à compléter. Proposition : « le cas vient de moi, en déroulant une journée de festival ; j'ai écarté l'option la plus simple parce qu'elle rendait le planning faux. »]**
+> **Mon rôle :** j'ai vu le solveur réécrire une journée passée en essayant l'outil. L'agent a posé les options, et j'ai tranché.
 
 ### Une démo publique (mon métier d'ops)
 
@@ -95,7 +95,7 @@ Côté hébergement, je suis parti d'un principe : une démo publique est un ser
 - **Un test de charge avant d'ouvrir.** Il a montré que l'application tombait sous une vague de visiteurs. Plutôt que de grossir le serveur, j'ai mis un plafond de requêtes simultanées devant elle, et une page « démo saturée » au-delà.
 - **Une base recréée, pas nettoyée.** À chaque remise à zéro, la base repart du dump, puis l'application est préchauffée pour que le premier visiteur n'attende pas. Et pas de sauvegarde, par choix : tout est fictif, et tout revient dans la demi-heure.
 
-> **Mon rôle :** **[à vérifier. Le drapeau unique et le dump hors de l'image ont été conçus avec l'agent côté application : à toi de dire ce que tu y as tranché. Les quatre choix d'hébergement ci-dessus sont les tiens, d'après la session homelab : un agent a écrit la configuration, tu as décidé et validé.]**
+> **Mon rôle :** le mode démo de l'application vient de l'agent, je l'ai relu. L'hébergement, ce sont mes décisions.
 
 ## Les garde-fous valent mieux que ma vigilance
 
@@ -113,9 +113,9 @@ Un détail de conception au passage : plusieurs de ces tests vérifient aussi qu
 
 Je préfère l'écrire moi-même plutôt que de laisser quelqu'un le découvrir à ma place. 😄
 
-- **L'intérieur du second moteur de recherche.** Je trouvais le calcul trop lent, et j'ai demandé à creuser. L'agent a proposé, puis écrit, une recherche locale à la main ([ADR 0087](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0087-un-second-moteur-de-recherche-arbitre-par-timefold.md)), bien plus rapide parce qu'un déplacement ne relit que les deux personnes concernées. Ce que j'ai exigé, c'est le filet : Timefold note à nouveau le plan final, et si les deux scores diffèrent, le calcul échoue. Un test compare aussi les deux moteurs, règle par règle. Je sais expliquer pourquoi ce moteur existe et ce qui le rend sûr. Je ne saurais pas réécrire sa recherche de tête. **[à vérifier : c'est ma formulation de ta réponse]**
-- **Angular.** Ce n'est pas mon terrain. Je m'appuie sur le lint, les tests de bout en bout et un agent relecteur dédié.
-- **Le droit du travail.** Je ne suis pas juriste. Chaque règle cite son article, un agent « conformité RH » les relit, et l'organisation qui publie le planning reste l'employeur. **[à compléter : qui a validé les règles côté métier ?]**
+- **L'intérieur du second moteur de recherche.** Je trouvais le calcul trop lent, et j'ai demandé à creuser. L'agent a proposé, puis écrit, une recherche locale à la main ([ADR 0087](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0087-un-second-moteur-de-recherche-arbitre-par-timefold.md)), bien plus rapide parce qu'un déplacement ne relit que les deux personnes concernées. Ce que j'ai exigé, c'est le filet : Timefold note à nouveau le plan final, et si les deux scores diffèrent, le calcul échoue. Un test compare aussi les deux moteurs, règle par règle. Je sais expliquer pourquoi ce moteur existe et ce qui le rend sûr. Je ne saurais pas réécrire sa recherche de tête.
+- **Angular.** J'en ai déjà fait, sans en être un expert. Je m'appuie sur le lint, les tests de bout en bout et un agent relecteur dédié.
+- **Le droit du travail.** Je ne suis pas juriste. Chaque règle cite son article, un agent « conformité RH » les relit, mais aucun juriste ne les a validées à ce jour. L'organisation qui publie le planning reste l'employeur.
 - **Le volume.** Plus de 2 000 commits en un peu plus de quatre mois : je n'ai pas lu chaque ligne avec la même attention, et je préfère le dire. C'est exactement pour ça que les garde-fous existent.
 
 Il y a aussi des pans que je ne détaille pas ici faute de pouvoir les défendre sans rouvrir le dépôt, comme le [diagnostic](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0013-diagnostic-par-le-score-director.md) d'un planning.
@@ -124,9 +124,9 @@ Il y a aussi des pans que je ne détaille pas ici faute de pouvoir les défendre
 
 - **Poser les garde-fous plus tôt.** Les tests structurels, le lint et les contrats JSON sont tous arrivés après un bug. Les prochains projets les auront dès le premier jour.
 - **Écrire les décisions dès le début.** Les neuf premières ont été consignées après coup, cinq semaines après le premier commit.
-- **[à compléter : autre chose ?]**
+- **Le montrer plus tôt.** J'ai beaucoup construit avant de le mettre dans les mains de celui qui s'en servira. Les premières versions du solveur étaient bien trop souples : elles résolvaient le problème avec moitié moins de personnes, en oubliant des contraintes essentielles. 😅 C'est en cadrant avec l'utilisateur, à partir de scénarios adaptés, que les doutes ont été levés et le tir rectifié.
 
-Et ce que je referais sans hésiter : **[à compléter : le solveur ? le français métier dans le domaine ? les agents relecteurs ?]**
+Et ce que je referais sans hésiter : partir sur un solveur, tenir un journal de décisions, et faire relire chaque changement par des agents spécialisés avant de le relire moi-même.
 
 Si vous avez des questions sur un de ces choix, ou si vous n'êtes pas d'accord, les [tickets GitHub](https://github.com/sylvainmetayer/planning-equipes/issues) sont ouverts. Et si vous menez un projet de cette taille avec des agents, je suis curieux de comparer nos garde-fous !
 
