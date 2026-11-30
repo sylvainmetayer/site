@@ -6,7 +6,7 @@ draft: true
 tags:
   - projet
   - open-source
-excerpt: "Une proche passait des dizaines d'heures sur un tableur pour faire le planning d'un festival. J'en ai fait un outil libre, Planning Équipes, et une démo en ligne permet de l'essayer."
+excerpt: "Un ami passait des dizaines d'heures sur un tableur pour faire le planning d'un festival. J'en ai fait un outil libre, Planning Équipes, et une démo en ligne permet de l'essayer."
 metaDesc: "Planning Équipes est un logiciel libre qui place animateurs et bénévoles sur les stands d'un événement, Code du travail compris. Une démo en ligne permet de l'essayer."
 ---
 
@@ -14,11 +14,11 @@ metaDesc: "Planning Équipes est un logiciel libre qui place animateurs et bén�
 
 ## Le besoin
 
-Une proche **[à ajuster : qui, sans la nommer si tu préfères]** s'occupe chaque année du planning des équipes d'un festival : **[à compléter : combien d'animateurs, de stands, de jours]**. Son outil, c'est un fichier Excel « de l'enfer », et je le dis avec admiration : des années de réglages et des formules dans tous les coins. Chapeau, vraiment, ce n'est pas un travail qu'on fait à la légère.
+Un ami s'occupe chaque année du planning des équipes d'un festival : plus d'une centaine d'animateurs, dont des mineurs, à répartir sur des dizaines de stands pendant deux semaines. Son outil, c'est un fichier Excel « de l'enfer », et je le dis avec admiration : des années de réglages et des formules dans tous les coins. Chapeau, vraiment, ce n'est pas un travail qu'on fait à la légère.
 
-Le souci, c'est qu'il lui fallait **[à compléter : plusieurs dizaines d'heures ? combien de week-ends ?]** pour le remettre à jour à chaque édition. Et qu'un désistement de dernière minute pouvait tout casser (les désistements de dernière minute étant, comme chacun sait, la seule chose garantie sur un festival 😩).
+Le souci, c'est qu'il lui fallait plusieurs dizaines d'heures pour le remettre à jour à chaque édition. Et qu'un désistement de dernière minute pouvait tout casser (les désistements de dernière minute étant, comme chacun sait, la seule chose garantie sur un festival 😩).
 
-Je me suis dit que je pouvais lui faire gagner quelques week-ends. C'est comme ça qu'est né [Planning Équipes](/projets/#planning-equipes). Il a été mis au point sur les données d'une édition passée, et il servira pour de vrai lors de la prochaine **[à vérifier / dater]**.
+Je me suis dit que je pouvais lui faire gagner quelques week-ends. C'est comme ça qu'est né [Planning Équipes](/projets/#planning-equipes). Il a été mis au point sur les données d'une édition passée, et il servira pour de vrai lors de la prochaine.
 
 ## Ce que fait l'outil
 
@@ -34,7 +34,7 @@ Il est né d'un festival, mais il convient tout autant à un [salon](https://pla
 
 ## Le Code du travail, mineurs compris
 
-Une équipe d'animation compte souvent des mineurs, et les règles ne sont pas les mêmes à 15, 16 ou 18 ans : durée de la journée, pauses, travail de nuit, repos. **[à compléter si tu veux : comment le tableur gérait ça]**
+Une équipe d'animation compte souvent des mineurs, et les règles ne sont pas les mêmes à 15, 16 ou 18 ans : durée de la journée, pauses, travail de nuit, repos. Le tableur les gérait à coups de formules et de cases qui virent au rouge. Ça marchait, tant que personne ne touchait à la mauvaise colonne.
 
 L'outil applique à chacun le droit de son âge réel, **à la date de chaque créneau**. Quelqu'un qui fête ses 16 ans pendant l'événement change de régime ce jour-là (et oui, ça arrive 🎂). Quand un poste est refusé, l'écran cite l'article du Code du travail concerné, ce qui évite les « mais pourquoi il ne veut pas ? ». Le détail est sur la page [Code du travail](https://planning.sylvain.dev/code-du-travail/) du site.
 
@@ -78,15 +78,15 @@ Sous le capot, c'est du Java (Quarkus), un solveur[^2] (Timefold), du PostgreSQL
 
 ## Écrit avec des agents de code
 
-Comme [kdvc](/article/kdrive-version-cleaner/), ce projet est écrit avec des agents de code. Mais à une tout autre échelle : kdvc, c'était deux soirées. Ici, j'ai commencé en juillet 2026, et le projet compte déjà une trentaine de versions. **[à vérifier : ces chiffres viennent du dépôt ; ajoute le temps que tu y passes si tu veux]**
+Comme [kdvc](/article/kdrive-version-cleaner/), ce projet est écrit avec des agents de code. Mais à une tout autre échelle : kdvc, c'était deux soirées. Ici, j'ai commencé en juillet 2026, et le projet compte déjà une trentaine de versions.
 
-Soyons clairs : sans agents, ce projet n'existerait pas. Seul, sur mon temps libre, je n'aurais jamais écrit un solveur, une interface, un espace pour les animateurs, une documentation et une démo en quelques mois. D'autant que l'optimisation sous contraintes et Angular ne sont pas mon quotidien **[à ajuster : ce qui était vraiment nouveau pour toi]**. Et je n'aurais sûrement pas pris le temps de soigner ce qu'un projet perso laisse d'habitude de côté : les tests, l'accessibilité, la traduction anglaise.
+Soyons clairs : sans agents, ce projet n'existerait pas. Seul, sur mon temps libre, je n'aurais jamais écrit un solveur, une interface, un espace pour les animateurs, une documentation et une démo en quelques mois. D'autant que beaucoup de choses étaient nouvelles pour moi : le droit du travail, un solveur avec autant de règles, et tout ce qu'il faut autour du code pour mener un produit seul. Et je n'aurais sûrement pas pris le temps de soigner ce qu'un projet perso laisse d'habitude de côté : les tests, l'accessibilité, la traduction anglaise.
 
 En revanche, tout ça a un prix :
 
 - **Relire prend du temps.** Mon rôle a été de fixer les règles, de relire et de trancher. C'est la relecture qui limite la vitesse, pas l'écriture du code.
 - **Je maîtrise moins le code** que si je l'avais écrit moi-même. C'est en partie pour ça que chaque décision d'architecture est écrite dans le dépôt : pour pouvoir m'y retrouver, moi le premier. 🥲
-- **Sans garde-fous, ça dérape.** Des erreurs sont passées **[à compléter : un exemple qui t'a marqué ?]**. À chaque fois, j'ai ajouté un test ou un contrôle automatique pour qu'elles ne reviennent pas.
+- **Sans garde-fous, ça dérape.** Des erreurs sont passées. Cocher une option pour une édition l'effaçait dans toutes les autres, en silence, pendant deux versions. À chaque fois, j'ai ajouté un test ou un contrôle automatique pour qu'elles ne reviennent pas.
 
 ## Et maintenant ?
 
