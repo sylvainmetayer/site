@@ -36,7 +36,7 @@ Même s'il est né pour un festival, il peut tout à fait servir pour un [salon]
 
 Une équipe d'animation compte souvent des mineurs, et les règles ne sont pas les mêmes à 15, 16 ou 18 ans : durée de la journée, pauses, travail de nuit, repos. Le tableur les gérait à coups de formules et de cases qui virent au rouge. Ça marchait, du moins tant que personne ne touchait à la mauvaise colonne.
 
-L'outil applique à chacun le droit de son âge réel, **à la date de chaque créneau**. Quelqu'un qui fête ses 16 ans pendant l'événement change de régime ce jour-là (et oui, ça arrive 🎂). Et quand un poste est refusé, l'écran cite l'article du Code du travail concerné, ce qui évite les « mais pourquoi il ne veut pas ? ». Le détail est sur la page [Code du travail](https://planning.sylvain.dev/code-du-travail/) du site.
+L'outil applique à chacun le droit de son âge réel, **à la date de chaque créneau**. Quelqu'un qui fête ses 16 ans pendant l'événement change de régime ce jour-là (et oui, ça arrive). Et quand un poste est refusé, l'écran cite l'article du Code du travail concerné, ce qui évite les « mais pourquoi il ne veut pas ? ». Le détail est sur la page [Code du travail](https://planning.sylvain.dev/code-du-travail/) du site.
 
 ![Écran Règles du planning : la liste des obligations légales avec, pour chacune, les articles du Code du travail, ses réglages et son état, puis la politique de l'organisation avec un niveau à choisir par règle](/images/planning-equipes/regles.webp "Chaque règle légale avec ses articles, puis les règles propres à l'organisation.")
 
@@ -46,7 +46,7 @@ Attention cependant, le logiciel ne fait qu'aider à décider, et l'organisation
 
 Imaginons un samedi, à 15 h, où quelqu'un manque à l'appel. C'est typiquement le genre de moment où le tableur rendait l'âme. Dans l'outil, on déclare l'absence, et l'écran propose les personnes qui peuvent prendre la place sans enfreindre une règle.
 
-De leur côté, les animateurs reçoivent un lien par e-mail et retrouvent leur planning sur leur téléphone, sans rien avoir à installer. Ils peuvent y confirmer leur présence, voir avec qui ils sont, ou proposer un échange que l'organisation valide ou non. Et pour ceux qui préfèrent le papier, il y a aussi un PDF. 🖨️
+De leur côté, les animateurs reçoivent un lien par e-mail et retrouvent leur planning sur leur téléphone, sans rien avoir à installer. Ils peuvent y confirmer leur présence, voir avec qui ils sont, ou proposer un échange que l'organisation valide ou non. Et pour ceux qui préfèrent le papier, il y a aussi un PDF.
 
 ![Affichage pour une télé de salle de contrôle : l'heure en grand et une carte par stand, avec le créneau en cours et les prénoms des animateurs présents](/images/planning-equipes/mural.webp "L'affichage TV, pour savoir d'un coup d'œil qui est où.")
 
