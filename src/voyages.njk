@@ -1,0 +1,20 @@
+---js
+// Travel totals from my TREK instance (src/_data/trek.js). No page without them.
+const title = 'Voyages';
+const permalink = data => Boolean(data.trek) && '/voyages/';
+const layout = 'layouts/base.njk';
+const metaDesc = 'Les voyages de Sylvain MÉTAYER en quelques chiffres : pays, villes, jours sur la route.';
+---
+{% from 'partials/macros.njk' import cmd with context %}
+<section class="section" aria-labelledby="page-title">
+  {{ cmd('wc -l voyages/') }}
+  <h1 id="page-title" class="page-title">Mes voyages en chiffres</h1>
+  <p class="page-lead">Ces chiffres viennent de mon carnet de voyage, tenu sur une instance <a href="https://github.com/liketrek/TREK">TREK</a> que j'héberge, et se mettent à jour tout seuls.</p>
+</section>
+<ul>
+  <li><strong>{{ trek.trips }}</strong> voyages</li>
+  <li><strong>{{ trek.countries }}</strong> pays</li>
+  <li><strong>{{ trek.cities }}</strong> villes</li>
+  <li><strong>{{ trek.days }}</strong> jours de voyage</li>
+  <li><strong>{{ trek.km | round }}</strong> km en avion</li>
+</ul>

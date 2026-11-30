@@ -46,5 +46,8 @@ The [slash pages](https://slashpages.net/) of this site: pages at an agreed addr
 - [/speaking](/en/talks/): my talks.
 - [/uses](/en/uses/): the hardware and software I use.
 - [/verify](/en/verify/): my online accounts, and how to verify them.
+{% if trek -%}
+- [/voyages](/voyages/): my travels in numbers (in French).
+{% endif -%}
 - [/where](/en/where/): where I am.
 - [/why](/en/why/): why this site exists.

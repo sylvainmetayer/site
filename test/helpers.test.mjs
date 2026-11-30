@@ -6,6 +6,7 @@ import { mastodonAccount } from '../src/11ty/fediverse.js';
 import markdown from '../src/utils/markdown.js';
 import check from '../src/11ty/front-matter.js';
 import { concerts } from '../src/11ty/concerts.js';
+import { pangolinHeaders } from '../src/11ty/pangolin.js';
 import { JSDOM } from 'jsdom';
 import { videoLength } from '../src/11ty/shortcodes/youtube.js';
 import { markAbbreviations } from '../src/transforms/abbreviations.js';
@@ -148,4 +149,9 @@ test('blogroll: feeds of an OPML, sorted, web links only', async () => {
     { title: 'Zed', url: 'https://z.example/', feed: 'https://z.example/feed?a=1&b=2' },
   ]);
   assert.deepEqual(blogroll(''), []);
+});
+
+test('pangolinHeaders: the access token of one resource, or nothing', () => {
+  assert.deepEqual(pangolinHeaders('TREK', { TREK_ACCESS_TOKEN_ID: '7', TREK_ACCESS_TOKEN: 'secret' }), { 'P-Access-Token-Id': '7', 'P-Access-Token': 'secret' });
+  assert.deepEqual(pangolinHeaders('TREK', { TREK_ACCESS_TOKEN_ID: '7' }), {});
 });

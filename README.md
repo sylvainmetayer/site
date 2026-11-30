@@ -73,6 +73,8 @@ Dans un article, `{% baseline 'container-queries' %}` affiche le support navigat
 
 `/concerts/` liste les concerts marqués « I was there » sur un compte setlist.fm, si le build a `SETLISTFM_API_KEY` et `SETLISTFM_USER` (l'identifiant du compte). Un concert regroupe les groupes du même jour dans la même ville ; chacun pointe vers sa setlist. Sans concert marqué, la page n'est pas générée.
 
+`/voyages/` affiche les totaux de voyage (voyages, pays, villes, jours, kilomètres en avion) lus dans l'API de lecture d'une instance TREK (`GET /api/v1/stats`), si le build a `TREK_URL` et `TREK_API_KEY` (une clé limitée à `stats`) et, pour passer Pangolin, `TREK_ACCESS_TOKEN_ID` et `TREK_ACCESS_TOKEN`. Le dernier et le prochain voyage que renvoie l'API ne sont pas repris. Sinon, la page n'est pas générée.
+
 [SocialSpec](https://socialspec.org) : `/.well-known/about.md` (bio) et `/.well-known/contact.vcf` (vCard) sont générés depuis `site.json` et `social.json`. `/.well-known/following.opml` reprend l'OPML d'une requête utilisateur FreshRSS partagée en OPML, si le build a `FRESHRSS_OPML_URL` (secret, l'URL contient le jeton FreshRSS) et, pour passer Pangolin, `FRESHRSS_ACCESS_TOKEN_ID` et `FRESHRSS_ACCESS_TOKEN`. Sinon, le fichier n'est pas généré.
 
 `dist/_redirects` est généré (`src/redirects.njk`) : les règles écrites à la main dans `src/_redirects`, puis celles du front matter, `redirect_from: [/ancienne/url/]` et `short: code` (lien court `/s/code`).
