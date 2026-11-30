@@ -3,6 +3,9 @@ name: Syndicate
 # Après le déploiement quotidien (daily_build.yml, 6 h UTC) : webmentions
 # sortantes et publication des nouveaux articles sur Mastodon et Bluesky
 # (scripts/syndicate.mjs). Sans les secrets d'un réseau, il est ignoré.
+# Publication Mastodon et Bluesky en pause : leurs variables ne sont plus
+# passées au script. Pour la reprendre, remettre MASTODON_INSTANCE,
+# MASTODON_TOKEN, BLUESKY_HANDLE et BLUESKY_APP_PASSWORD dans env.
 # Les posts publiés sont notés dans src/_data/syndication.json (les commentaires
 # des articles en viennent). main n'accepte que des PR (ruleset, homelab
 # tofu/site) : le fichier mis à jour est déposé en artefact et une issue
@@ -34,10 +37,6 @@ jobs:
 
       - name: Send webmentions and post new articles
         env:
-          MASTODON_INSTANCE: ${{ vars.MASTODON_INSTANCE }}
-          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
-          BLUESKY_HANDLE: ${{ vars.BLUESKY_HANDLE }}
-          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: node scripts/syndicate.mjs --days 2 $DRY_RUN
 
