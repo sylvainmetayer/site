@@ -130,3 +130,4 @@
 /en/verify/
 /en/where/
 /en/why/
+/voyages/
