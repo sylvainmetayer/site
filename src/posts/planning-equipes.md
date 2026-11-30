@@ -64,7 +64,7 @@ Trois choses à y tenter :
 
 Avant de vous lancer, sachez que :
 
-- toutes les données sont fictives, et la démo est remise à zéro toutes les 30 minutes (cassez ce que vous voulez, donc) ;
+- toutes les données sont fictives, et la démo est remise à zéro toutes les 30 minutes (cassez ce que vous voulez, donc). Elle s'interrompt alors une vingtaine de secondes, à l'heure pile et à la demie ;
 - l'instance est partagée : les autres visiteurs voient ce que vous saisissez, n'y mettez rien de réel ;
 - aucun e-mail ne part, et un seul calcul tourne à la fois, pendant 40 secondes au plus.
 

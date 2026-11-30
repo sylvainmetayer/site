@@ -56,7 +56,7 @@ Mon travail sur ce projet tient en trois choses.
 - un test écrit après un correctif ne prouve rien tant qu'on ne l'a pas vu rouge contre le code d'avant ;
 - « flaky » n'est pas une cause racine : chaque échec intermittent du dépôt s'est révélé être un vrai défaut.
 
-**Exploiter.** L'hébergement, le déploiement, la sécurité, les sauvegardes, la démo : c'est mon métier, et c'est la partie où je délègue le moins. **[à compléter : une phrase sur ce que tu as fait toi-même, le pen-test par exemple]**
+**Exploiter.** L'hébergement, le déploiement, la sécurité, la démo : c'est mon métier, et c'est là que je suis le plus exigeant. Même ici, un agent écrit la configuration et déploie. Mais c'est moi qui décide (où, ouvert à qui, avec quelles limites) et qui valide chaque étape.
 
 Ce que j'ai délégué, c'est l'écriture : le code, les tests, une bonne partie de la documentation. Relire, en revanche, ne se délègue pas, et c'est ce qui limite la vitesse.
 
@@ -88,7 +88,14 @@ La configuration savait déjà presque tout faire, mais avec huit variables sép
 
 Les données viennent d'un dump que l'hôte restaure toutes les trente minutes. Il n'est ni dans le dépôt ni dans l'image : l'application ne charge jamais de données de démonstration d'elle-même. [La documentation](https://planning.sylvain.dev/docs/installer/instance-de-demo/) explique comment héberger la vôtre.
 
-> **Mon rôle :** **[à compléter. Proposition : « c'est la décision où j'ai le plus pesé : le drapeau unique, le dump hors de l'image et la remise à zéro par l'hôte sont mes choix ; j'héberge l'instance. »]**
+Côté hébergement, je suis parti d'un principe : une démo publique est un service hostile par défaut.
+
+- **Un serveur à part**, séparé de la production. Une vague de visiteurs ne peut rien prendre à une instance réelle.
+- **Des sorties réseau filtrées** sur l'hôte. Même compromise, l'application ne peut ni envoyer de courrier ni joindre un réseau privé. C'est une seconde barrière, en plus du mode démo.
+- **Un test de charge avant d'ouvrir.** Il a montré que l'application tombait sous une vague de visiteurs. Plutôt que de grossir le serveur, j'ai mis un plafond de requêtes simultanées devant elle, et une page « démo saturée » au-delà.
+- **Une base recréée, pas nettoyée.** À chaque remise à zéro, la base repart du dump, puis l'application est préchauffée pour que le premier visiteur n'attende pas. Et pas de sauvegarde, par choix : tout est fictif, et tout revient dans la demi-heure.
+
+> **Mon rôle :** **[à vérifier. Le drapeau unique et le dump hors de l'image ont été conçus avec l'agent côté application : à toi de dire ce que tu y as tranché. Les quatre choix d'hébergement ci-dessus sont les tiens, d'après la session homelab : un agent a écrit la configuration, tu as décidé et validé.]**
 
 ## Les garde-fous valent mieux que ma vigilance
 
