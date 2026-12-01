@@ -2309,8 +2309,33 @@ abbr[title] {
   .cv-head .cmd,
   .skip-link,
   .no-print,
-  .cursor {
+  .cursor,
+  /* Controls and navigation of an article: of no use on paper */
+  .code-copy,
+  .share,
+  .post-source,
+  .post-links,
+  .post-nav {
     display: none !important;
+  }
+
+  /* A heading stays with what follows it, a card in one piece */
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .card {
+    break-inside: avoid;
+  }
+
+  /* The address of an external link, which cannot be followed on paper */
+  main a[href^="http"]:not(.img_link)::after {
+    content: " (" attr(href) ")";
+    margin-left: 0;
+    font-size: 0.85em;
+    font-weight: 400;
+    overflow-wrap: anywhere;
   }
 
   .page {
