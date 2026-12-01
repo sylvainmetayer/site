@@ -189,3 +189,10 @@ test('getReadingTime counts words, not tags', async () => {
   assert.equal(helpers.getReadingTime('<p></p>'), 1);
   assert.equal(helpers.getReadingTime('mot <a>lien</a>, '.repeat(200)), 2);
 });
+
+test('sourceFailed stops the production build only', async () => {
+  const { sourceFailed } = await import('../src/11ty/source-failed.js');
+  assert.throws(() => sourceFailed('trek', 'HTTP 502', null, { CF_PAGES: '1', CF_PAGES_BRANCH: 'main' }), /\[trek\] HTTP 502/);
+  assert.deepEqual(sourceFailed('trek', 'HTTP 502', [], { CF_PAGES: '1', CF_PAGES_BRANCH: 'feat/x' }), []);
+  assert.equal(sourceFailed('trek', 'HTTP 502', null, {}), null);
+});

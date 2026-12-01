@@ -81,6 +81,8 @@ Dans un article, `{% baseline 'container-queries' %}` affiche le support navigat
 
 `/pays/` liste les pays visités, traduits en français, si le build a `VISITED_COUNTRIES` : un tableau JSON de noms anglais (`["France","Germany"]`), tenu à la main dans le homelab (`tofu/site`) et posé en production seulement. Aucun appel réseau. Un nom que Node ne connaît pas sous cette forme (« Turkey », « Czech Republic ») est affiché tel quel, avec un avertissement `[visitedCountries] …` dans le log : l'écrire alors directement en français. Sinon, la page n'est pas générée.
 
+Quand setlist.fm, TREK ou Karakeep ne répond pas pendant le build de production de Cloudflare Pages, le build échoue (`src/11ty/source-failed.js`) : le déploiement de la veille reste en ligne, avec `/concerts/`, `/voyages/` et `/liens/`. Ailleurs (local, CI, previews), la page est construite sans la donnée et le log garde un avertissement au nom de la source (`[trek] …`). Les sources d'appoint (webmentions, badge carbone, YouTube, plus lus, flux suivis, étoiles GitHub, réponses Mastodon/Bluesky) restent tolérantes : une panne n'y retire qu'un élément d'une page.
+
 `dist/_redirects` est généré (`src/redirects.njk`) : les règles écrites à la main dans `src/_redirects`, puis celles du front matter, `redirect_from: [/ancienne/url/]` et `short: code` (lien court `/s/code`).
 
 L'accueil liste les articles les plus lus sur 30 jours si le build a `CF_ANALYTICS_TOKEN` (droit Account Analytics: Read), `CF_ACCOUNT_ID` et `CF_ANALYTICS_SITE_TAG` (Cloudflare Web Analytics).

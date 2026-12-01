@@ -1,6 +1,7 @@
 import { setTimeout as wait } from 'node:timers/promises';
 import Fetch from '@11ty/eleventy-fetch';
 import { concerts } from '../11ty/concerts.js';
+import { sourceFailed } from '../11ty/source-failed.js';
 
 // Concerts marked "I was there" on setlist.fm (https://api.setlist.fm), shown
 // on /concerts/. Without SETLISTFM_API_KEY and SETLISTFM_USER (local and
@@ -25,9 +26,9 @@ export default async function setlistfm() {
       setlists.push(...body.setlist);
     }
   } catch (error) {
-    // setlist.fm answers 404 while no concert is marked
-    console.warn(`[setlistfm] ${error.message}`);
-    return [];
+    // setlist.fm also answers 404 while no concert is marked: with concerts
+    // marked, a 404 is a failure like another (wrong user, API change)
+    return sourceFailed('setlistfm', error.message, []);
   }
   return concerts(setlists);
 }

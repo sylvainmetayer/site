@@ -1,5 +1,6 @@
 import Fetch from '@11ty/eleventy-fetch';
 import { pangolinHeaders } from '../11ty/pangolin.js';
+import { sourceFailed } from '../11ty/source-failed.js';
 
 // Shared links from a Karakeep list (https://karakeep.app), shown on /liens/
 // with the ones typed in the CMS (links.json). Its note becomes the comment.
@@ -34,8 +35,7 @@ export default async function karakeep() {
       cursor = page.nextCursor;
     } while (cursor);
   } catch (error) {
-    console.warn(`[karakeep] ${error.message}`);
-    return [];
+    return sourceFailed('karakeep', error.message, []);
   }
   return links;
 }
