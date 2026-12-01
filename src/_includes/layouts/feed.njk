@@ -3,7 +3,7 @@
 <?xml-stylesheet href="/feed.xsl" type="text/xsl"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ lang }}">
   <generator uri="https://11ty.dev/" version="{{ global.eleventyVersion }}">Eleventy</generator>
-  <title>{{ site.name }}</title>
+  <title>{{ site.name }}{{ ' · English' if lang == 'en' else '' }}</title>
   <subtitle>{{ site.shortDesc }}</subtitle>
   <link href="{{ helpers.url() }}{{ permalink }}" rel="self"/>
   <link href="{{ helpers.url() }}{{ langPrefix }}/"/>
@@ -28,7 +28,7 @@
       <id>{{ site.feedIdBase }}{{ post.url }}</id>
       <content type="html">
         <![CDATA[
-      {{ post.templateContent | safe }}
+      {{ post.templateContent | htmlToAbsoluteUrls(absolutePostUrl) | safe }}
     ]]>
       </content>
       {% for tag in post.data.tags %}

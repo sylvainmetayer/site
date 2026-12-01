@@ -14,7 +14,9 @@
     <link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     {% endif %}
-    <link rel="alternate" type="application/atom+xml" title="{{ site.name }}" href="{{ helpers.url() }}{{ langPrefix }}/feed.xml">
+    <link rel="alternate" type="application/atom+xml" title="{{ site.name }}{{ ' · English' if lang == 'en' else '' }}" href="{{ helpers.url() }}{{ langPrefix }}/feed.xml">
+    {# The notes have their own feed (src/notes-feed.njk) #}
+    {% if (page.url or '').startsWith('/notes/') %}<link rel="alternate" type="application/atom+xml" title="{{ site.name }} · notes" href="{{ helpers.url() }}/notes/feed.xml">{% endif %}
     {# No hreflang when either page is canonical elsewhere (article first published on
        dev.to, LinkedIn…): search engines drop clusters that point to non-canonical URLs #}
     {% if alternate and not canonical and not alternatePage.data.canonical %}

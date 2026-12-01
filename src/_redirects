@@ -91,3 +91,11 @@
 /save/ https://ref.sylvain.dev/ 301
 /referrals https://ref.sylvain.dev/ 301
 /referrals/ https://ref.sylvain.dev/ 301
+# Adresses de flux qu'on devine ou qu'un lecteur essaie d'office
+/feed/ /feed.xml 301
+/feed /feed.xml 301
+/rss.xml /feed.xml 301
+/atom.xml /feed.xml 301
+/index.xml /feed.xml 301
+/en/feed/ /en/feed.xml 301
+/en/feed /en/feed.xml 301
