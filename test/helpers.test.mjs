@@ -13,6 +13,9 @@ import { JSDOM } from 'jsdom';
 import { videoLength } from '../src/11ty/shortcodes/youtube.js';
 import { markAbbreviations } from '../src/transforms/abbreviations.js';
 
+// Kept for the tests that need the network after one that mocks fetch
+const realFetch = globalThis.fetch;
+
 test('wrap: words kept whole, at most 4 lines, ellipsis when cut', () => {
   assert.deepEqual(wrap('a b c', 3), ['a b', 'c']);
   const lines = wrap('un deux trois quatre cinq six sept huit', 9);
@@ -206,4 +209,34 @@ test('retryAfter429: one more try after a 429, none after another error', async 
   const [down, afterOutage] = failing('Bad response for https://api.example/x (502): Bad Gateway');
   await assert.rejects(retryAfter429(afterOutage, 0), /502/);
   assert.equal(down.count, 1);
+});
+
+test('freshFetch: an answer kept too long is an error, a recent one is not', async () => {
+  const { createServer } = await import('node:http');
+  const { rmSync } = await import('node:fs');
+  const { AssetCache } = await import('@11ty/eleventy-fetch');
+  const { freshFetch } = await import('../src/11ty/source-failed.js');
+  // The FreshRSS test above mocks fetch three times and only its last layer is undone
+  globalThis.fetch = realFetch;
+  let requests = 0;
+  // The source is down for good
+  const server = createServer((request, response) => {
+    requests++;
+    response.writeHead(403).end();
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const url = `http://127.0.0.1:${server.address().port}/attended`;
+  const options = { duration: '1s', type: 'json', directory: '.cache-test-fresh-fetch' };
+  try {
+    // A copy kept before the outage (eleventy-fetch keeps one instance per URL: it cannot be asked twice)
+    await new AssetCache(url, options.directory, options).save({ concerts: 2 }, 'json');
+    await new Promise(resolve => setTimeout(resolve, 1200));
+    // The copy has expired and the request is refused: it is still answered while recent enough
+    assert.deepEqual(await freshFetch(url, options), { concerts: 2 });
+    assert.equal(requests, 1);
+    await assert.rejects(freshFetch(url, options, 500), /no answer since \d{4}-\d{2}-\d{2}/);
+  } finally {
+    server.close();
+    rmSync(options.directory, { recursive: true, force: true });
+  }
 });
