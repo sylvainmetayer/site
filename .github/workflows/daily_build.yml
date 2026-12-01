@@ -1,7 +1,8 @@
 name: Daily Build
 
 # Reconstruit le site chaque matin pour publier les articles programmés et
-# mettre à jour la date de génération. Le deploy hook Cloudflare Pages
+# mettre à jour la date de génération, puis vérifie que les pages alimentées
+# par une API au build sont toujours en ligne. Le deploy hook Cloudflare Pages
 # (secret CLOUDFLARE_PAGES_DEPLOY_HOOK) est posé par homelab, tofu/site.
 on:
   schedule:
@@ -24,3 +25,28 @@ jobs:
             exit 1
           fi
           curl --fail --silent --show-error -X POST "$CLOUDFLARE_PAGES_DEPLOY_HOOK"
+
+      # Ces pages disparaissent sans bruit quand leur source ne répond pas au
+      # build (clé révoquée, API en panne) : le job passe au rouge, et le log
+      # du build Cloudflare Pages dit pourquoi (« [setlistfm] … », « [trek] … »).
+      # shortcut: attente fixe de 10 minutes, le build en prend 2 ; interroger l'API Pages si ça ne suffit plus.
+      - name: Check the pages fed at build time
+        run: |
+          sleep 600
+          missing=0
+          for path in /concerts/ /voyages/; do
+            code=$(curl --silent --max-time 30 --retry 3 --retry-delay 10 --output /dev/null --write-out '%{http_code}' "https://www.sylvain.dev$path")
+            echo "$path $code"
+            if [ "$code" != 200 ]; then
+              echo "::error::$path répond $code en production"
+              missing=1
+            fi
+          done
+          # A failed or late build leaves yesterday's site online, pages included
+          built=$(curl --silent --max-time 30 --retry 3 --retry-delay 10 https://www.sylvain.dev/humans.txt | sed -n 's/.*Last update: \([0-9-]*\).*/\1/p')
+          echo "build du $built"
+          if [ "$built" != "$(date -u +%F)" ]; then
+            echo "::error::Le site en ligne date du ${built:-?} : le build du jour n'est pas déployé"
+            missing=1
+          fi
+          exit "$missing"

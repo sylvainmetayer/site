@@ -1,3 +1,4 @@
+import { setTimeout as wait } from 'node:timers/promises';
 import Fetch from '@11ty/eleventy-fetch';
 import { concerts } from '../11ty/concerts.js';
 
@@ -12,6 +13,8 @@ export default async function setlistfm() {
   try {
     let total = Infinity;
     for (let page = 1; setlists.length < total; page++) {
+      // setlist.fm refuses bursts (429), and one refused page empties /concerts/
+      if (page > 1) await wait(600);
       const body = await Fetch(`https://api.setlist.fm/rest/1.0/user/${encodeURIComponent(SETLISTFM_USER)}/attended?p=${page}`, {
         duration: '1d',
         type: 'json',
