@@ -11,7 +11,7 @@ excerpt: "Too much spam? Tired of handing out your email address to every servic
 noToc: false
 ---
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/sylvainmetayer/alias-gandi-angular)
+[![Deploy to Netlify](/images/netlify-deploy-button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/sylvainmetayer/alias-gandi-angular)
 
 ## The idea
 

@@ -14,7 +14,7 @@ repost: dev.to
 devtoGuid: https://sylvainmetayer.fr/projet/email-alias-manager/
 ---
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/sylvainmetayer/alias-gandi-angular)
+[![Deploy to Netlify](/images/netlify-deploy-button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/sylvainmetayer/alias-gandi-angular)
 
 ## L'idée
 
