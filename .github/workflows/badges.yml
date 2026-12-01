@@ -17,10 +17,12 @@ concurrency:
   group: badges
 
 jobs:
+  # The audit runs the npm packages and a browser: read-only, its results go to
+  # the job below as an artifact
   lighthouse:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -33,6 +35,26 @@ jobs:
         run: node scripts/lighthouse-badges.mjs
         env:
           CHROME_PATH: /usr/bin/google-chrome
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: badges
+          path: badges/*.json
+          if-no-files-found: error
+          retention-days: 1
+
+  # The only job with a write token: no checkout, no package, a few JSON files
+  publish:
+    needs: lighthouse
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: badges
+          path: badges
 
       - name: Publish to the badges branch
         env:
