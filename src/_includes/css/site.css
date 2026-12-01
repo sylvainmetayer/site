@@ -613,6 +613,8 @@ samp {
 .links {
   display: flex;
   flex-wrap: wrap;
+  /* A long label (an e-mail address) wraps when the text is much enlarged */
+  overflow-wrap: anywhere;
   gap: 0.5rem 1.2rem;
   margin: 1.1rem 0 0;
   padding: 0;
@@ -1820,6 +1822,11 @@ abbr[title] {
   overflow-wrap: anywhere;
 }
 
+.cv-head .btn {
+  /* Its label wraps too, rather than leaving the button */
+  white-space: normal;
+}
+
 .cv-head h1 {
   margin: 0.4rem 0 0.3rem;
   font: 700 clamp(1.8rem, 5vw, 2.2rem)/1.1 var(--mono);
@@ -1855,10 +1862,6 @@ abbr[title] {
   padding: 0;
   list-style: none;
   /* A long word (a town, an e-mail address) wraps when the text is much enlarged */
-  overflow-wrap: anywhere;
-}
-
-.links {
   overflow-wrap: anywhere;
 }
 
