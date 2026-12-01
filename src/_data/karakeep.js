@@ -1,4 +1,5 @@
 import Fetch from '@11ty/eleventy-fetch';
+import { pangolinHeaders } from '../11ty/pangolin.js';
 
 // Shared links from a Karakeep list (https://karakeep.app), shown on /liens/
 // with the ones typed in the CMS (links.json). Its note becomes the comment.
@@ -19,7 +20,7 @@ export default async function karakeep() {
       const page = await Fetch(url.href, {
         duration: '1d',
         type: 'json',
-        fetchOptions: { headers: { Authorization: `Bearer ${KARAKEEP_API_KEY}` } },
+        fetchOptions: { headers: { ...pangolinHeaders('KARAKEEP'), Authorization: `Bearer ${KARAKEEP_API_KEY}` } },
       });
       for (const bookmark of page.bookmarks) {
         if (bookmark.content?.type !== 'link' || !/^https?:\/\//.test(bookmark.content.url)) continue;
