@@ -8,3 +8,15 @@ export function sourceFailed(name, message, fallback, env = process.env) {
   console.warn(`[${name}] ${message}`);
   return fallback;
 }
+
+// One more try, after a wait, when the source answers 429 (too many requests):
+// eleventy-fetch gives the status in the message of its error.
+export async function retryAfter429(request, delay = 5000) {
+  try {
+    return await request();
+  } catch (error) {
+    if (!/\(429\)/.test(error.message)) throw error;
+    await new Promise(resolve => setTimeout(resolve, delay));
+    return request();
+  }
+}

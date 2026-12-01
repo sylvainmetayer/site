@@ -1,7 +1,7 @@
 import { setTimeout as wait } from 'node:timers/promises';
 import Fetch from '@11ty/eleventy-fetch';
 import { concerts } from '../11ty/concerts.js';
-import { sourceFailed } from '../11ty/source-failed.js';
+import { retryAfter429, sourceFailed } from '../11ty/source-failed.js';
 
 // Concerts marked "I was there" on setlist.fm (https://api.setlist.fm), shown
 // on /concerts/. Without SETLISTFM_API_KEY and SETLISTFM_USER (local and
@@ -16,11 +16,11 @@ export default async function setlistfm() {
     for (let page = 1; setlists.length < total; page++) {
       // setlist.fm refuses bursts (429), and one refused page empties /concerts/
       if (page > 1) await wait(600);
-      const body = await Fetch(`https://api.setlist.fm/rest/1.0/user/${encodeURIComponent(SETLISTFM_USER)}/attended?p=${page}`, {
+      const body = await retryAfter429(() => Fetch(`https://api.setlist.fm/rest/1.0/user/${encodeURIComponent(SETLISTFM_USER)}/attended?p=${page}`, {
         duration: '1d',
         type: 'json',
         fetchOptions: { headers: { 'x-api-key': SETLISTFM_API_KEY, Accept: 'application/json' } },
-      });
+      }));
       if (!body.setlist?.length) break;
       total = body.total;
       setlists.push(...body.setlist);
