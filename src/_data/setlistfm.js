@@ -5,7 +5,8 @@ import { retryAfter429, sourceFailed } from '../11ty/source-failed.js';
 
 // Concerts marked "I was there" on setlist.fm (https://api.setlist.fm), shown
 // on /concerts/. Without SETLISTFM_API_KEY and SETLISTFM_USER (local and
-// preview builds), or if setlist.fm does not answer, there are none.
+// preview builds) there are none. If setlist.fm does not answer, the
+// production build stops (see sourceFailed).
 const { SETLISTFM_API_KEY, SETLISTFM_USER } = process.env;
 
 export default async function setlistfm() {
