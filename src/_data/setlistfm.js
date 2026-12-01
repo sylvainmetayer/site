@@ -1,7 +1,6 @@
 import { setTimeout as wait } from 'node:timers/promises';
-import Fetch from '@11ty/eleventy-fetch';
 import { concerts } from '../11ty/concerts.js';
-import { retryAfter429, sourceFailed } from '../11ty/source-failed.js';
+import { freshFetch, retryAfter429, sourceFailed } from '../11ty/source-failed.js';
 
 // Concerts marked "I was there" on setlist.fm (https://api.setlist.fm), shown
 // on /concerts/. Without SETLISTFM_API_KEY and SETLISTFM_USER (local and
@@ -17,11 +16,11 @@ export default async function setlistfm() {
     for (let page = 1; setlists.length < total; page++) {
       // setlist.fm refuses bursts (429), and one refused page empties /concerts/
       if (page > 1) await wait(600);
-      const body = await retryAfter429(() => Fetch(`https://api.setlist.fm/rest/1.0/user/${encodeURIComponent(SETLISTFM_USER)}/attended?p=${page}`, {
+      const body = await retryAfter429(() => freshFetch(`https://api.setlist.fm/rest/1.0/user/${encodeURIComponent(SETLISTFM_USER)}/attended?p=${page}`, {
         // Two days: with the build cache of Cloudflare Pages (.cache/ kept between
         // builds), most builds ask setlist.fm nothing, which refuses bursts (429).
-        // With that cache, eleventy-fetch also answers a failed request with the
-        // expired copy, silently: the page stays, and an outage no longer stops the build
+        // With that cache, a failed request is answered with the expired copy:
+        // the page stays, and freshFetch stops the build after three days of it
         duration: '2d',
         type: 'json',
         fetchOptions: { headers: { 'x-api-key': SETLISTFM_API_KEY, Accept: 'application/json' } },

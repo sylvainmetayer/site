@@ -1,6 +1,5 @@
-import Fetch from '@11ty/eleventy-fetch';
 import { pangolinHeaders } from '../11ty/pangolin.js';
-import { sourceFailed } from '../11ty/source-failed.js';
+import { freshFetch, sourceFailed } from '../11ty/source-failed.js';
 
 // Travel totals from my TREK instance (its read-only API, GET /api/v1/stats),
 // shown on /voyages/. Only the totals are kept: the answer also names the last
@@ -12,7 +11,7 @@ const { TREK_URL, TREK_API_KEY } = process.env;
 export default async function trek() {
   if (!TREK_URL || !TREK_API_KEY) return null;
   try {
-    const stats = await Fetch(new URL('api/v1/stats', TREK_URL.replace(/\/?$/, '/')).href, {
+    const stats = await freshFetch(new URL('api/v1/stats', TREK_URL.replace(/\/?$/, '/')).href, {
       duration: '1d',
       type: 'json',
       fetchOptions: { headers: { ...pangolinHeaders('TREK'), Authorization: `Bearer ${TREK_API_KEY}` } },

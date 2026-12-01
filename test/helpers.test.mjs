@@ -13,6 +13,9 @@ import { JSDOM } from 'jsdom';
 import { videoLength } from '../src/11ty/shortcodes/youtube.js';
 import { markAbbreviations } from '../src/transforms/abbreviations.js';
 
+// Kept for the tests that need the network after one that mocks fetch
+const realFetch = globalThis.fetch;
+
 test('wrap: words kept whole, at most 4 lines, ellipsis when cut', () => {
   assert.deepEqual(wrap('a b c', 3), ['a b', 'c']);
   const lines = wrap('un deux trois quatre cinq six sept huit', 9);
@@ -206,4 +209,32 @@ test('retryAfter429: one more try after a 429, none after another error', async 
   const [down, afterOutage] = failing('Bad response for https://api.example/x (502): Bad Gateway');
   await assert.rejects(retryAfter429(afterOutage, 0), /502/);
   assert.equal(down.count, 1);
+});
+
+test('freshFetch: an answer kept too long is an error, a recent one is not', async () => {
+  const { createServer } = await import('node:http');
+  const { rmSync } = await import('node:fs');
+  const { freshFetch } = await import('../src/11ty/source-failed.js');
+  // The FreshRSS test above mocks fetch three times and only its last layer is undone
+  globalThis.fetch = realFetch;
+  let down = false;
+  const server = createServer((request, response) => {
+    if (down) return response.writeHead(403).end();
+    response.setHeader('Content-Type', 'application/json');
+    response.end('{"concerts":2}');
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const url = `http://127.0.0.1:${server.address().port}/attended`;
+  const options = { duration: '1s', type: 'json', directory: '.cache-test-fresh-fetch' };
+  try {
+    assert.deepEqual(await freshFetch(url, options), { concerts: 2 });
+    down = true;
+    await new Promise(resolve => setTimeout(resolve, 1200));
+    // The source is down, the copy has expired: still answered while it is recent enough
+    assert.deepEqual(await freshFetch(url, options), { concerts: 2 });
+    await assert.rejects(freshFetch(url, options, 500), /no answer since \d{4}-\d{2}-\d{2}/);
+  } finally {
+    server.close();
+    rmSync(options.directory, { recursive: true, force: true });
+  }
 });
