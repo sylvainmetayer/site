@@ -30,7 +30,6 @@ const passthroughItems = {
   'src/images': 'images',
   // Requested at the root by browsers and feed readers that ignore <link rel="icon">
   'src/images/icons/favicon.ico': 'favicon.ico',
-  'src/js': 'js',
   'src/uploads': 'uploads',
   // Fonts are self-hosted to respect `font-src 'self'`.
   'node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2':
@@ -229,8 +228,8 @@ export default function eleventyConfig(config) {
   config.addFilter('jsonLd', value => JSON.stringify(value).replace(/</g, '\\u003c'));
 
   // /js/x.js -> /js/v/x.<hash>.js: a minified copy named after its content, written to
-  // dist/js/v/ at the end of the build. Only those names are cached as
-  // immutable (src/_headers); /js/x.js keeps the default cache.
+  // dist/js/v/ at the end of the build, the only copy published. Those names
+  // are cached as immutable (src/_headers).
   const hashes = new Map();
   config.on('eleventy.before', () => hashes.clear());
   config.addFilter('hashed', path => {
