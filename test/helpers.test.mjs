@@ -6,6 +6,7 @@ import { mastodonAccount } from '../src/11ty/fediverse.js';
 import { pangolinHeaders } from '../src/11ty/pangolin.js';
 import markdown from '../src/utils/markdown.js';
 import check from '../src/11ty/front-matter.js';
+import { countriesFrom, frenchCountries } from '../src/11ty/countries.js';
 import { concerts } from '../src/11ty/concerts.js';
 import { playlistVideos } from '../src/11ty/playlist.js';
 import { JSDOM } from 'jsdom';
@@ -120,6 +121,10 @@ test('freshrss: OPML kept, anything else dropped without logging the URL', async
   for (const name of ['FRESHRSS_OPML_URL', 'FRESHRSS_ACCESS_TOKEN_ID', 'FRESHRSS_ACCESS_TOKEN']) delete process.env[name];
 });
 
+test('frenchCountries: French names, sorted, unknown names kept', () => {
+  assert.deepEqual(frenchCountries(['United Kingdom', 'Germany', 'France', 'Atlantis', 'germany']), ['Allemagne', 'Atlantis', 'France', 'Royaume-Uni']);
+});
+
 test('pangolinHeaders: the access token of one resource, or nothing', () => {
   assert.deepEqual(pangolinHeaders('TREK', { TREK_ACCESS_TOKEN_ID: '7', TREK_ACCESS_TOKEN: 'secret' }), { 'P-Access-Token-Id': '7', 'P-Access-Token': 'secret' });
   assert.deepEqual(pangolinHeaders('TREK', { TREK_ACCESS_TOKEN_ID: '7' }), {});
@@ -168,4 +173,11 @@ test('playlistVideos: only the videos no session links to, newest first', () => 
     { title: 'Latest', date: '2025-03-04', url: 'https://www.youtube.com/watch?v=ccccccccccc' },
     { title: 'Old & new', date: '2023-05-02', url: 'https://www.youtube.com/watch?v=bbbbbbbbbbb' },
   ]);
+});
+
+test('countriesFrom: reads the JSON list, nothing when absent or malformed', () => {
+  assert.deepEqual(countriesFrom('["Spain", " France "]'), ['Espagne', 'France']);
+  assert.deepEqual(countriesFrom(undefined), []);
+  assert.deepEqual(countriesFrom('France'), []);
+  assert.deepEqual(countriesFrom('[1]'), []);
 });
