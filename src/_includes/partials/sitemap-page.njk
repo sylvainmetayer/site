@@ -26,6 +26,6 @@
 <h2 id="tags">{{ 'sitemap.tags' | t }}</h2>
 <ul class="post-tags">
   {% for tag in collections.postTagList %}
-    <li><a href="/tags/{{ tag }}/">#{{ tag }}</a></li>
+    <li><a href="/tags/{{ tag }}/"{% if lang != 'fr' %} lang="fr" hreflang="fr"{% endif %}>#{{ tag }}</a></li>
   {% endfor %}
 </ul>
