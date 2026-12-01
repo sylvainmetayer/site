@@ -74,7 +74,7 @@ Le code est libre, sous licence AGPL-3.0[^1], et les sources sont sur [GitHub](h
 
 Sous le capot, c'est du Java (Quarkus), un solveur[^2] (Timefold), du PostgreSQL et de l'Angular.
 
-<!-- TODO: décommenter à la publication de B : Je raconte les choix techniques dans [un second article, pour les développeurs](/article/planning-equipes-technique/). -->
+{# TODO: décommenter à la publication de B : Je raconte les choix techniques dans [un second article, pour les développeurs](/article/planning-equipes-technique/). #}
 
 ## Écrit avec des agents de code
 
