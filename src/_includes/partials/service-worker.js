@@ -34,7 +34,7 @@ const trimCache = async (cacheName, maxEntries) => {
 
 // Only complete, same-origin responses: no 404, redirect or partial content
 const putInCache = async (request, response) => {
-  if (!response.ok || response.status !== 200 || response.type !== 'basic') {
+  if (!response.ok || response.status !== 200 || response.type !== 'basic' || response.redirected) {
     return;
   }
   const cache = await caches.open(CACHE_KEYS.RUNTIME);
