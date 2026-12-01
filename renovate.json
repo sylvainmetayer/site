@@ -5,9 +5,10 @@
     "helpers:pinGitHubActionDigests",
     "group:allNonMajor"
   ],
+  "minimumReleaseAge": "7 days",
   "lockFileMaintenance": {
     "enabled": true,
-    "automerge": true
+    "automerge": false
   },
   "customManagers": [
     {
@@ -21,7 +22,7 @@
   ],
   "packageRules": [
     {
-      "description": "Tout sauf les majeures : fusion automatique une fois la CI verte",
+      "description": "Tout sauf les majeures : fusion automatique une fois la CI verte, pour des versions publiées depuis 7 jours au moins (minimumReleaseAge)",
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
       "automerge": true
     },
