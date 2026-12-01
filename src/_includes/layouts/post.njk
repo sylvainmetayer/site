@@ -36,7 +36,7 @@
         {% endif %}
         <li>{{ 'post.readingTime' | t({ minutes: readingTime }) }}</li>
         {% for tag in tags %}
-          <li><a href="/tags/{{ tag }}/" class="p-category">#{{ tag }}</a></li>
+          <li><a href="/tags/{{ tag }}/" class="p-category"{% if lang != 'fr' %} lang="fr" hreflang="fr"{% endif %}>#{{ tag }}</a></li>
         {% endfor %}
       </ul>
     </header>
@@ -86,7 +86,7 @@
 
     {% if tags %}
       <ul class="post-tags">
-        {% for tag in tags %}<li><a href="/tags/{{ tag }}/">#{{ tag }}</a></li>{% endfor %}
+        {% for tag in tags %}<li><a href="/tags/{{ tag }}/"{% if lang != 'fr' %} lang="fr" hreflang="fr"{% endif %}>#{{ tag }}</a></li>{% endfor %}
       </ul>
     {% endif %}
   </article>

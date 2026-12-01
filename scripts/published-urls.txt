@@ -28,6 +28,7 @@
 /article/tbm-interruption/
 /devto.rss.xml
 /en/
+/en/404.html
 /en/article/ansible/
 /en/article/cartographie-gdpr/
 /en/article/devoxx-france-2023/

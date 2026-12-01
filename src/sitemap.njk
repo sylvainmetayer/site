@@ -10,7 +10,10 @@ eleventyExcludeFromCollections: true
       {% set absoluteUrl %}{{ helpers.url() }}{{ item.url }}{% endset %}
       <url>
         <loc>{{ absoluteUrl }}</loc>
+        {#- A page with neither `updated` nor `date` only has the time of the build: no lastmod rather than a wrong one #}
+        {%- if item.data.updated or item.data.date %}
         <lastmod>{{ (item.data.updated or item.date) | dateToRfc3339 }}</lastmod>
+        {%- endif %}
         <changefreq>{{ item.data.changefreq or "monthly" }}</changefreq>
         <priority>{{ item.data.priority or "0.5" }}</priority>
       </url>
