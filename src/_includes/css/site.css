@@ -613,6 +613,8 @@ samp {
 .links {
   display: flex;
   flex-wrap: wrap;
+  /* A long label (an e-mail address) wraps when the text is much enlarged */
+  overflow-wrap: anywhere;
   gap: 0.5rem 1.2rem;
   margin: 1.1rem 0 0;
   padding: 0;
@@ -1814,6 +1816,17 @@ abbr[title] {
   gap: 1rem;
 }
 
+.cv-head > * {
+  /* Shrinks and wraps with a much enlarged text instead of leaving the screen */
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cv-head .btn {
+  /* Its label wraps too, rather than leaving the button */
+  white-space: normal;
+}
+
 .cv-head h1 {
   margin: 0.4rem 0 0.3rem;
   font: 700 clamp(1.8rem, 5vw, 2.2rem)/1.1 var(--mono);
@@ -1848,6 +1861,8 @@ abbr[title] {
   margin: 0;
   padding: 0;
   list-style: none;
+  /* A long word (a town, an e-mail address) wraps when the text is much enlarged */
+  overflow-wrap: anywhere;
 }
 
 .timeline > li {
@@ -1911,7 +1926,8 @@ abbr[title] {
 
 @media (max-width: 34rem) {
   .timeline > li {
-    grid-template-columns: 1fr;
+    /* minmax(0, …): a long word no longer widens the column past the screen */
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2260,6 +2276,15 @@ abbr[title] {
 /* ---------- Print (CV first) ---------- */
 
 @media print {
+  /* The language banner and the room lang-suggest.js keeps for it (inline style) */
+  .lang-suggest {
+    display: none !important;
+  }
+
+  body {
+    padding-bottom: 0 !important;
+  }
+
   /* Same specificity as the theme rules, which would otherwise win */
   :root,
   :root[data-theme],
