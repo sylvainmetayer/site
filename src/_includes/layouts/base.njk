@@ -34,6 +34,8 @@
     {% if not global.cssNakedDay %}
     {% set css %}{% include "css/site.css" %}{% endset %}
     <style>{{ css | cssmin | safe }}</style>
+    {# Without JavaScript the search button never shows: its reserved place (site.css) is given back #}
+    <noscript><style>.palette-trigger[hidden]{display:none!important}</style></noscript>
     {% endif %}
     {% block head %}{% endblock %}
   </head>
