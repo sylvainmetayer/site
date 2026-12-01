@@ -1,7 +1,8 @@
 export default {
   getReadingTime(text) {
     const wordsPerMinute = 200;
-    const numberOfWords = text.split(/\s/g).length;
+    // Tags dropped first: every highlighted token of a code block is a <span>
+    const numberOfWords = text.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
     return Math.ceil(numberOfWords / wordsPerMinute);
   },
   url() {

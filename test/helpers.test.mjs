@@ -180,4 +180,10 @@ test('countriesFrom: reads the JSON list, nothing when absent or malformed', () 
   assert.deepEqual(countriesFrom(undefined), []);
   assert.deepEqual(countriesFrom('France'), []);
   assert.deepEqual(countriesFrom('[1]'), []);
+
+test('getReadingTime counts words, not tags', async () => {
+  const { default: helpers } = await import('../src/_data/helpers.js');
+  const code = '<span class="tok-a">x</span> '.repeat(400);
+  assert.equal(helpers.getReadingTime(code), 2);
+  assert.equal(helpers.getReadingTime('<p></p>'), 0);
 });
