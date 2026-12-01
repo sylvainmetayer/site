@@ -71,7 +71,7 @@ Dans un article, `{% baseline 'container-queries' %}` affiche le support navigat
 
 `/liens/` liste les liens saisis dans le CMS (`src/_data/links.json`) et ceux d'une liste Karakeep, si le build a `KARAKEEP_URL`, `KARAKEEP_API_KEY` et `KARAKEEP_LIST_ID` (la note du favori devient le commentaire) et, pour passer Pangolin, `KARAKEEP_ACCESS_TOKEN_ID` et `KARAKEEP_ACCESS_TOKEN`. Sans liens, la page n'est pas générée.
 
-`/concerts/` liste les concerts marqués « I was there » sur un compte setlist.fm, si le build a `SETLISTFM_API_KEY` et `SETLISTFM_USER` (l'identifiant du compte). Un concert regroupe les groupes du même jour dans la même ville ; chacun pointe vers sa setlist. Sans concert marqué, la page n'est pas générée.
+`/concerts/` liste les concerts marqués « I was there » sur un compte setlist.fm, si le build a `SETLISTFM_API_KEY` et `SETLISTFM_USER` (l'identifiant du compte). La réponse de setlist.fm est gardée deux jours dans `.cache/` : sur Cloudflare Pages, ce dossier n'est conservé d'un build à l'autre que si le cache de build du projet est activé (Settings › Build › Build cache). Un concert marqué apparaît donc au plus tard deux jours après. Un concert regroupe les groupes du même jour dans la même ville ; chacun pointe vers sa setlist. Sans concert marqué, la page n'est pas générée.
 
 `/talks/` ajoute une section « Autres vidéos » avec les vidéos de la playlist YouTube de `talks.json` qu'aucune session ne cite encore (flux public de la playlist, 15 dernières vidéos, sans secret). Une fois la vidéo rangée dans `talks.json`, elle en sort.
 
