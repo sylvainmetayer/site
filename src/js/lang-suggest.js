@@ -45,15 +45,23 @@
       // Ignored, see above
     }
     banner.hidden = true;
+    if (observer) observer.disconnect();
     document.documentElement.style.scrollPaddingBottom = '';
     document.body.style.paddingBottom = '';
     // The focused button is gone: back to the content, without scrolling to it
     var main = document.getElementById('main-content');
     if (main) main.focus({ preventScroll: true });
   });
-  banner.hidden = false;
+
   // The banner is fixed at the bottom: a link reached with the keyboard must
-  // not end up under it, the last ones of the page included
-  document.documentElement.style.scrollPaddingBottom = banner.offsetHeight + 'px';
-  document.body.style.paddingBottom = banner.offsetHeight + 'px';
+  // not end up under it, the last ones of the page included. Its height changes
+  // with the width (wrapping) and the fonts, hence the observer.
+  function reserveSpace() {
+    document.documentElement.style.scrollPaddingBottom = banner.offsetHeight + 'px';
+    document.body.style.paddingBottom = banner.offsetHeight + 'px';
+  }
+  var observer = window.ResizeObserver ? new ResizeObserver(reserveSpace) : null;
+  banner.hidden = false;
+  reserveSpace();
+  if (observer) observer.observe(banner);
 })();
