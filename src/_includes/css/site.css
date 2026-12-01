@@ -1303,6 +1303,11 @@ abbr[title] {
   position: relative;
 }
 
+/* The block is dark in both themes: the accent of the light theme is under 3:1 on it */
+.code-block :focus-visible {
+  outline-color: var(--code-fg);
+}
+
 .code-copy {
   position: absolute;
   top: 0.4rem;

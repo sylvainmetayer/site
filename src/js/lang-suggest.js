@@ -45,9 +45,15 @@
       // Ignored, see above
     }
     banner.hidden = true;
+    document.documentElement.style.scrollPaddingBottom = '';
+    document.body.style.paddingBottom = '';
     // The focused button is gone: back to the content, without scrolling to it
     var main = document.getElementById('main-content');
     if (main) main.focus({ preventScroll: true });
   });
   banner.hidden = false;
+  // The banner is fixed at the bottom: a link reached with the keyboard must
+  // not end up under it, the last ones of the page included
+  document.documentElement.style.scrollPaddingBottom = banner.offsetHeight + 'px';
+  document.body.style.paddingBottom = banner.offsetHeight + 'px';
 })();
