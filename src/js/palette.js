@@ -144,7 +144,7 @@
     if (dialog.open) return;
     input.value = query || '';
     list.textContent = '';
-    status.textContent = 'Chargement…';
+    status.textContent = text.loading;
     dialog.showModal();
     input.focus();
     load().then(render, function () {

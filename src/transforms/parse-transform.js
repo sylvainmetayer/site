@@ -134,7 +134,7 @@ export default async function parseTransform(value, outputPath) {
     const articleImages = [...document.querySelectorAll('main article img, .intro img')].filter(notOptimised);
     const articleEmbeds = [...document.querySelectorAll('main article iframe')];
 
-    const externalLinks = Array.from(document.querySelectorAll(`a:not([href^="${helpers.url()}"]):not([href^="#"]):not([href^="/"])`));
+    const externalLinks = Array.from(document.querySelectorAll('a[href^="http://"], a[href^="https://"]')).filter(link => !link.href.startsWith(`${helpers.url()}/`) && link.href !== helpers.url());
 
     externalLinks.forEach(item => {
       // Added to rel=me (h-card profiles), not in place of it

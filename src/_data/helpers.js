@@ -1,8 +1,9 @@
 export default {
   getReadingTime(text) {
     const wordsPerMinute = 200;
-    const numberOfWords = text.split(/\s/g).length;
-    return Math.ceil(numberOfWords / wordsPerMinute);
+    // Tags dropped first (every highlighted token of a code block is a <span>); lone punctuation, e.g. a comma after a link, is not a word
+    const numberOfWords = text.replace(/<[^<>]+>/g, ' ').split(/\s+/).filter(word => /[\p{L}\p{N}]/u.test(word)).length;
+    return Math.max(1, Math.ceil(numberOfWords / wordsPerMinute));
   },
   url() {
     // Canonical host: Cloudflare Pages serves www, the apex redirects to it
