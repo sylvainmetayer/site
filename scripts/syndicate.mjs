@@ -58,7 +58,9 @@ async function recentEntries() {
 async function endpoint(target) {
   const response = await fetchOk(target, { redirect: 'follow' });
   const header = response.headers.get('link') || '';
-  const fromHeader = header.split(',').find(part => /rel="?[^"]*\bwebmention\b/.test(part))?.match(/<([^>]*)>/)?.[1];
+  // The header comes from the page the mention is sent to: no pattern that backtracks
+  const isWebmention = part => (/rel="?([^";]*)/.exec(part)?.[1] ?? '').split(/\s+/).includes('webmention');
+  const fromHeader = /<([^>]*)>/.exec(header.split(',').find(isWebmention) ?? '')?.[1];
   if (fromHeader !== undefined) return new URL(fromHeader, response.url).href;
   if (!(response.headers.get('content-type') || '').includes('html')) return null;
   const { document } = new JSDOM(await response.text()).window;
