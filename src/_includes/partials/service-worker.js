@@ -49,7 +49,9 @@ const networkFirst = async evt => {
     return response;
   } catch {
     // Offline or network error: fall back to the cache
-    const cached = await caches.match(evt.request);
+    // The runtime copy first: the pre-cached home page dates from the installation
+    const runtime = await caches.open(CACHE_KEYS.RUNTIME);
+    const cached = (await runtime.match(evt.request)) || (await caches.match(evt.request));
     return cached || (await caches.match(OFFLINE_PAGE)) || Response.error();
   }
 };

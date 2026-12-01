@@ -6,6 +6,8 @@ const isPath = value => typeof value === 'string' && value.startsWith('/');
 
 const RULES = {
   title: value => (typeof value === 'string' && value.trim() !== '') || 'texte obligatoire',
+  // Without it the article is never published (isLive, posts.11tydata.js), silently
+  date: value => value !== undefined || 'obligatoire',
   page: value => !Number.isNaN(value.date.getTime()) || 'date invalide',
   tags: value => value === undefined || (Array.isArray(value) && value.every(tag => /^[\p{Ll}\p{N}-]+$/u.test(tag))) || 'liste de mots en minuscules, sans espace',
   excerpt: value => value === undefined || typeof value === 'string' || 'texte',

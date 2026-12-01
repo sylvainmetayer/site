@@ -44,9 +44,10 @@ test('markdown: code blocks get classes, no inline style, file name and options'
 
 test('checkPostFrontMatter: names every invalid field', () => {
   const page = { date: new Date('2020-01-01') };
-  assert.doesNotThrow(() => check({ title: 'Ok', page, tags: ['devops', 'k8s'], short: 'tf' }));
-  assert.doesNotThrow(() => check({ title: 'Brouillon', page, socialImage: false }));
-  assert.throws(() => check({ title: '', page, tags: ['Bad Tag'], canonical: 'dev.to/x' }), /title.*tags.*canonical/);
+  assert.doesNotThrow(() => check({ title: 'Ok', date: page.date, page, tags: ['devops', 'k8s'], short: 'tf' }));
+  assert.doesNotThrow(() => check({ title: 'Brouillon', date: page.date, page, socialImage: false }));
+  assert.throws(() => check({ title: 'Sans date', page }), /date : obligatoire/);
+  assert.throws(() => check({ title: '', date: page.date, page, tags: ['Bad Tag'], canonical: 'dev.to/x' }), /title.*tags.*canonical/);
 });
 
 test('videoLength: clock on the thumbnail, words for screen readers', () => {
