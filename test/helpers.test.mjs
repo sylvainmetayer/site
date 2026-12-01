@@ -13,9 +13,6 @@ import { JSDOM } from 'jsdom';
 import { videoLength } from '../src/11ty/shortcodes/youtube.js';
 import { markAbbreviations } from '../src/transforms/abbreviations.js';
 
-// Kept for the tests that need the network after one that mocks fetch
-const realFetch = globalThis.fetch;
-
 test('wrap: words kept whole, at most 4 lines, ellipsis when cut', () => {
   assert.deepEqual(wrap('a b c', 3), ['a b', 'c']);
   const lines = wrap('un deux trois quatre cinq six sept huit', 9);
@@ -109,10 +106,13 @@ test('freshrss: OPML kept, anything else dropped without logging the URL', async
   const warnings = [];
   t.mock.method(console, 'warn', message => warnings.push(message));
   let sent;
-  const reply = (body, status = 200) => t.mock.method(globalThis, 'fetch', async (url, options) => {
+  let answer;
+  // One mock for the three answers: mocking fetch three times left a fake one in place for the next tests
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
     sent = options.headers;
-    return new Response(body, { status });
+    return answer;
   });
+  const reply = (body, status = 200) => { answer = new Response(body, { status }); };
   reply('<?xml version="1.0"?><opml version="2.0"><body/></opml>');
   assert.match(await freshrss(), /<opml version/);
   assert.deepEqual(sent, { 'P-Access-Token-Id': 'id', 'P-Access-Token': 'token' });
@@ -216,8 +216,6 @@ test('freshFetch: an answer kept too long is an error, a recent one is not', asy
   const { rmSync } = await import('node:fs');
   const { AssetCache } = await import('@11ty/eleventy-fetch');
   const { freshFetch } = await import('../src/11ty/source-failed.js');
-  // The FreshRSS test above mocks fetch three times and only its last layer is undone
-  globalThis.fetch = realFetch;
   let requests = 0;
   // The source is down for good
   const server = createServer((request, response) => {
