@@ -16,7 +16,7 @@ Les grands changements du site. Le détail est dans [l'historique git]({{ global
 - **10 novembre** : [carte de visite](/carte/) web, avec vCard et QR code.
 - **8 novembre** : fichiers SocialSpec (`about.md`, `contact.vcf`, `following.opml`).
 - **30 octobre** : audit [Opquast](https://www.opquast.com/) : confidentialité, licence, [plan du site](/plan/), [glossaire](/glossaire/), recherche.
-- **29 octobre** : tags, agenda des talks, [colophon](/sous-le-capot/), [/uses](/uses/), notes et liens ; séries, articles liés et sommaire interactif ; coloration Shiki et encadrés ; partage vers Mastodon et Bluesky, webmentions sortantes, commentaires ; JSON-LD, fil d'Ariane, liens courts.
+- **29 octobre** : tags, [colophon](/sous-le-capot/), [/uses](/uses/), notes et liens ; séries, articles liés et sommaire interactif ; coloration Shiki et encadrés ; partage vers Mastodon et Bluesky, webmentions sortantes, commentaires ; JSON-LD, fil d'Ariane, liens courts.
 - **5 octobre** : nouveau design « Prompt » sur Eleventy 3, migration vers Cloudflare Pages, version anglaise du site, webmentions, palette <kbd>Ctrl</kbd>+<kbd>K</kbd>.
 - **2 octobre** : la page de parrainage déménage sur [ref.sylvain.dev](https://ref.sylvain.dev/).
 
