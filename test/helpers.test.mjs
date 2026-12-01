@@ -48,6 +48,7 @@ test('checkPostFrontMatter: names every invalid field', () => {
   assert.doesNotThrow(() => check({ title: 'Brouillon', date: page.date, page, socialImage: false }));
   assert.throws(() => check({ title: 'Sans date', page }), /date : obligatoire/);
   assert.throws(() => check({ title: 'Date vide', date: null, page }), /date : obligatoire/);
+  assert.doesNotThrow(() => check({ title: 'Brouillon sans date', draft: true, page }));
   assert.throws(() => check({ title: '', date: page.date, page, tags: ['Bad Tag'], canonical: 'dev.to/x' }), /title.*tags.*canonical/);
 });
 
