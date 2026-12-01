@@ -10,6 +10,7 @@ exclude = [
   '^https?://(www\.)?sylvain\.dev',
   # Endpoints déclarés dans <head>, pas des pages
   '^https://webmention\.io/',
+  '^https://indiekey\.id/',
   # LinkedIn répond 999 à tout client non connecté
   '^https://([a-z]+\.)?linkedin\.com/',
   # Dépôt GitLab privé : 403 sans connexion (liens marqués d'un cadenas, data-auth)
@@ -28,6 +29,14 @@ exclude = [
   # claude.ai : 403 (protection anti-robots) pour tout client automatisé,
   # 200 dans un navigateur (issue #489).
   '^https://claude\.ai/',
+  # Faux positifs vérifiés le 2026-12-01 (issue #503), 200 avec curl :
+  # Liens « source » des articles : GitHub répond 503 aux rafales des runners,
+  # et le fichier existe par construction (c'est lui qui produit la page).
+  # Les autres fichiers du dépôt (LICENSE, scripts/) restent vérifiés.
+  '^https://github\.com/sylvainmetayer/site/blob/main/src/',
+  # Playlists et chaînes YouTube : « HTTP/2 protocol error » avec le client de
+  # lychee. Les liens vers une vidéo restent vérifiés.
+  '^https://www\.youtube\.com/(playlist\?|@)',
 ]
 
 # 429 : limite de requêtes atteinte, le lien n'est pas cassé pour autant
