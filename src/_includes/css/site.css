@@ -189,6 +189,10 @@ samp {
   padding-inline: var(--gutter);
 }
 
+.u-email {
+  overflow-wrap: anywhere;
+}
+
 .visually-hidden {
   position: absolute !important;
   width: 1px;
@@ -293,6 +297,10 @@ samp {
 .brand {
   position: relative;
   display: inline-flex;
+  /* Wraps instead of leaving the screen when the text is much enlarged */
+  flex-wrap: wrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   align-items: center;
   gap: 0.4rem;
   font: 600 0.95rem/1 var(--mono);
@@ -403,7 +411,9 @@ samp {
 
 .theme-switch {
   display: flex;
-  gap: 2px;
+  flex-wrap: wrap;
+  /* Row gap: wrapped rows keep their 44px hit areas (button::after) from overlapping */
+  gap: 0.8rem 2px;
   margin: 0;
   padding: 0;
   border: 0;
@@ -769,7 +779,8 @@ samp {
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  /* min(): with enlarged text, 15rem can be wider than the screen */
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
   gap: 0.9rem;
 }
 
