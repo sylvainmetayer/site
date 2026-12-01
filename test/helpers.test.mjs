@@ -189,3 +189,21 @@ test('getReadingTime counts words, not tags', async () => {
   assert.equal(helpers.getReadingTime('<p></p>'), 1);
   assert.equal(helpers.getReadingTime('mot <a>lien</a>, '.repeat(200)), 2);
 });
+
+test('sourceFailed stops the production build only', async () => {
+  const { sourceFailed } = await import('../src/11ty/source-failed.js');
+  assert.throws(() => sourceFailed('trek', 'HTTP 502', null, { CF_PAGES: '1', CF_PAGES_BRANCH: 'main' }), /\[trek\] HTTP 502/);
+  assert.deepEqual(sourceFailed('trek', 'HTTP 502', [], { CF_PAGES: '1', CF_PAGES_BRANCH: 'feat/x' }), []);
+  assert.equal(sourceFailed('trek', 'HTTP 502', null, {}), null);
+});
+
+test('retryAfter429: one more try after a 429, none after another error', async () => {
+  const { retryAfter429 } = await import('../src/11ty/source-failed.js');
+  const failing = (message, calls = { count: 0 }) => [calls, async () => { if (calls.count++ === 0) throw new Error(message); return 'ok'; }];
+  const [refused, afterRefusal] = failing('Bad response for https://api.example/x (429): Too Many Requests');
+  assert.equal(await retryAfter429(afterRefusal, 0), 'ok');
+  assert.equal(refused.count, 2);
+  const [down, afterOutage] = failing('Bad response for https://api.example/x (502): Bad Gateway');
+  await assert.rejects(retryAfter429(afterOutage, 0), /502/);
+  assert.equal(down.count, 1);
+});
