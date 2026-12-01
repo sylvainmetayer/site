@@ -20,13 +20,14 @@ const eleventyExcludeFromCollections = true;
     <uri>{{ helpers.url() }}/</uri>
   </author>
   {%- for note in collections.notes %}
+    {%- set absoluteNoteUrl = helpers.url() + note.url %}
     <entry>
       <title>{{ note.data.title }}</title>
-      <link href="{{ helpers.url() }}{{ note.url }}"/>
+      <link href="{{ absoluteNoteUrl }}"/>
       <published>{{ note.date | dateToRfc3339 }}</published>
       <updated>{{ note.date | dateToRfc3339 }}</updated>
       <id>{{ site.feedIdBase }}{{ note.url }}</id>
-      <content type="html"><![CDATA[{{ note.templateContent | safe }}]]></content>
+      <content type="html"><![CDATA[{{ note.templateContent | htmlToAbsoluteUrls(absoluteNoteUrl) | safe }}]]></content>
     </entry>
   {%- endfor %}
 </feed>
