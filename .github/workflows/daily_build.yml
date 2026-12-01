@@ -35,11 +35,18 @@ jobs:
           sleep 600
           missing=0
           for path in /concerts/ /voyages/; do
-            code=$(curl --silent --output /dev/null --write-out '%{http_code}' "https://www.sylvain.dev$path")
+            code=$(curl --silent --max-time 30 --retry 3 --retry-delay 10 --output /dev/null --write-out '%{http_code}' "https://www.sylvain.dev$path")
             echo "$path $code"
             if [ "$code" != 200 ]; then
               echo "::error::$path répond $code en production"
               missing=1
             fi
           done
+          # A failed or late build leaves yesterday's site online, pages included
+          built=$(curl --silent --max-time 30 --retry 3 --retry-delay 10 https://www.sylvain.dev/humans.txt | sed -n 's/.*Last update: \([0-9-]*\).*/\1/p')
+          echo "build du $built"
+          if [ "$built" != "$(date -u +%F)" ]; then
+            echo "::error::Le site en ligne date du ${built:-?} : le build du jour n'est pas déployé"
+            missing=1
+          fi
           exit "$missing"
