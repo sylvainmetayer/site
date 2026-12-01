@@ -18,7 +18,11 @@ export default async function setlistfm() {
       // setlist.fm refuses bursts (429), and one refused page empties /concerts/
       if (page > 1) await wait(600);
       const body = await retryAfter429(() => Fetch(`https://api.setlist.fm/rest/1.0/user/${encodeURIComponent(SETLISTFM_USER)}/attended?p=${page}`, {
-        duration: '1d',
+        // Two days: with the build cache of Cloudflare Pages (.cache/ kept between
+        // builds), most builds ask setlist.fm nothing, which refuses bursts (429).
+        // With that cache, eleventy-fetch also answers a failed request with the
+        // expired copy, silently: the page stays, and an outage no longer stops the build
+        duration: '2d',
         type: 'json',
         fetchOptions: { headers: { 'x-api-key': SETLISTFM_API_KEY, Accept: 'application/json' } },
       }));
