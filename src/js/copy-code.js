@@ -32,11 +32,14 @@
     button.addEventListener('click', function () {
       navigator.clipboard.writeText(pre.innerText).then(function () {
         button.textContent = copied;
-        status.textContent = copied;
+        // Emptied then filled again: the same text twice in a row is announced twice
+        status.textContent = '';
+        setTimeout(function () {
+          status.textContent = copied;
+        }, 50);
         clearTimeout(timer);
         timer = setTimeout(function () {
           button.textContent = label;
-          status.textContent = '';
         }, 2000);
       }).catch(function () {
         // Permission denied or page not focused: the text stays selectable by hand
