@@ -6,7 +6,7 @@ name: Badges
 # que ces fichiers ; [skip ci] et [CF-Pages-Skip] évitent tout build (Actions, Pages).
 on:
   schedule:
-    # Après le build quotidien de 06:00 UTC
+    # Après le build quotidien de 06:00 UTC (second passage à 18:00)
     - cron: '30 6 * * *'
   workflow_dispatch:
 
