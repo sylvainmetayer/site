@@ -130,9 +130,7 @@ export default {
     'period.from': 'de {start} à {end}',
     'period.since': 'depuis {start}',
 
-    'projects.title': 'Projets',
     'projects.dir': 'projets/',
-    'projects.desc': 'Projets personnels et projets d\'études de Sylvain MÉTAYER : sources et articles associés.',
     'projects.lead': 'Projets personnels et projets d\'études, avec leur code source quand il est public. Les autres projets d\'études sont décrits dans les articles <a href="/article/projets-dut-info/">DUT</a>, <a href="/article/projets-dawin/">DAWIN</a> et <a href="/article/projets-epsi/">EPSI</a>.',
     'projects.sources': 'sources',
     'projects.sourcesOf': ' de {title}',
@@ -142,7 +140,6 @@ export default {
     'projects.pushed': 'dernier commit {date}',
     'projects.archived': 'archivé',
 
-    'talks.desc': 'Talks de Sylvain MÉTAYER (SOPS, asdf, automatisation du poste de travail, Kubernetes sur deux sites, Terraform) : slides et replays.',
     'talks.lead': 'Talks donnés en conférence et en meetup, avec les slides de chaque édition et les replays quand il y en a. Les vidéos sont aussi dans <a href="{playlist}">une playlist YouTube</a>.',
     'talks.list': 'Liste des talks',
     'talks.sessions.one': '{count} session',
@@ -153,12 +150,10 @@ export default {
     'talks.on': ' sur {context}',
     'talks.context': '{event} {year}, talk « {title} »',
     'talks.video': 'vidéo',
-    'talks.inFrench': '',
     'talks.recaps': 'Retours de conférence',
     'talks.otherVideos': 'Autres vidéos',
     'talks.slidesAndReplays': 'Slides et replays',
 
-    'cv.desc': 'Parcours de Sylvain MÉTAYER : expériences, talks, formations, certifications et compétences.',
     'cv.download': ' : télécharger le CV au format PDF, une page',
     'cv.size': '{size} Ko',
     'cv.pdf': '/uploads/CV-METAYER-Sylvain.pdf',
@@ -312,9 +307,7 @@ export default {
     'period.from': 'from {start} to {end}',
     'period.since': 'since {start}',
 
-    'projects.title': 'Projects',
     'projects.dir': 'projects/',
-    'projects.desc': 'Personal and school projects by Sylvain MÉTAYER: source code and related articles.',
     'projects.lead': 'Personal and school projects, with their source code when it is public. Other school projects are described (in French) in the <a href="/article/projets-dut-info/">DUT</a>, <a href="/article/projets-dawin/">DAWIN</a> and <a href="/article/projets-epsi/">EPSI</a> articles.',
     'projects.sources': 'source',
     'projects.sourcesOf': ' of {title}',
@@ -324,7 +317,6 @@ export default {
     'projects.pushed': 'last commit {date}',
     'projects.archived': 'archived',
 
-    'talks.desc': 'Talks by Sylvain MÉTAYER (SOPS, asdf, workstation automation, Kubernetes across two sites, Terraform): slides and recordings.',
     'talks.lead': 'Talks given at conferences and meetups, in French, with the slides of each edition and the recordings when there are some. The videos are also in <a href="{playlist}">a YouTube playlist</a>.',
     'talks.list': 'List of talks',
     'talks.sessions.one': '{count} session',
@@ -335,12 +327,10 @@ export default {
     'talks.on': ' about {context}',
     'talks.context': '{event} {year}, talk “{title}”',
     'talks.video': 'video',
-    'talks.inFrench': 'in French',
     'talks.recaps': 'Conference recaps',
     'talks.otherVideos': 'Other videos',
     'talks.slidesAndReplays': 'Slides and recordings',
 
-    'cv.desc': 'Career of Sylvain MÉTAYER: experience, talks, education, certifications and skills.',
     'cv.download': ': download the one-page CV as a PDF',
     'cv.size': '{size} kB',
     'cv.pdf': '/uploads/CV-METAYER-Sylvain-en.pdf',

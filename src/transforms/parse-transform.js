@@ -149,9 +149,7 @@ export default async function parseTransform(value, outputPath) {
     const imagesWithLink = [...document.querySelectorAll("a:not([class])>img")];
     if (imagesWithLink.length > 0) {
       imagesWithLink.forEach(image => {
-        const newLink = image.parentNode;
-        newLink.classList.add("img_link");
-        image.parentNode.replaceWith(newLink);
+        image.parentNode.classList.add("img_link");
       });
     }
 
