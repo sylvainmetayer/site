@@ -140,7 +140,7 @@ export default async function parseTransform(value, outputPath) {
       // Added to rel=me (h-card profiles), not in place of it
       item.relList.add("external");
       item.dataset.external = "";
-    })
+    });
 
 
     // Add class to a element when their is an image as direct child.
@@ -242,7 +242,7 @@ export default async function parseTransform(value, outputPath) {
     // becomes the <caption> of that table
     document.querySelectorAll('main .prose table').forEach(table => {
       const paragraph = table.previousElementSibling;
-      const caption = paragraph?.tagName === 'P' && paragraph.innerHTML.match(/^Table(?:au)?(?:\s|&nbsp;)?:\s*([\s\S]+)$/);
+      const caption = paragraph?.tagName === 'P' && paragraph.innerHTML.match(/^Table(?:au)?(?:\s|&nbsp;)?:([\s\S]+)$/);
       if (!caption) return;
       table.prepend(Object.assign(document.createElement('caption'), { innerHTML: caption[1].trim() }));
       paragraph.remove();
