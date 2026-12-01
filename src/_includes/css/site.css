@@ -2315,7 +2315,8 @@ abbr[title] {
   .share,
   .post-source,
   .post-links,
-  .post-nav {
+  .post-nav,
+  .webmentions {
     display: none !important;
   }
 
@@ -2330,7 +2331,7 @@ abbr[title] {
   }
 
   /* The address of an external link, which cannot be followed on paper */
-  main a[href^="http"]:not(.img_link)::after {
+  main a[data-external]:not(.img_link)::after {
     content: " (" attr(href) ")";
     margin-left: 0;
     font-size: 0.85em;
