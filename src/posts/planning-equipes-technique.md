@@ -99,7 +99,9 @@ S'il y a une leçon que je retiens, c'est celle-là. Sur un projet de cette tail
 - un renommage a déplacé 13 clés JSON d'un coup, avec un build vert. Un test gèle maintenant les clés de chaque type exposé ;
 - en production, toutes les icônes ont disparu à cause de la politique de sécurité du contenu. Le HTML était valide et les tests verts, seul un vrai navigateur le montrait. Un script le contrôle depuis.
 
-Aujourd'hui, 1 405 tests tournent sans conteneur en une minute trente, et des tests de mutation passent chaque nuit. Plusieurs de ces garde-fous vérifient aussi qu'ils trouvent encore quelque chose, parce qu'un scan qui ne regarde plus rien passe au vert lui aussi.
+La relecture par un second agent attrape aussi des défauts avant même la fusion. Un exemple récent : en ajoutant deux routes qui fabriquent des documents pour toute l'équipe, l'agent les avait laissées ouvertes au compte en lecture seule. Or ces PDF portent le lien et le QR code personnels de chaque animateur. L'agent relecteur l'a relevé, et la correction est partie avec son test dans le même changement, si bien que rien n'a été publié dans cet état. La règle existait pourtant déjà ([ADR 0099](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0099-le-lecteur-voit-sans-rien-ecrire.md)), et c'est bien pour ça qu'elle a maintenant un test de plus.
+
+Aujourd'hui, plus de 2 800 tests tournent sans conteneur, et des tests de mutation passent chaque nuit. Plusieurs de ces garde-fous vérifient aussi qu'ils trouvent encore quelque chose, parce qu'un scan qui ne regarde plus rien passe au vert lui aussi.
 
 ## Ce que je ne maîtrise pas (encore)
 
