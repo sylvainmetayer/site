@@ -33,7 +33,7 @@ Les [slash pages](https://slashpages.net/) de ce site : des pages à l'adresse c
 - [/links](/liens/) : ce que j'ai lu, vu ou utilisé et qui vaut le détour.
 {% endif -%}
 - [/now](/now/) : ce que je fais en ce moment.
-{% if dawarich.length -%}
+{% if visitedCountries.length -%}
 - [/pays](/pays/) : les pays où je suis passé.
 {% endif -%}
 - [/pfp](/pfp/) : mes photos de profil au fil des années.

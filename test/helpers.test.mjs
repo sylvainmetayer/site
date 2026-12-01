@@ -6,7 +6,7 @@ import { mastodonAccount } from '../src/11ty/fediverse.js';
 import { pangolinHeaders } from '../src/11ty/pangolin.js';
 import markdown from '../src/utils/markdown.js';
 import check from '../src/11ty/front-matter.js';
-import { frenchCountries } from '../src/11ty/countries.js';
+import { countriesFrom, frenchCountries } from '../src/11ty/countries.js';
 import { concerts } from '../src/11ty/concerts.js';
 import { playlistVideos } from '../src/11ty/playlist.js';
 import { JSDOM } from 'jsdom';
@@ -170,4 +170,11 @@ test('playlistVideos: only the videos no session links to, newest first', () => 
     { title: 'Latest', date: '2025-03-04', url: 'https://www.youtube.com/watch?v=ccccccccccc' },
     { title: 'Old & new', date: '2023-05-02', url: 'https://www.youtube.com/watch?v=bbbbbbbbbbb' },
   ]);
+});
+
+test('countriesFrom: reads the JSON list, nothing when absent or malformed', () => {
+  assert.deepEqual(countriesFrom('["Spain", " France "]'), ['Espagne', 'France']);
+  assert.deepEqual(countriesFrom(undefined), []);
+  assert.deepEqual(countriesFrom('France'), []);
+  assert.deepEqual(countriesFrom('[1]'), []);
 });

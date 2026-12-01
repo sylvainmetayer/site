@@ -33,7 +33,7 @@ The [slash pages](https://slashpages.net/) of this site: pages at an agreed addr
 - [/links](/liens/): what I read, watched or used and found worth sharing (in French).
 {% endif -%}
 - [/now](/en/now/): what I am up to right now.
-{% if dawarich.length -%}
+{% if visitedCountries.length -%}
 - [/pays](/pays/): the countries I have been to (in French).
 {% endif -%}
 - [/pfp](/en/pfp/): my profile pictures over the years.
