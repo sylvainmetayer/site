@@ -103,7 +103,7 @@ Ce site est fonctionnel, mais pourtant il me reste quelques petits éléments à
 Après quelques recherches, j'ai trouvé 2 solutions :
 
 1. [Isso](https://posativ.org/isso/)
-2. [Staticman](https://staticman.net/)
+2. [Staticman](https://web.archive.org/web/20260106043921/https://staticman.net/)
 
 Le premier est un serveur de commentaire basique et léger écrit en Python. Je n'ai pas encore eu beaucoup de temps à consacrer à ce sujet, notamment pour l'auto-héberger, mais je pense qu'il s'agit d'une très bonne solution et risque de me pencher dessus dans les prochaines semaines !
 
