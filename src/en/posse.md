@@ -3,7 +3,7 @@ title: POSSE
 permalink: /en/posse/
 layout: layouts/page.njk
 translationKey: posse
-updated: 2026-11-13
+updated: 2026-11-30
 metaDesc: "How the articles of sylvain.dev are published here first, then relayed to Mastodon, Bluesky and dev.to."
 ---
 

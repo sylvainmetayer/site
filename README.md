@@ -28,14 +28,14 @@ npm run check:spelling  # orthographe des contenus (cSpell, mots connus dans csp
 mise tasks         # liste des tâches
 ```
 
-mise installe Node 24 (`mise install`, voir aussi `.nvmrc`). Sans mise : `npm ci`, `npm start`, `npm run production`.
+mise installe Node 26 (`mise install`, voir aussi `.nvmrc`). Sans mise : `npm ci`, `npm start`, `npm run production`.
 
 ### Verrou des actions GitHub
 
 Les actions sont épinglées par SHA dans les workflows **et** verrouillées dans `.github/workflows/actions.lock` ([github/gh-actions-lock](https://github.com/github/gh-actions-lock), vérifié par `verify-lockfile.yml`). Après tout ajout ou changement d'un `uses:` :
 
 ```bash
-gh extension install github/gh-actions-lock --pin v0.4.1
+gh extension install github/gh-actions-lock --pin v0.5.1
 gh actions-lock --no-narrow   # sans --no-narrow, les SHA sont réécrits en tags
 gh actions-lock --verify      # lecture seule, comme la CI
 ```
