@@ -41,8 +41,8 @@
   <meta property="og:image" content="{{helpers.url() }}{{ socialImage }}"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:image" content="{{helpers.url() }}{{ socialImage }}"/>
-  <meta property="og:image:alt" content="{{ 'meta.imageAlt' | t({ title: pageTitle }) }}"/>
-  <meta name="twitter:image:alt" content="{{ 'meta.imageAlt' | t({ title: pageTitle }) }}"/>
+  <meta property="og:image:alt" content="{{ 'meta.imageAlt' | t({ title: title }) }}"/>
+  <meta name="twitter:image:alt" content="{{ 'meta.imageAlt' | t({ title: title }) }}"/>
 {% endif %}
 
 {% for me in relations.me %}
