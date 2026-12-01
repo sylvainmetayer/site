@@ -47,6 +47,9 @@ The [slash pages](https://slashpages.net/) of this site: pages at an agreed addr
 - [/since](/en/since/): for how long.
 - [/sitemap](/en/sitemap/): every page of the site.
 - [/speaking](/en/talks/): my talks.
+{% if collections.notes.length -%}
+- [/til](/notes/): short notes, what I learn day by day (in French).
+{% endif -%}
 - [/uses](/en/uses/): the hardware and software I use.
 - [/verify](/en/verify/): my online accounts, and how to verify them.
 {% if trek -%}
