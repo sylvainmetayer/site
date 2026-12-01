@@ -19,6 +19,11 @@
 /fonts/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
+# Images servies telles quelles (vidéos, GIF, icônes) : nom sans hash, même
+# règle que les polices.
+/images/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
 # Images optimisées par eleventy-img (parse-transform.js) : le nom contient un
 # hash du contenu, une nouvelle version change d'URL.
 /img/*
