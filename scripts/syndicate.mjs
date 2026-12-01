@@ -59,7 +59,7 @@ async function endpoint(target) {
   const response = await fetchOk(target, { redirect: 'follow' });
   const header = response.headers.get('link') || '';
   // The header comes from the page the mention is sent to: no pattern that backtracks
-  const isWebmention = part => (/rel="?([^";]*)/.exec(part)?.[1] ?? '').split(/\s+/).includes('webmention');
+  const isWebmention = part => (/;\s*rel="?([^";]*)/i.exec(part)?.[1] ?? '').toLowerCase().split(/\s+/).includes('webmention');
   const fromHeader = /<([^>]*)>/.exec(header.split(',').find(isWebmention) ?? '')?.[1];
   if (fromHeader !== undefined) return new URL(fromHeader, response.url).href;
   if (!(response.headers.get('content-type') || '').includes('html')) return null;
