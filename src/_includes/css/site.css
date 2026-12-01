@@ -1063,14 +1063,20 @@ abbr[title] {
 
 .prose h1::before {
   content: "# ";
+  /* Decorative: not read as part of the heading */
+  content: "# " / "";
 }
 
 .prose h2::before {
   content: "## ";
+  /* Decorative: not read as part of the heading */
+  content: "## " / "";
 }
 
 .prose h3::before {
   content: "### ";
+  /* Decorative: not read as part of the heading */
+  content: "### " / "";
 }
 
 .prose h1::before,

@@ -8,6 +8,13 @@
   var label = script.dataset.label;
   var copied = script.dataset.copied;
 
+  // One live region for the page: a region whose own button text changes is
+  // announced unevenly by screen readers
+  var status = document.createElement('span');
+  status.className = 'visually-hidden';
+  status.setAttribute('role', 'status');
+  document.body.appendChild(status);
+
   document.querySelectorAll('.prose pre').forEach(function (pre) {
     // The button sits outside <pre>, which scrolls horizontally
     var wrapper = document.createElement('div');
@@ -19,17 +26,17 @@
     button.type = 'button';
     button.className = 'code-copy';
     button.textContent = label;
-    // Screen readers announce the change to "copied"
-    button.setAttribute('aria-live', 'polite');
     wrapper.appendChild(button);
 
     var timer;
     button.addEventListener('click', function () {
       navigator.clipboard.writeText(pre.innerText).then(function () {
         button.textContent = copied;
+        status.textContent = copied;
         clearTimeout(timer);
         timer = setTimeout(function () {
           button.textContent = label;
+          status.textContent = '';
         }, 2000);
       }).catch(function () {
         // Permission denied or page not focused: the text stays selectable by hand

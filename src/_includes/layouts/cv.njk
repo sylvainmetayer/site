@@ -20,7 +20,7 @@
       <li{% if not work.data.end %} class="current"{% endif %}>
         <span class="when">{{ period(work.data.start, work.data.end, 'YYYY-MM') }}</span>
         <div>
-          <h3>{% if work.data.link %}<a href="{{ work.data.link }}">{{ work.data.title }}</a>{% else %}{{ work.data.title }}{% endif %}<small>{{ work.data.location }}</small></h3>
+          <h3>{% if work.data.link %}<a href="{{ work.data.link }}">{{ work.data.title }}</a>{% else %}{{ work.data.title }}{% endif %}<span class="visually-hidden">, </span><small>{{ work.data.location }}</small></h3>
           {% if work.data.roles %}
             <ol class="roles">
               {% for role in work.data.roles %}
@@ -65,7 +65,7 @@
       <li>
         <span class="when">{% if formation.start %}{{ formation.start }} → {% endif %}{{ formation.end }}</span>
         <div>
-          <h3>{% if formation.link %}<a href="{{ formation.link }}">{{ formation.title }}</a>{% else %}{{ formation.title }}{% endif %}<small>{{ formation.location }}</small></h3>
+          <h3>{% if formation.link %}<a href="{{ formation.link }}">{{ formation.title }}</a>{% else %}{{ formation.title }}{% endif %}<span class="visually-hidden">, </span><small>{{ formation.location }}</small></h3>
           {% if formation.description %}<div class="body"><p>{{ formation.description }}</p></div>{% endif %}
         </div>
       </li>

@@ -18,7 +18,7 @@
       <li id="{{ talk.title | slugify }}">
         <span class="when">{{ talkYears(talk) }}</span>
         <div>
-          <h3>{{ talk.title }}<small>{{ 'talks.sessions' | t({ count: talk.sessions.length }) }}</small></h3>
+          <h3>{{ talk.title }}<span class="visually-hidden">, </span><small>{{ 'talks.sessions' | t({ count: talk.sessions.length }) }}</small></h3>
           <div class="body">
             <p>{% if talk.with %}{{ 'talks.with' | t }} <a href="{{ talk.with.url }}">{{ talk.with.name }}</a> · {% endif %}<a href="{{ talk.repo }}">{{ 'projects.sources' | t }}<span class="visually-hidden">{{ 'talks.sourcesOf' | t({ title: talk.title }) }}</span></a></p>
             <ul>

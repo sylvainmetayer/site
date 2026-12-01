@@ -45,6 +45,9 @@
       // Ignored, see above
     }
     banner.hidden = true;
+    // The focused button is gone: back to the content, without scrolling to it
+    var main = document.getElementById('main-content');
+    if (main) main.focus({ preventScroll: true });
   });
   banner.hidden = false;
 })();
