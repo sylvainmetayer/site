@@ -1303,6 +1303,18 @@ abbr[title] {
   position: relative;
 }
 
+/* The block is dark in both themes: the accent of the light theme is under 3:1 on it */
+.code-block :focus-visible {
+  outline-color: var(--code-fg);
+}
+
+/* The scrollable <pre> is focusable: a ring drawn outside it would be light on the light page.
+   Also covers the blocks without the copy button wrapper */
+.prose pre:focus-visible {
+  outline-color: var(--code-fg);
+  outline-offset: -4px;
+}
+
 .code-copy {
   position: absolute;
   top: 0.4rem;
