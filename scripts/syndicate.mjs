@@ -60,7 +60,7 @@ async function endpoint(target) {
   const header = response.headers.get('link') || '';
   // The header comes from the page the mention is sent to: no pattern that backtracks
   const isWebmention = part => (/;\s*rel="?([^";]*)/i.exec(part)?.[1] ?? '').toLowerCase().split(/\s+/).includes('webmention');
-  const fromHeader = /<([^>]*)>/.exec(header.split(',').find(isWebmention) ?? '')?.[1];
+  const fromHeader = /<([^<>]*)>/.exec(header.split(',').find(isWebmention) ?? '')?.[1];
   if (fromHeader !== undefined) return new URL(fromHeader, response.url).href;
   if (!(response.headers.get('content-type') || '').includes('html')) return null;
   const { document } = new JSDOM(await response.text()).window;
