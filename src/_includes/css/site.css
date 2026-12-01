@@ -412,7 +412,8 @@ samp {
 .theme-switch {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px;
+  /* Row gap: wrapped rows keep their 44px hit areas (button::after) from overlapping */
+  gap: 0.8rem 2px;
   margin: 0;
   padding: 0;
   border: 0;
