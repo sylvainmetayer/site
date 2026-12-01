@@ -5,7 +5,12 @@ name: Daily Build
 # par une API au build sont toujours en ligne. Le deploy hook Cloudflare Pages
 # (secret CLOUDFLARE_PAGES_DEPLOY_HOOK) est posé par homelab, tofu/site.
 on:
+  # GitHub lance les tâches planifiées de ce dépôt avec 8 à 13 heures de retard
+  # (mesuré du 19 au 30 novembre 2026, à l'heure pile comme à la demie) : le
+  # passage de 18 h part donc en fin de nuit, et les articles du jour sont en
+  # ligne le matin. Celui de 6 h reste pour le jour où GitHub sera à l'heure.
   schedule:
+    - cron: '0 18 * * *'
     - cron: '0 6 * * *'
   workflow_dispatch:
 
