@@ -126,9 +126,7 @@ async function optimiseImage(document, image) {
 export default async function parseTransform(value, outputPath) {
   // outputPath is false for pages without permalink
   if (typeof outputPath === 'string' && outputPath.endsWith('.html')) {
-    const DOM = new JSDOM(value, {
-      resources: 'usable'
-    });
+    const DOM = new JSDOM(value);
 
     const document = DOM.window.document;
     // The thumbnails of {% youtube %} are already optimised

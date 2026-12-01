@@ -25,5 +25,8 @@ export default function checkPostFrontMatter(data) {
     .map(([field, rule]) => [field, rule(data[field])])
     .filter(([, result]) => result !== true)
     .map(([field, reason]) => `${field === 'page' ? 'date' : field} : ${reason}`);
+  // Without a date the article is never published (isLive, posts.11tydata.js),
+  // silently; a draft may still wait for its date
+  if (data.draft !== true && (data.date === undefined || data.date === null)) errors.push('date : obligatoire');
   if (errors.length) throw new Error(`Front matter invalide (${errors.join(' ; ')})`);
 }

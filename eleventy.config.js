@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { transformSync } from 'esbuild';
 import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import matter from 'gray-matter';
+import markdownIt from 'markdown-it';
 import QRCode from 'qrcode';
 import rssPlugin from '@11ty/eleventy-plugin-rss';
 import pluginTOC from 'eleventy-plugin-toc';
@@ -218,7 +219,9 @@ export default function eleventyConfig(config) {
   });
 
   // One line of Markdown without the <p> (comments of src/_data/links.json)
-  config.addFilter('markdownInline', text => markdownLibrary.renderInline(text));
+  // No raw HTML here: the notes of the Karakeep bookmarks come through an API
+  const inlineMarkdown = markdownIt({ breaks: true, linkify: true, typographer: true });
+  config.addFilter('markdownInline', text => inlineMarkdown.renderInline(text));
 
   // "@user@instance" -> { user, instance, url } (src/_data/site.json `mastodon`)
   config.addFilter('mastodonAccount', mastodonAccount);
