@@ -8,9 +8,9 @@
   {% if updated %}
     <meta property="article:modified_time" content="{{ updated | w3DateFilter }}">
   {% endif %}
-  {% if tags | length > 0 %}
-    <meta property="article:tag" content="{{ tags | join(' ') }}">
-  {% endif %}
+  {% for tag in tags %}
+    <meta property="article:tag" content="{{ tag }}">
+  {% endfor %}
 {% endblock %}
 
 {% block head %}
