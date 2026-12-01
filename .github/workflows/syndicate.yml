@@ -1,6 +1,6 @@
 name: Syndicate
 
-# Après le déploiement quotidien (daily_build.yml, 6 h UTC) : webmentions
+# Après le déploiement quotidien (daily_build.yml, 6 h et 18 h UTC) : webmentions
 # sortantes et publication des nouveaux articles sur Mastodon et Bluesky
 # (scripts/syndicate.mjs). Sans les secrets d'un réseau, il est ignoré.
 # Publication Mastodon et Bluesky en pause : leurs variables ne sont plus
