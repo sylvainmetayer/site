@@ -11,7 +11,9 @@ const EXCLUDED_URLS = [
   '/.11ty/'
 ];
 
-const OFFLINE_PAGE = '/offline/index.html';
+// The address without redirection: /offline/index.html answers 308, and a
+// redirected response cannot be served to a navigation
+const OFFLINE_PAGE = '/offline/';
 
 // URLS that we want to be cached when the worker is installed
 const PRE_CACHE_URLS = [
