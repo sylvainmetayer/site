@@ -1106,6 +1106,10 @@ abbr[title] {
   font-size: 0.75em;
 }
 
+.prose:lang(en) a[data-external]::after {
+  content: "↗" / "(external)";
+}
+
 /* :where() keeps the specificity of the rule above: .img_link and [data-auth] below still win */
 .prose a[data-external]:where(:lang(en))::after {
   content: "↗" / "(external)";
