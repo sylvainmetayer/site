@@ -58,9 +58,9 @@ Le plus simple pour se faire une idée reste encore d'essayer. J'ai donc mis en 
 
 Si vous ne savez pas par où commencer, voici quelques pistes :
 
-- lancer un calcul depuis **Planning**, onglet **Calculer**, et regarder le planning se remplir ;
-- ouvrir l'espace d'un animateur, comme si vous étiez dans l'équipe ;
-- cliquer sur une case du planning, et regarder qui d'autre pourrait tenir cette place.
+- lancer un calcul depuis **Planning**, onglet **Calculer**, et suivre sa progression jusqu'au résultat ;
+- ouvrir l'espace d'un animateur, comme si vous étiez dans l'équipe (le code d'accès s'affiche à l'écran) ;
+- cliquer sur un prénom dans le planning, puis sur **Remplacer**, et regarder qui d'autre pourrait tenir cette place.
 
 Quelques points à savoir avant de vous lancer :
 
@@ -78,7 +78,7 @@ Sous le capot, c'est du Java (Quarkus), un solveur[^2] (Timefold), du PostgreSQL
 
 ## Écrit avec des agents de code
 
-Comme [kdvc](/article/kdrive-version-cleaner/), ce projet est écrit avec des agents de code, mais à une tout autre échelle. kdvc m'avait pris deux soirées, alors qu'ici j'ai commencé en juillet 2026 et que le projet compte déjà une trentaine de versions.
+Comme [kdvc](/article/kdrive-version-cleaner/), ce projet est écrit avec des agents de code, mais à une tout autre échelle. kdvc m'avait pris deux soirées, alors qu'ici j'ai commencé en juillet 2026 et que le projet compte déjà plus de trente-cinq versions.
 
 Sans agents, ce projet n'existerait tout simplement pas. Seul et sur mon temps libre, je n'aurais jamais écrit en quelques mois un solveur, une interface, un espace pour les animateurs, une documentation et une démo. D'autant que beaucoup de choses étaient nouvelles pour moi, comme le droit du travail, un solveur avec autant de règles, ou tout ce qu'il faut autour du code quand on mène un produit seul. Je n'aurais sûrement pas non plus pris le temps de soigner ce qu'on laisse d'habitude de côté sur un projet perso (les tests, l'accessibilité, la traduction anglaise).
 
