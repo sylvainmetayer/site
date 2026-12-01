@@ -17,6 +17,7 @@ permissions:
 jobs:
   sonarcloud:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     # Les PR venant de forks n'ont pas accès au secret
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
 
