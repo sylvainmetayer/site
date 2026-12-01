@@ -3,7 +3,7 @@ title: Changelog
 permalink: /changelog/
 layout: layouts/page.njk
 translationKey: changelog
-updated: 2026-11-13
+updated: 2026-12-01
 redirect_from: /log/
 metaDesc: "Les grands changements de sylvain.dev, des plus récents aux plus anciens."
 ---
@@ -12,6 +12,10 @@ Les grands changements du site. Le détail est dans [l'historique git]({{ global
 
 ## 2026
 
+- **1er décembre** : temps de lecture plus juste, en-tête qui ne bouge plus au chargement.
+- **30 novembre** : page /voyages, mes voyages en chiffres ; sur [/talks](/talks/), les vidéos pas encore rangées ; la publication automatique sur Mastodon et Bluesky est en pause.
+- **27 novembre** : connexion [IndieAuth](https://indieauth.net/) déléguée, fiche du projet [planning-equipes](/projets/#planning-equipes).
+- **18 novembre** : [IndieWeb Webring](https://xn--sr8hvo.ws/) en pied de page, texte plus large sur grand écran.
 - **13 novembre** : page /concerts, alimentée depuis setlist.fm, et les [slash pages](/slashes/).
 - **10 novembre** : [carte de visite](/carte/) web, avec vCard et QR code.
 - **8 novembre** : fichiers SocialSpec (`about.md`, `contact.vcf`, `following.opml`).

@@ -3,7 +3,7 @@ title: Now
 permalink: /en/now/
 layout: layouts/page.njk
 translationKey: now
-updated: 2026-11-27
+updated: 2026-12-01
 metaDesc: "What Sylvain MÉTAYER is working on right now: work, side projects, homelab."
 ---
 
@@ -15,7 +15,7 @@ Developer at onepoint in Bordeaux since 2017, on backend, DevOps, CI and infrast
 
 ## Side projects
 
-- **[planning-equipes](https://planning.sylvain.dev/en/)**: a project trying to make scheduling simpler for events.
+- **[planning-equipes](https://planning.sylvain.dev/en/)**: a project trying to make scheduling simpler for events. An [online demo](https://planning.sylvain.dev/en/demo/) lets you try it.
 - **[kdrive-version-cleaner](https://github.com/sylvainmetayer/kdrive-version-cleaner)**: a terminal UI to browse and clean up old file versions on a kDrive.
 
 I am also still describing [my homelab](https://github.com/sylvainmetayer/homelab) as code: Proxmox, OpenTofu, Pangolin.

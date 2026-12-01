@@ -32,7 +32,7 @@ The site has no account, no form and no cookie. It only collects the following.
 - **Preferences in your browser**: the chosen theme (light, dark or automatic) and dismissing the language suggestion are saved in your browser's local storage. They are never sent to the server; clearing the site data removes them.
 - **Offline mode**: a service worker keeps a copy of the pages you visited in your browser.
 - **Videos**: YouTube videos only load when you click them, from the youtube-nocookie.com domain. [Google's privacy policy](https://policies.google.com/privacy?hl=en) then applies.
-- **Mentions and replies**: if you link to an article from your site ([webmention](https://indieweb.org/Webmention)) or reply to its post on Mastodon or Bluesky, your public name, the link and the text of your reply may be shown under the article.
+- **Mentions and replies**: if you link to an article from your site ([webmention](https://indieweb.org/Webmention)) or reply to its post on Mastodon or Bluesky when there is one, your public name, the link and the text of your reply may be shown under the article.
 
 ### Your rights
 

@@ -12,4 +12,4 @@ repo: https://github.com/sylvainmetayer/planning-equipes
 featured: true
 ---
 
-Un outil libre qui affecte automatiquement animateurs et bénévoles aux stands d'un événement, présenté sur [planning.sylvain.dev](https://planning.sylvain.dev/). {# TODO: décommenter à la publication de A : Présentation dans [l'article](/article/planning-equipes/). #}
+Un outil libre qui affecte automatiquement animateurs et bénévoles aux stands d'un événement, présenté sur [planning.sylvain.dev](https://planning.sylvain.dev/), avec une [démo en ligne](https://planning.sylvain.dev/demo/). {# TODO: décommenter à la publication de A : Présentation dans [l'article](/article/planning-equipes/). #}

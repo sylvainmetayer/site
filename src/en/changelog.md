@@ -3,7 +3,7 @@ title: Changelog
 permalink: /en/changelog/
 layout: layouts/page.njk
 translationKey: changelog
-updated: 2026-11-13
+updated: 2026-12-01
 metaDesc: "The major changes to sylvain.dev, most recent first."
 ---
 
@@ -11,6 +11,10 @@ The major changes to the site. The details are in [the git history]({{ global.re
 
 ## 2026
 
+- **1 December**: fairer reading time, header that no longer shifts while the page loads.
+- **30 November**: /voyages page (in French), my travels in figures; on [/talks](/en/talks/), the videos not filed yet; automatic posting to Mastodon and Bluesky is paused.
+- **27 November**: delegated [IndieAuth](https://indieauth.net/) sign-in, [planning-equipes](/en/projects/#planning-equipes) project card.
+- **18 November**: [IndieWeb Webring](https://xn--sr8hvo.ws/) in the footer, wider text on large screens.
 - **13 November**: /concerts page (in French), fed from setlist.fm, and the [slash pages](/en/slashes/).
 - **10 November**: web [business card](/en/card/), with vCard and QR code.
 - **8 November**: SocialSpec files (`about.md`, `contact.vcf`, `following.opml`).
