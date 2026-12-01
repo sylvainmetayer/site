@@ -28,7 +28,8 @@ export async function retryAfter429(request, delay = 5000) {
 // between builds (Cloudflare Pages build cache) a source down for good would
 // never show.
 export async function freshFetch(url, options, maxAge = 3 * 86400000) {
-  const asset = createFetch(url, options);
+  // await: an invalid source gives a rejected promise, not an instance
+  const asset = await createFetch(url, options);
   const body = await asset.queue();
   const cachedAt = asset.getCachedTimestamp();
   if (cachedAt && Date.now() - cachedAt > maxAge) {
