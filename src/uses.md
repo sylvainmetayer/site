@@ -3,7 +3,7 @@ title: Ce que j'utilise
 permalink: /uses/
 layout: layouts/page.njk
 translationKey: uses
-updated: 2026-11-12
+updated: 2026-10-29
 metaDesc: "Le matériel, les logiciels, les outils de développement et l'homelab de Sylvain MÉTAYER."
 ---
 
