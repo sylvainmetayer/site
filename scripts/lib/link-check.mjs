@@ -80,6 +80,39 @@ const hasAnchor = (ids, fragment) => {
   return !id || id.toLowerCase() === 'top' || ids.has(id) || ids.has(decode(id));
 };
 
+// What is wrong with an internal URL: 'lien' when nothing answers it, 'ancre'
+// when the page it reaches has no such id, null when all is well
+const problemOf = (build, url) => {
+  const target = locate(build.dist, build.redirects, url);
+  if (!target) return 'lien';
+  if (!target.file?.endsWith('.html')) return null;
+  if (!build.ids.has(target.file)) build.ids.set(target.file, idsOf(readFileSync(target.file, 'utf8')));
+  return hasAnchor(build.ids.get(target.file), target.fragment) ? null : 'ancre';
+};
+
+const linkLabels = { lien: 'lien cassé', ancre: 'ancre absente' };
+const redirectLabels = { lien: 'cible absente', ancre: 'ancre absente' };
+
+const attribute = /\s(?:href|src)="([^"]+)"/g;
+const pageErrors = (build, file) => {
+  const page = relative(build.dist, file);
+  const errors = [];
+  for (const [, raw] of readFileSync(file, 'utf8').matchAll(attribute)) {
+    const url = raw.replaceAll('&amp;', '&');
+    // A bare fragment links to an anchor of the page itself
+    const path = url.startsWith('#') ? `/${page}${url}` : toPath(url);
+    const found = path && problemOf(build, path);
+    if (found) errors.push(`${page}: ${linkLabels[found]} ${url}`);
+  }
+  return errors;
+};
+
+const redirectErrors = build => build.redirects.flatMap(({ from, to }) => {
+  const path = toPath(to);
+  const found = path && problemOf(build, path);
+  return found ? [`_redirects: ${redirectLabels[found]} ${from} -> ${to}`] : [];
+});
+
 // Checks the build in `dist`: every internal href/src resolves (file, directory
 // index or _redirects rule) and its fragment, if any, is an id of the target
 // page; every internal _redirects target resolves; every URL of `published`
@@ -88,45 +121,14 @@ export function checkLinks(dist, published = []) {
   const htmlFiles = htmlFilesOf(dist);
   const redirectsFile = join(dist, '_redirects');
   const redirects = existsSync(redirectsFile) ? parseRedirects(readFileSync(redirectsFile, 'utf8')) : [];
+  const build = { dist, redirects, ids: new Map() };
 
-  const idsByFile = new Map();
-  const anchorIn = (file, fragment) => {
-    if (!file.endsWith('.html')) return true;
-    if (!idsByFile.has(file)) idsByFile.set(file, idsOf(readFileSync(file, 'utf8')));
-    return hasAnchor(idsByFile.get(file), fragment);
-  };
-
-  // 'lien' when nothing answers the URL, 'ancre' when the page has no such id
-  const problem = url => {
-    const target = locate(dist, redirects, url);
-    if (!target) return 'lien';
-    return target.file && !anchorIn(target.file, target.fragment) ? 'ancre' : null;
-  };
-
-  const errors = [];
-
-  const attribute = /\s(?:href|src)="([^"]+)"/g;
-  for (const file of htmlFiles) {
-    const page = relative(dist, file);
-    for (const [, raw] of readFileSync(file, 'utf8').matchAll(attribute)) {
-      const url = raw.replaceAll('&amp;', '&');
-      // A bare fragment links to an anchor of the page itself
-      const path = url.startsWith('#') ? `/${page}${url}` : toPath(url);
-      if (path === null) continue;
-      const found = problem(path);
-      if (found) errors.push(`${page}: ${found === 'lien' ? 'lien cassé' : 'ancre absente'} ${url}`);
-    }
-  }
-
-  for (const { from, to } of redirects) {
-    const path = toPath(to);
-    const found = path === null ? null : problem(path);
-    if (found) errors.push(`_redirects: ${found === 'lien' ? 'cible' : 'ancre'} absente ${from} -> ${to}`);
-  }
-
-  for (const url of published) {
-    if (!locate(dist, redirects, url)) errors.push(`URL publiée perdue : ${url}`);
-  }
-
+  const errors = [
+    ...htmlFiles.flatMap(file => pageErrors(build, file)),
+    ...redirectErrors(build),
+    ...published
+      .filter(url => !locate(dist, redirects, url))
+      .map(url => `URL publiée perdue : ${url}`),
+  ];
   return { errors: [...new Set(errors)], pages: htmlFiles.length, redirects: redirects.length };
 }
