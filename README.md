@@ -79,7 +79,7 @@ Dans un article, `{% baseline 'container-queries' %}` affiche le support navigat
 
 `/voyages/` affiche les totaux de voyage (voyages, pays, villes, jours, kilomètres en avion) lus dans l'API de lecture d'une instance TREK (`GET /api/v1/stats`), si le build a `TREK_URL` et `TREK_API_KEY` (une clé limitée à `stats`) et, pour passer Pangolin, `TREK_ACCESS_TOKEN_ID` et `TREK_ACCESS_TOKEN`. Le dernier et le prochain voyage que renvoie l'API ne sont pas repris. Sinon, la page n'est pas générée.
 
-`/pays/` liste les pays visités, traduits en français, si le build a `VISITED_COUNTRIES` : un tableau JSON de noms anglais (`["France","Germany"]`), tenu à la main dans le homelab (`tofu/site`) et posé en production seulement. Aucun appel réseau. Un nom inconnu est affiché tel quel, avec un avertissement `[visitedCountries] …` dans le log. Sinon, la page n'est pas générée.
+`/pays/` liste les pays visités, traduits en français, si le build a `VISITED_COUNTRIES` : un tableau JSON de noms anglais (`["France","Germany"]`), tenu à la main dans le homelab (`tofu/site`) et posé en production seulement. Aucun appel réseau. Un nom que Node ne connaît pas sous cette forme (« Turkey », « Czech Republic ») est affiché tel quel, avec un avertissement `[visitedCountries] …` dans le log : l'écrire alors directement en français. Sinon, la page n'est pas générée.
 
 `dist/_redirects` est généré (`src/redirects.njk`) : les règles écrites à la main dans `src/_redirects`, puis celles du front matter, `redirect_from: [/ancienne/url/]` et `short: code` (lien court `/s/code`).
 
