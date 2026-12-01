@@ -32,7 +32,8 @@ exclude = [
   # Faux positifs vérifiés le 2026-12-01 (issue #503), 200 avec curl :
   # Liens « source » des articles : GitHub répond 503 aux rafales des runners,
   # et le fichier existe par construction (c'est lui qui produit la page).
-  '^https://github\.com/sylvainmetayer/site/blob/main/',
+  # Les autres fichiers du dépôt (LICENSE, scripts/) restent vérifiés.
+  '^https://github\.com/sylvainmetayer/site/blob/main/src/',
   # Playlists et chaînes YouTube : « HTTP/2 protocol error » avec le client de
   # lychee. Les liens vers une vidéo restent vérifiés.
   '^https://www\.youtube\.com/(playlist\?|@)',
