@@ -65,8 +65,6 @@ Tout corriger n'aurait pas eu de sens, et quelques écarts restent, en connaissa
 
 ## Et au final ?
 
-Les contrôles automatiques rassurent, mais ils ne regardent que la technique. Ici, il fallait surtout un humain pour écrire ce qui manquait.
-
 Pour une liste de règles fermées comme celle-ci, un agent IA fait très bien le travail : il n'y a pas d'avis à donner, seulement des constats à vérifier. Les décisions, elles, restent à prendre soi-même.
 
 Si vous avez un site perso, la [liste Opquast](https://checklists.opquast.com/fr/qualite-numerique/) est libre : parcourez-la, ou reprenez mon prompt en note. Je suis prêt à parier que vous y trouverez, vous aussi, quelques oublis 😉
