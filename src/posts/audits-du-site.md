@@ -9,7 +9,7 @@ tags:
   - blog
   - opquast
 redirect_from: []
-draft: true
+draft: false
 star: false
 noToc: false
 coauthors: []
@@ -36,7 +36,7 @@ L'inconvénient ? 245 règles, c'est long à vérifier à la main. J'ai donc con
 
 Sur les 245 règles, 113 ne s'appliquent pas : pas de boutique, pas de newsletter, pas de formulaire d'inscription. Sur les 130 qui restent[^1], 100 étaient respectées (soit 77 %), 21 ne l'étaient pas et 9 l'étaient en partie.
 
-La bonne nouvelle : la technique tenait la route ! En-têtes de sécurité, HTTPS, page 404, compression, cache, accessibilité, rien à redire.
+La bonne nouvelle : la technique tenait la route ! En-têtes de sécurité, HTTPS, page 404, compression, cache : rien à redire.
 
 La moins bonne ? Presque tout ce qui manquait relevait de l'éditorial et du légal : des choses qui ne cassent rien, et qu'aucun outil ne m'avait donc jamais signalées.
 
@@ -67,5 +67,5 @@ Pour une liste de règles fermées comme celle-ci, un agent IA fait très bien l
 
 Si vous avez un site perso, la [liste Opquast](https://checklists.opquast.com/fr/qualite-numerique/) est libre : parcourez-la, ou reprenez mon prompt en note. Je suis prêt à parier que vous y trouverez, vous aussi, quelques oublis 😉
 
-[^1]: Deux règles sur le parcours au clavier n'ont pas pu être vérifiées automatiquement.
+[^1]: Deux autres règles, sur le parcours au clavier, n'ont pas pu être vérifiées automatiquement : je ne les compte pas.
 [^prompt]: Pour les feignants, voici le prompt : « Lance une analyse du site https://sylvain.dev pour voir s'il est conforme aux bonnes pratiques Opquast https://checklists.opquast.com/fr/qualite-numerique/ ».
