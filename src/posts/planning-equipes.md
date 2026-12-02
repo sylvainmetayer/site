@@ -15,7 +15,7 @@ draft: true
 star: true
 noToc: false
 coauthors: []
-metaTitle: "Planning bénévoles sans tableur : Planning Équipes · Sylvain"
+metaTitle: "Planning d'évènement sans tableur : Planning Équipes · Sylvain"
 metaDesc: >-
   Planning Équipes est un logiciel libre qui place des animateurs sur les stands
   d'un évènement, Code du travail compris. Une démo en ligne permet de
