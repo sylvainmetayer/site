@@ -25,19 +25,19 @@ metaDesc: >-
 
 ## Le besoin
 
-Un ami s'est occupé de la gestion du planning d'un évènement. Au début, c'était relativement simple, quelques dizaines de personnes, un évènement de deux semaines, quelques dizaines de stands, ça pouvait encore se gérer "à la main".
+Un ami s'est occupé de la gestion du planning d'un évènement. Au début, c'était relativement simple, quelques dizaines de personnes, un évènement de deux semaines, quelques dizaines de stands, ça pouvait encore se gérer « à la main ».
 
-Année après année, l'évènement est devenu de plus en plus gros, avec un besoin de plus d'animateurs et de plus en plus de stands présents, jusqu'à arriver jusqu'à plus d'une centaines d'animateurs pour plus de 50 stands. Gérer ça à la main devenait impossible, il a alors mis en place un excel afin d'automatiser la création de ce planning. 
+Année après année, l'évènement est devenu de plus en plus gros, avec un besoin de plus d'animateurs et de plus en plus de stands présents, jusqu'à arriver à plus d'une centaine d'animateurs pour plus de 50 stands. Gérer ça à la main devenait impossible, il a alors mis en place un Excel afin d'automatiser la création de ce planning.
 
 L'avantage : ça fonctionne, et il y a même des macros pour générer un planning par personne, ainsi qu'un planning global pour l'organisation !
 
-L'inconvénient ? Un fichier excel de l'enfer, avec des milliers de cellules, et un temps pour configurer tout ça qui se comptait en dizaine d'heures, une fois le fichier maitrisé (il fallait un tuto pour que le reste de l'équipe puisse utiliser le fichier sans tout casser).
+L'inconvénient ? Un fichier Excel de l'enfer, avec des milliers de cellules, et un temps pour configurer tout ça qui se comptait en dizaines d'heures, une fois le fichier maîtrisé (il fallait un tuto pour que le reste de l'équipe puisse utiliser le fichier sans tout casser).
 
 Le deuxième inconvénient ? Un changement de dernière minute (ce qui arrive **toujours**), et c'était des heures pour refaire un planning, pour se conformer par exemple à un plan canicule de dernière minute déclaré par la préfecture.
 
-Je ne lui jette pas la pierre, loin de la, ce fichier Excel répond au besoin et permet de s'y retrouver, et je suis admiratif du travail réalisé pour paramétrer tout ça (je lui ai même recommandé d'un jour s'inscrire au [championnat du monde d'Excel](https://excel-esports.com/) !). 
+Je ne lui jette pas la pierre, loin de là, ce fichier Excel répond au besoin et permet de s'y retrouver, et je suis admiratif du travail réalisé pour paramétrer tout ça (je lui ai même recommandé d'un jour s'inscrire au [championnat du monde d'Excel](https://excel-esports.com/) !).
 
-Cependant, il devait y avoir une meilleure façon de faire pour ne pas passer des heures à configurer un planning. C'est comme ça qu'est né [Planning Équipes](/projets/#planning-equipes). L'outil a été mis au point sur les données d'une édition passée, et il servira de test lors d'une prochaine édition. Si le test en concluant, espérons que le fichier Excel pourra prendre sa retraite, bien méritée !
+Cependant, il devait y avoir une meilleure façon de faire pour ne pas passer des heures à configurer un planning. C'est comme ça qu'est né [Planning Équipes](/projets/#planning-equipes). L'outil a été mis au point sur les données d'une édition passée, et il servira de test lors d'une prochaine édition. Si le test est concluant, espérons que le fichier Excel pourra prendre sa retraite bien méritée !
 
 ## Ce que fait l'outil
 
@@ -103,7 +103,7 @@ Sans agents, ce projet n'existerait tout simplement pas. Seul et sur mon temps l
 
 En revanche, tout ça a un prix. Mon rôle a surtout été de fixer les règles, de relire et de trancher, et relire prend du temps, bien plus que ce que met l'agent à écrire le code. Je maîtrise aussi moins le code que si je l'avais écrit moi-même 🥲
 
-Enfin, des erreurs sont passées. La première version du planning avec cet outil indiquait que l'on pouvait par exemple tenir l'évènement avec moitié moins de personne que prévu, faute de contraintes assez cadrée dans l'outil. C'est la que les tests, et la connaissance métier (*"Mais dis moi Sylvain, j'ai quand même passé des soirées à chercher le minimum d'animateurs pour l'évènement, et la tu me dis que on peut faire avec largement moins, t'es sur de ton coup? "*) rentre en compte, et la réactivité qu'offre l'usage de l'IA a permis de corriger le tir rapidement, pour arriver à un outil qui aujourd'hui, est à mon sens utilisable pour votre évènement de demain 😊
+Enfin, des erreurs sont passées. La première version du planning avec cet outil indiquait que l'on pouvait par exemple tenir l'évènement avec moitié moins de personnes que prévu, faute de contraintes assez cadrées dans l'outil. C'est là que les tests, et la connaissance métier (*« Mais dis-moi Sylvain, j'ai quand même passé des soirées à chercher le minimum d'animateurs pour l'évènement, et là tu me dis qu'on peut faire avec largement moins, t'es sûr de ton coup ? »*) entrent en compte, et la réactivité qu'offre l'usage de l'IA a permis de corriger le tir rapidement, pour arriver à un outil qui, aujourd'hui, est à mon sens utilisable pour votre évènement de demain 😊
 
 ## Et maintenant ?
 
