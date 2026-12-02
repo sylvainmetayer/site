@@ -16,7 +16,7 @@ export function countByMonth(dates, months) {
 
 // [{ label, value }] per year of these dates (YYYY…), newest first
 export function countByYear(dates) {
-  const years = [...new Set(dates.map(date => date.slice(0, 4)))].sort().reverse();
+  const years = [...new Set(dates.map(date => date.slice(0, 4)))].sort((a, b) => b.localeCompare(a));
   return years.map(year => ({ label: year, value: dates.filter(date => date.startsWith(year)).length }));
 }
 
