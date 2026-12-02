@@ -46,6 +46,8 @@ Pourtant, ce n'est pas faute d'être [certifié Opquast](https://directory.opqua
 
 Le plus gênant, c'était le légal. Le site mesure son audience (sans cookie) sans le dire clairement, et rien ne précisait si l'on pouvait reprendre un article, alors que le code, lui, est libre. Les deux sont maintenant réglés : des [mentions légales](/mentions-legales/), liées dans le pied de page, et des textes sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).
 
+C'est d'autant plus vexant que je connais bien ces règles : sur les sites où j'interviens, c'est l'une des premières choses que je vérifie. Mais pour un site perso, je ne m'en étais jamais préoccupé. Les cordonniers sont toujours les plus mal chaussés, comme on dit 🙃
+
 Ensuite, une série de petites choses que je n'avais jamais remarquées :
 
 - le lien « plan du site » menait vers un fichier XML brut, il mène maintenant vers une [vraie page](/plan/) ;
