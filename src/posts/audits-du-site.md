@@ -7,16 +7,16 @@ tags:
   - blog
   - eleventy
 excerpt: "Je pensais mon site plutôt propre. Un audit des 245 règles Opquast m'a montré qu'il lui manquait surtout ce que je n'avais jamais pensé à écrire."
-metaDesc: "Retour sur l'audit Opquast (245 règles) et l'audit de design de sylvain.dev : ce qui manquait, ce qui a été corrigé, et ce que j'ai choisi de laisser."
+metaDesc: "Retour sur l'audit Opquast (245 règles) de sylvain.dev : ce qui manquait, ce qui a été corrigé, et ce que j'ai choisi de laisser."
 ---
 
-<!-- TODO Sylvain : version réécrite dans le ton de l'article Planning Équipes. Les faits et les chiffres viennent du rapport d'audit et des PR #447 et #465 ; les avis à la première personne restent à relire. -->
+<!-- TODO Sylvain : version réécrite dans le ton de l'article Planning Équipes. Les faits et les chiffres viennent du rapport d'audit et de la PR #447 ; les avis à la première personne restent à relire. -->
 
 Fin octobre, j'ai terminé [la refonte du site](/changelog/). Tout était au vert : HTML valide, accessibilité, liens… Bref, j'étais plutôt content de moi.
 
 Sauf que ces contrôles ne vérifient que ce qu'on leur demande de vérifier. Je me suis donc demandé ce que valait vraiment le site, vu par autre chose que mes propres scripts.
 
-Je l'ai fait passer à travers deux grilles : les 245 règles d'[Opquast](https://www.opquast.com/), puis un audit de design.
+Je l'ai fait passer à travers les 245 règles d'[Opquast](https://www.opquast.com/).
 
 ## Opquast, c'est quoi ?
 
@@ -24,7 +24,7 @@ Je l'ai fait passer à travers deux grilles : les 245 règles d'[Opquast](https:
 
 L'avantage : chaque règle se vérifie par oui ou par non, sans débat possible.
 
-L'inconvénient ? 245 règles, c'est long à vérifier à la main. J'ai donc confié l'audit à un agent IA, [Claude Code](https://www.anthropic.com/claude-code), qui a croisé plusieurs sources : un script d'analyse sur les 101 pages du site, les contrôles déjà présents dans le dépôt, les en-têtes renvoyés par la production, et quelques vérifications dans un navigateur. Mon rôle a été de relire le rapport et de trancher.
+L'inconvénient ? 245 règles, c'est long à vérifier à la main. J'ai donc confié l'audit à un agent IA, [Claude Code](https://www.anthropic.com/claude-code)[^prompt], qui a croisé plusieurs sources : un script d'analyse sur les 101 pages du site, les contrôles déjà présents dans le dépôt, les en-têtes renvoyés par la production, et quelques vérifications dans un navigateur. Mon rôle a été de relire le rapport et de trancher.
 
 ## Le verdict
 
@@ -60,12 +60,6 @@ Tout corriger n'aurait pas eu de sens, et trois écarts restent, en connaissance
 - le site ne choisit pas la langue à votre place, il se contente de proposer la version anglaise si votre navigateur la préfère ;
 - le script de mesure d'audience n'a pas de contrôle d'intégrité, parce qu'il change sans prévenir et qu'un contrôle le casserait. L'exception est [documentée](/sous-le-capot/).
 
-## Et le design ?
-
-Une semaine plus tard, j'ai refait l'exercice sur l'apparence, avec une grille de règles de design. Cette fois, j'avais posé une limite dès le départ : on ne touche ni à la mise en page, ni à l'allure de terminal, qui est quand même l'idée même du site.
-
-L'audit a tout de même trouvé un vrai bug (un titre coupé en deux dans les liens « article précédent »), un en-tête trop haut sur téléphone et quelques couleurs écrites en dur. Par contre, plusieurs de ses reproches visaient justement ce que j'aime dans ce site, comme la police à chasse fixe partout. Ceux-là, je les ai poliment ignorés 😊
-
 ## Et au final ?
 
 Les contrôles automatiques rassurent, mais ils ne regardent que la technique. Ici, ce qui manquait, c'était surtout du texte.
@@ -77,3 +71,4 @@ Enfin, un audit sert autant à décider ce qu'on ne corrigera pas qu'à corriger
 Si vous avez un site perso, la [liste Opquast](https://checklists.opquast.com/fr/qualite-numerique/) est libre et se parcourt en une soirée. Je suis prêt à parier que vous y trouverez, vous aussi, un « TODO » qui traîne.
 
 [^1]: Deux règles sur le parcours au clavier n'ont pas pu être vérifiées automatiquement.
+[^prompt]: Pour les feignants, voici le prompt : « Lance une analyse du site pour voir s'il est conforme aux bonnes pratiques Opquast https://checklists.opquast.com/fr/qualite-numerique/ ; Question options si besoin. Tu peux utiliser Chrome ».
