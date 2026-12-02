@@ -101,9 +101,7 @@ Comme [kdvc](/article/kdrive-version-cleaner/), ce projet est écrit avec des ag
 
 Sans agents, ce projet n'existerait tout simplement pas. Seul et sur mon temps libre, je n'aurais jamais écrit en quelques mois un solveur, une interface, un espace pour les animateurs, une documentation et une démo. D'autant que beaucoup de choses étaient nouvelles pour moi, comme le droit du travail, un solveur avec autant de règles, ou tout ce qu'il faut autour du code quand on mène un produit seul. Je n'aurais sûrement pas non plus pris le temps de soigner ce qu'on laisse d'habitude de côté sur un projet perso (les tests, l'accessibilité).
 
-En revanche, tout ça a un prix. Mon rôle a surtout été de fixer les règles, de relire et de trancher, et relire prend du temps, bien plus que ce que met l'agent à écrire le code.
-
-Je maîtrise aussi moins le code que si je l'avais écrit moi-même. C'est en partie pour ça que chaque décision structurante est écrite dans le dépôt, histoire de pouvoir m'y retrouver. 🥲
+En revanche, tout ça a un prix. Mon rôle a surtout été de fixer les règles, de relire et de trancher, et relire prend du temps, bien plus que ce que met l'agent à écrire le code. Je maîtrise aussi moins le code que si je l'avais écrit moi-même 🥲
 
 Enfin, des erreurs sont passées. La première version du planning avec cet outil indiquait que l'on pouvait par exemple tenir l'évènement avec moitié moins de personne que prévu, faute de contraintes assez cadrée dans l'outil. C'est la que les tests, et la connaissance métier (*"Mais dis moi Sylvain, j'ai quand même passé des soirées à chercher le minimum d'animateurs pour l'évènement, et la tu me dis que on peut faire avec largement moins, t'es sur de ton coup? "*) rentre en compte, et la réactivité qu'offre l'usage de l'IA a permis de corriger le tir rapidement, pour arriver à un outil qui aujourd'hui, est à mon sens utilisable pour votre évènement de demain 😊
 
