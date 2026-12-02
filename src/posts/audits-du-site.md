@@ -40,13 +40,11 @@ La bonne nouvelle : la technique tenait la route ! En-têtes de sécurité, HTTP
 
 La moins bonne ? Presque tout ce qui manquait relevait de l'éditorial et du légal : des choses qui ne cassent rien, et qu'aucun outil ne m'avait donc jamais signalées.
 
-Pourtant, ce n'est pas faute d'être [certifié Opquast](https://directory.opquast.com/fr/certificat/L1OBJQ/). Comme quoi, un rappel de temps à autre ne fait de mal à personne 😅
-
 ## Ce qui manquait
 
 Le plus gênant, c'était le légal. Le site mesure son audience (sans cookie) sans le dire clairement, et rien ne précisait si l'on pouvait reprendre un article, alors que le code, lui, est libre. Les deux sont maintenant réglés : des [mentions légales](/mentions-legales/), liées dans le pied de page, et des textes sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).
 
-C'est d'autant plus vexant que je connais bien ces règles : sur les sites où j'interviens, c'est l'une des premières choses que je vérifie. Mais pour un site perso, je ne m'en étais jamais préoccupé. Les cordonniers sont toujours les plus mal chaussés, comme on dit 🙃
+C'est d'autant plus vexant que je suis [certifié Opquast](https://directory.opquast.com/fr/certificat/L1OBJQ/) et que je connais bien ces règles : sur les sites où j'interviens, c'est l'une des premières choses que je vérifie. Mais pour un site perso, je ne m'en étais jamais préoccupé. Les cordonniers sont toujours les plus mal chaussés, comme on dit 🙃
 
 Ensuite, une série de petites choses que je n'avais jamais remarquées :
 
