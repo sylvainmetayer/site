@@ -1024,11 +1024,17 @@ samp {
   margin-top: 0.3rem;
 }
 
-/* Acronyms explained on hover (src/transforms/abbreviations.js): no dotted
-   underline, underlines are kept for links */
+/* Acronyms explained on hover (src/transforms/abbreviations.js): dotted and
+   muted, so they show without looking like a link (solid, accent color) */
 abbr[title] {
-  text-decoration: none;
+  text-decoration: underline dotted var(--muted);
+  text-underline-offset: 0.18em;
   cursor: help;
+}
+
+/* Inside a link, the link's own underline is enough */
+a abbr[title] {
+  text-decoration: none;
 }
 
 /* Glossary (/glossaire/): acronym, then its meaning */
