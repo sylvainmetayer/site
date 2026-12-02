@@ -31,7 +31,7 @@ Je l'ai fait passer à travers les 245 règles d'[Opquast](https://www.opquast.c
 
 L'avantage : chaque règle se vérifie par oui ou par non, sans débat possible.
 
-L'inconvénient ? 245 règles, c'est long à vérifier à la main. J'ai donc confié l'audit à un agent IA, [Claude Code](https://www.anthropic.com/claude-code)[^prompt], qui a croisé plusieurs sources : un script d'analyse sur les 101 pages du site, les contrôles déjà présents dans le dépôt, les en-têtes renvoyés par la production, et quelques vérifications dans un navigateur. Mon rôle a été de relire le rapport et de trancher.
+L'inconvénient ? 245 règles, c'est long à vérifier à la main. J'ai donc confié l'audit à un agent IA, [Claude Code](https://ref.sylvain.dev/claude-code/)[^prompt], qui a croisé plusieurs sources : un script d'analyse sur les 101 pages du site, les contrôles déjà présents dans le dépôt, les en-têtes renvoyés par la production, et quelques vérifications dans un navigateur. Mon rôle a été de relire le rapport et de trancher.
 
 ## Le verdict
 
