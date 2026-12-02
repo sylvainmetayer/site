@@ -101,7 +101,7 @@ Comme [kdvc](/article/kdrive-version-cleaner/), ce projet est écrit avec des ag
 
 Sans agents, ce projet n'existerait tout simplement pas. Seul et sur mon temps libre, je n'aurais jamais écrit en quelques mois un solveur, une interface, un espace pour les animateurs, une documentation et une démo. D'autant que beaucoup de choses étaient nouvelles pour moi, comme le droit du travail, un solveur avec autant de règles, ou tout ce qu'il faut autour du code quand on mène un produit seul. Je n'aurais sûrement pas non plus pris le temps de soigner ce qu'on laisse d'habitude de côté sur un projet perso (les tests, l'accessibilité).
 
-En revanche, tout ça a un prix. Mon rôle a surtout été de fixer les règles, de relire et de trancher, et relire prend du temps, bien plus que ce que met l'agent à écrire le code. Je maîtrise aussi moins le code que si je l'avais écrit moi-même 🥲
+En revanche, tout ça a un prix. Mon rôle a surtout été de fixer les règles, de relire et de trancher. Relire prend du temps, et je suis bien plus lent à relire que l'agent à écrire le code. Je maîtrise aussi moins le code que si je l'avais écrit moi-même 🥲
 
 Enfin, des erreurs sont passées. La première version du planning avec cet outil indiquait que l'on pouvait tenir l'évènement avec moitié moins de personnes que prévu, faute de contraintes assez cadrées dans l'outil.
 
