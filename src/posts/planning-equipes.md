@@ -43,9 +43,9 @@ Cependant, il devait y avoir une meilleure façon de faire pour ne pas passer de
 
 On commence par décrire son évènement, c'est-à-dire les stands, leurs horaires, et les animateurs avec leurs compétences et leurs disponibilités. Ensuite on clique sur « Calculer », et l'outil place chaque personne sur ses créneaux, en respectant cet ordre de priorité :
 
-1. **d'abord la loi** : le Code du travail n'est jamais franchi, pas plus que les incompatibilités ou les affectations imposées ;
+1. **d'abord la loi** : l'outil ne sacrifie jamais le Code du travail pour remplir une place, pas plus que les incompatibilités ou les affectations imposées ;
 2. **puis chaque place** : chaque poste est tenu, et s'il en manque un, l'outil dit lequel ;
-3. **enfin le confort** : l'équité entre animateurs, les souhaits de chacun, les journées sans trou.
+3. **enfin le confort** : l'équité entre animateurs, les souhaits de chacun, des enchaînements pas trop épuisants.
 
 ![Planning d'une journée dans l'application : une ligne par stand, une colonne par créneau, et dans chaque case les prénoms des animateurs affectés](/images/planning-equipes/planning.webp "Une journée de la Fête du jeu de Pierrefeuille, un festival inventé pour les démonstrations (aucun vrai prénom n'a été maltraité).")
 
