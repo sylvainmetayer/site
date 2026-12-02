@@ -12,14 +12,14 @@ tags:
 redirect_from: []
 short: planning
 draft: true
-star: false
+star: true
 noToc: false
 coauthors: []
 metaTitle: "Planning bénévoles sans tableur : Planning Équipes · Sylvain"
 metaDesc: >-
-  Planning Équipes est un logiciel libre qui place animateurs et bénévoles sur
-  les stands d'un événement, Code du travail compris. Une démo en ligne permet
-  de l'essayer.
+  Planning Équipes est un logiciel libre qui place des animateurs sur les stands
+  d'un événement, Code du travail compris. Une démo en ligne permet de
+  l'essayer.
 ---
 [Le site](https://planning.sylvain.dev/) [Essayer la démo](https://planning.sylvain.dev/demo/) [Sources (GitHub)](https://github.com/sylvainmetayer/planning-equipes)
 
@@ -31,14 +31,13 @@ Année après année, l'évènement est devenu de plus en plus gros, avec un bes
 
 L'avantage : ça fonctionne, et il y a même des macros pour générer un planning par personne, ainsi qu'un planning global pour l'organisation !
 
-L'inconvénient ? Un fichier excel de l'enfer, avec des milliers de cellules, et un temps pour configurer tout ça qui se comptait en dizaine d'heures, une fois le fichier maitrisé.
+L'inconvénient ? Un fichier excel de l'enfer, avec des milliers de cellules, et un temps pour configurer tout ça qui se comptait en dizaine d'heures, une fois le fichier maitrisé (il fallait un tuto pour que le reste de l'équipe puisse utiliser le fichier sans tout casser).
 
 Le deuxième inconvénient ? Un changement de dernière minute (ce qui arrive **toujours**), et c'était des heures pour refaire un planning, pour se conformer par exemple à un plan canicule de dernière minute déclaré par la préfecture.
 
-
 Je ne lui jette pas la pierre, loin de la, ce fichier Excel répond au besoin et permet de s'y retrouver, et je suis admiratif du travail réalisé pour paramétrer tout ça (je lui ai même recommandé d'un jour s'inscrire au [championnat du monde d'Excel](https://excel-esports.com/) !). 
 
-Cependant, il devait y avoir une meilleure façon de faire pour ne pas passer des heures à configurer un planning. C'est comme ça qu'est né [Planning Équipes](/projets/#planning-equipes). L'outil a été mis au point sur les données d'une édition passée, et il servira pour de vrai lors de la prochaine.
+Cependant, il devait y avoir une meilleure façon de faire pour ne pas passer des heures à configurer un planning. C'est comme ça qu'est né [Planning Équipes](/projets/#planning-equipes). L'outil a été mis au point sur les données d'une édition passée, et il servira de test lors d'une prochaine édition. Si le test en concluant, espérons que le fichier Excel pourra prendre sa retraite, bien méritée !
 
 ## Ce que fait l'outil
 
