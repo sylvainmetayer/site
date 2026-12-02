@@ -26,7 +26,9 @@ Il y a quelque temps, je suis monté sur scène pour parler d'[asdf](https://asd
 
 Aujourd'hui, je n'utilise plus asdf. Pas parce qu'il est mauvais, loin de là, mais parce que [mise](https://mise.jdx.dev/) fait la même chose, et bien plus.
 
-{# TODO Sylvain : quand et pourquoi as-tu basculé ? Un déclencheur précis (un projet, un agacement) ferait une bonne accroche. #}
+Pourtant, j'ai mis du temps à passer le cap. J'avais vu mise prendre de l'ampleur, et on vantait partout sa rapidité par rapport à asdf, mais je restais accroché à ma config asdf. Et puis, soyons honnêtes, changer d'outil, c'était aussi refaire mon talk, ou ne plus pouvoir le présenter 😅
+
+C'est finalement un collègue qui m'a décidé : il a basculé d'asdf à mise en une heure. Quelques semaines plus tard, j'ai emboîté le pas, et la migration a été tout aussi rapide.
 
 ## Ce qu'asdf faisait très bien
 
@@ -114,8 +116,6 @@ Tout n'est pas rose pour autant.
 **Les versions qui bougent.** `node = "26"` prend la dernière 26.x disponible : pratique, mais deux machines peuvent se retrouver avec deux versions différentes. Pour un projet où ça compte, j'épingle la version complète, et Renovate, qui sait lire un `mise.toml`, me propose les mises à jour.
 
 **La CI.** Si la CI installe ses outils de son côté, on maintient les versions à deux endroits, et elles finissent par diverger. Il existe une [action GitHub](https://github.com/jdx/mise-action) qui installe les outils du `mise.toml`.
-
-{# TODO Sylvain : tu n'utilises pas mise-action dans tes dépôts. Tu gères la CI comment, et faut-il le dire ? #}
 
 **mise bouge vite.** Une nouvelle version presque chaque semaine. C'est plutôt bon signe, mais il arrive qu'un comportement change. Exemple vécu : la bibliothèque SOPS intégrée à mise ne savait pas lire mes clés age post-quantiques, il a fallu lui dire de passer par le binaire `sops` (`sops.rops = false`).
 
