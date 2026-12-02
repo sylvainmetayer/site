@@ -20,7 +20,7 @@ metaDesc: >-
   Pourquoi je suis passé d'asdf à mise : versions des outils, tâches à la place
   du Makefile, et secrets SOPS déchiffrés à la volée, dans un seul mise.toml.
 ---
-{# TODO Sylvain : premier jet dans ton style. Les passages marqués TODO attendent ton vécu. #}
+{# TODO Sylvain : premier jet dans ton style, à relire et reprendre à ta façon. #}
 
 Il y a quelque temps, je suis monté sur scène pour parler d'[asdf](https://asdf-vm.com/), un outil pour gérer les versions de tous ses outils (Node, Python, Terraform…) projet par projet. Le talk est passé par le DevFest Nantes, Devoxx France et le BreizhCamp, et [les vidéos sont toujours en ligne](/talks/#asdf-un-outil-pour-toutes-vos-versions).
 
