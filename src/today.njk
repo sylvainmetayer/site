@@ -61,15 +61,10 @@ const eleventyComputed = { feedCount: data => blogroll(data.freshrss).length };
     {% endif %}
   {% endif %}
 
-  {% if githubActivity.commits or githubActivity.pullRequests %}
+  {% if githubActivity.commits %}
     <h2>Code</h2>
     <p>Mon activité publique sur <a href="https://github.com/sylvainmetayer">GitHub</a>.</p>
-    {% if githubActivity.commits %}
-      {{ chart('Commits par mois', githubActivity.commits, 'commits') }}
-    {% endif %}
-    {% if githubActivity.pullRequests %}
-      {{ chart('Pull requests fusionnées dans les projets des autres, par mois', githubActivity.pullRequests | perMonth, 'PR') }}
-    {% endif %}
+    {{ chart('Commits par mois', githubActivity.commits, 'commits') }}
   {% endif %}
 
   {% if karakeep.length or feedCount %}
