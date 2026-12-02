@@ -107,7 +107,7 @@ Enfin, des erreurs sont passées. La première version du planning avec cet outi
 
 > Mais dis-moi Sylvain, j'ai quand même passé des soirées à chercher le minimum d'animateurs pour l'évènement, et là tu me dis qu'on peut faire avec largement moins, t'es sûr de ton coup ?
 
-C'est là que les tests et la connaissance métier entrent en compte. La réactivité qu'offre l'IA a permis de corriger le tir rapidement, pour arriver à un outil qui, aujourd'hui, est à mon sens utilisable pour votre évènement de demain 😊
+C'est là que les tests et la connaissance métier entrent en compte. Grâce à l'IA, j'ai pu corriger le tir rapidement. Aujourd'hui, l'outil est à mon sens utilisable pour votre évènement de demain 😊
 
 ## Et maintenant ?
 
