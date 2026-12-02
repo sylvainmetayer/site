@@ -71,4 +71,4 @@ Enfin, un audit sert autant à décider ce qu'on ne corrigera pas qu'à corriger
 Si vous avez un site perso, la [liste Opquast](https://checklists.opquast.com/fr/qualite-numerique/) est libre et se parcourt en une soirée. Je suis prêt à parier que vous y trouverez, vous aussi, un « TODO » qui traîne.
 
 [^1]: Deux règles sur le parcours au clavier n'ont pas pu être vérifiées automatiquement.
-[^prompt]: Pour les feignants, voici le prompt : « Lance une analyse du site pour voir s'il est conforme aux bonnes pratiques Opquast https://checklists.opquast.com/fr/qualite-numerique/ ; Question options si besoin. Tu peux utiliser Chrome ».
+[^prompt]: Pour les feignants, voici le prompt : « Lance une analyse du site https://sylvain.dev pour voir s'il est conforme aux bonnes pratiques Opquast https://checklists.opquast.com/fr/qualite-numerique/ ».
