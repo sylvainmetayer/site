@@ -1,24 +1,44 @@
 ---
-title: "Planning Équipes : le planning des bénévoles, sans tableur"
-metaTitle: "Planning bénévoles sans tableur : Planning Équipes · Sylvain"
-date: "2026-11-24"
-draft: true
+title: "Planning Équipes : le planning d'un évènement, sans tableur"
+date: 2026-12-02
+updated: ""
+excerpt: >-
+  Un ami passait des dizaines d'heures sur un tableur pour faire le planning
+  d'un festival. J'en ai fait un outil libre, Planning Équipes, et une démo en
+  ligne permet de l'essayer.
 tags:
   - projet
   - open-source
-excerpt: "Un ami passait des dizaines d'heures sur un tableur pour faire le planning d'un festival. J'en ai fait un outil libre, Planning Équipes, et une démo en ligne permet de l'essayer."
-metaDesc: "Planning Équipes est un logiciel libre qui place animateurs et bénévoles sur les stands d'un événement, Code du travail compris. Une démo en ligne permet de l'essayer."
+redirect_from: []
+short: planning
+draft: true
+star: false
+noToc: false
+coauthors: []
+metaTitle: "Planning bénévoles sans tableur : Planning Équipes · Sylvain"
+metaDesc: >-
+  Planning Équipes est un logiciel libre qui place animateurs et bénévoles sur
+  les stands d'un événement, Code du travail compris. Une démo en ligne permet
+  de l'essayer.
 ---
-
 [Le site](https://planning.sylvain.dev/) [Essayer la démo](https://planning.sylvain.dev/demo/) [Sources (GitHub)](https://github.com/sylvainmetayer/planning-equipes)
 
 ## Le besoin
 
-Un ami s'occupe chaque année du planning des équipes d'un festival : plus d'une centaine d'animateurs, dont des mineurs, à répartir sur des dizaines de stands pendant deux semaines. Pour ça, il a un fichier Excel « de l'enfer », et je le dis avec admiration, parce qu'il y a là-dedans des années de réglages et des formules dans tous les coins. Chapeau à lui, ce n'est pas un travail qu'on fait à la légère.
+Un ami s'est occupé de la gestion du planning d'un évènement. Au début, c'était relativement simple, quelques dizaines de personnes, un évènement de deux semaines, quelques dizaines de stands, ça pouvait encore se gérer "à la main".
 
-Le souci, c'est qu'il lui fallait plusieurs dizaines d'heures pour le remettre à jour à chaque édition, et qu'un désistement de dernière minute pouvait tout casser (et des désistements de dernière minute, sur un festival, il y en a toujours 😩).
+Année après année, l'évènement est devenu de plus en plus gros, avec un besoin de plus d'animateurs et de plus en plus de stands présents, jusqu'à arriver jusqu'à plus d'une centaines d'animateurs pour plus de 50 stands. Gérer ça à la main devenait impossible, il a alors mis en place un excel afin d'automatiser la création de ce planning. 
 
-Je me suis dit que je pouvais lui faire gagner quelques week-ends, et c'est comme ça qu'est né [Planning Équipes](/projets/#planning-equipes). L'outil a été mis au point sur les données d'une édition passée, et il servira pour de vrai lors de la prochaine.
+L'avantage : ça fonctionne, et il y a même des macros pour générer un planning par personne, ainsi qu'un planning global pour l'organisation !
+
+L'inconvénient ? Un fichier excel de l'enfer, avec des milliers de cellules, et un temps pour configurer tout ça qui se comptait en dizaine d'heures, une fois le fichier maitrisé.
+
+Le deuxième inconvénient ? Un changement de dernière minute (ce qui arrive **toujours**), et c'était des heures pour refaire un planning, pour se conformer par exemple à un plan canicule de dernière minute déclaré par la préfecture.
+
+
+Je ne lui jette pas la pierre, loin de la, ce fichier Excel répond au besoin et permet de s'y retrouver, et je suis admiratif du travail réalisé pour paramétrer tout ça (je lui ai même recommandé d'un jour s'inscrire au [championnat du monde d'Excel](https://excel-esports.com/) !). 
+
+Cependant, il devait y avoir une meilleure façon de faire pour ne pas passer des heures à configurer un planning. C'est comme ça qu'est né [Planning Équipes](/projets/#planning-equipes). L'outil a été mis au point sur les données d'une édition passée, et il servira pour de vrai lors de la prochaine.
 
 ## Ce que fait l'outil
 
@@ -34,13 +54,13 @@ Même s'il est né pour un festival, il peut tout à fait servir pour un [salon]
 
 ## Le Code du travail, mineurs compris
 
-Une équipe d'animation compte souvent des mineurs, et les règles ne sont pas les mêmes à 15, 16 ou 18 ans : durée de la journée, pauses, travail de nuit, repos. Le tableur les gérait à coups de formules et de cases qui virent au rouge. Ça marchait, du moins tant que personne ne touchait à la mauvaise colonne.
+Une équipe d'animation compte souvent des mineurs, et les règles ne sont pas les mêmes à 15, 16 ou 18 ans : durée de la journée, pauses, travail de nuit, repos. Le tableur les gérait à coups de formules et de cases qui virent au rouge. Ça marchait, tant que personne ne touchait à la mauvaise colonne.
 
-L'outil applique à chacun le droit de son âge réel, **à la date de chaque créneau**. Quelqu'un qui fête ses 16 ans pendant l'événement change de régime ce jour-là (et oui, ça arrive). Et quand un poste est refusé, l'écran cite l'article du Code du travail concerné, ce qui évite les « mais pourquoi il ne veut pas ? ». Le détail est sur la page [Code du travail](https://planning.sylvain.dev/code-du-travail/) du site.
+Quand un poste est refusé, l'écran cite l'article du Code du travail concerné, ce qui évite les « mais pourquoi il ne veut pas ? ». Le détail est sur la page [Code du travail](https://planning.sylvain.dev/code-du-travail/) du site.
 
 ![Écran Règles du planning : la liste des obligations légales avec, pour chacune, les articles du Code du travail, ses réglages et son état, puis la politique de l'organisation avec un niveau à choisir par règle](/images/planning-equipes/regles.webp "Chaque règle légale avec ses articles, puis les règles propres à l'organisation.")
 
-Attention cependant, le logiciel ne fait qu'aider à décider, et l'organisation qui publie le planning reste l'employeur.
+Attention cependant, le logiciel ne fait qu'aider à décider, et le responsable qui publie le planning reste l'organisateur de l'évènement.
 
 ## Et le jour J ?
 
@@ -50,7 +70,7 @@ De leur côté, les animateurs reçoivent un lien par e-mail et retrouvent leur 
 
 ![Affichage pour une télé de salle de contrôle : l'heure en grand et une carte par stand, avec le créneau en cours et les prénoms des animateurs présents](/images/planning-equipes/mural.webp "L'affichage TV, pour savoir d'un coup d'œil qui est où.")
 
-Je ne vais pas recopier ici toute la liste des fonctionnalités, [le site](https://planning.sylvain.dev/) le fait mieux que moi.
+Je ne vais pas recopier ici toute la liste des fonctionnalités, [le site](https://planning.sylvain.dev/) est fait pour ça.
 
 ## Essayer la démo
 
@@ -78,15 +98,15 @@ Sous le capot, c'est du Java (Quarkus), un solveur[^2] (Timefold), du PostgreSQL
 
 ## Écrit avec des agents de code
 
-Comme [kdvc](/article/kdrive-version-cleaner/), ce projet est écrit avec des agents de code, mais à une tout autre échelle. kdvc m'avait pris deux soirées, alors qu'ici j'ai commencé en juillet 2026 et que le projet compte déjà plus de trente-cinq versions.
+Comme [kdvc](/article/kdrive-version-cleaner/), ce projet est écrit avec des agents IA, mais à une tout autre échelle. kdvc m'avait pris deux soirées, alors qu'ici j'ai commencé en juillet 2026.
 
-Sans agents, ce projet n'existerait tout simplement pas. Seul et sur mon temps libre, je n'aurais jamais écrit en quelques mois un solveur, une interface, un espace pour les animateurs, une documentation et une démo. D'autant que beaucoup de choses étaient nouvelles pour moi, comme le droit du travail, un solveur avec autant de règles, ou tout ce qu'il faut autour du code quand on mène un produit seul. Je n'aurais sûrement pas non plus pris le temps de soigner ce qu'on laisse d'habitude de côté sur un projet perso (les tests, l'accessibilité, la traduction anglaise).
+Sans agents, ce projet n'existerait tout simplement pas. Seul et sur mon temps libre, je n'aurais jamais écrit en quelques mois un solveur, une interface, un espace pour les animateurs, une documentation et une démo. D'autant que beaucoup de choses étaient nouvelles pour moi, comme le droit du travail, un solveur avec autant de règles, ou tout ce qu'il faut autour du code quand on mène un produit seul. Je n'aurais sûrement pas non plus pris le temps de soigner ce qu'on laisse d'habitude de côté sur un projet perso (les tests, l'accessibilité).
 
 En revanche, tout ça a un prix. Mon rôle a surtout été de fixer les règles, de relire et de trancher, et relire prend du temps, bien plus que ce que met l'agent à écrire le code.
 
-Je maîtrise aussi moins le code que si je l'avais écrit moi-même. C'est en partie pour ça que chaque décision d'architecture est écrite dans le dépôt, histoire de pouvoir m'y retrouver. 🥲
+Je maîtrise aussi moins le code que si je l'avais écrit moi-même. C'est en partie pour ça que chaque décision structurante est écrite dans le dépôt, histoire de pouvoir m'y retrouver. 🥲
 
-Enfin, des erreurs sont passées. Par exemple, cocher une option pour une édition l'effaçait en silence dans toutes les autres, et ça a duré deux versions. À chaque fois, j'ai fait ajouter un test ou un contrôle automatique pour que l'erreur ne revienne pas.
+Enfin, des erreurs sont passées. La première version du planning avec cet outil indiquait que l'on pouvait par exemple tenir l'évènement avec moitié moins de personne que prévu, faute de contraintes assez cadrée dans l'outil. C'est la que les tests, et la connaissance métier (*"Mais dis moi Sylvain, j'ai quand même passé des soirées à chercher le minimum d'animateurs pour l'évènement, et la tu me dis que on peut faire avec largement moins, t'es sur de ton coup? "*) rentre en compte, et la réactivité qu'offre l'usage de l'IA a permis de corriger le tir rapidement, pour arriver à un outil qui aujourd'hui, est à mon sens utilisable pour votre évènement de demain 😊
 
 ## Et maintenant ?
 
