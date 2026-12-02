@@ -39,20 +39,18 @@ Sur les 245 règles, 113 ne s'appliquent pas : pas de boutique, pas de newslette
 
 La bonne nouvelle : la technique tenait la route ! En-têtes de sécurité, HTTPS, page 404, compression, cache, accessibilité, rien à redire.
 
-La moins bonne ? Presque tout ce qui manquait relevait de l'éditorial et du légal. Autrement dit, tout ce qu'aucun outil ne m'avait jamais signalé, parce que ça ne casse rien => A REFORMULER.
+La moins bonne ? Presque tout ce qui manquait relevait de l'éditorial et du légal : des choses qui ne cassent rien, et qu'aucun outil ne m'avait donc jamais signalées.
 
 Pourtant, ce n'est pas faute d'être [certifié Opquast](https://directory.opquast.com/fr/certificat/L1OBJQ/). Comme quoi, un rappel de temps à autre ne fait de mal à personne 😅
 
 ## Ce qui manquait
 
-Le plus gênant d'abord : il n'y avait aucune page sur la confidentialité. Le site mesure son audience (sans cookie), et rien ne le disait clairement. C'est réglé avec des [mentions légales](/mentions-legales/), liées dans le pied de page. => A fusionner avec section du dessous, et à reformuler.
-
-Même chose pour la **licence des textes** : le code du site est libre, mais rien ne disait si l'on pouvait reprendre un article. Les textes sont désormais sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).
+Le plus gênant, c'était le légal. Le site mesure son audience (sans cookie) sans le dire clairement, et rien ne précisait si l'on pouvait reprendre un article, alors que le code, lui, est libre. Les deux sont maintenant réglés : des [mentions légales](/mentions-legales/), liées dans le pied de page, et des textes sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).
 
 Ensuite, une série de petites choses que je n'avais jamais remarquées :
 
 - le lien « plan du site » menait vers un fichier XML brut, il mène maintenant vers une [vraie page](/plan/) ;
-- Plusieurs pages contenaient des sigles jamais expliqués (CI, SSH, YAML…). La première occurrence de chaque sigle est maintenant expliquée au survol, et un [glossaire](/glossaire/) les rassemble ;
+- plusieurs pages contenaient des sigles jamais expliqués (CI, SSH, YAML…). La première occurrence de chaque sigle est maintenant expliquée au survol, et un [glossaire](/glossaire/) les rassemble ;
 - le curseur de l'en-tête clignotait sans fin, il s'arrête maintenant après quatre clignotements.
 
 Ma préférée : un titre « TODO » oublié dans un article de 2020 (Indiquer le lien vers l'article concerné). Six ans qu'il était là, sans que personne ne le remarque ! 😆
@@ -63,7 +61,7 @@ Le reste tient en une ligne : la durée des vidéos, le poids du CV en PDF, les 
 
 Tout corriger n'aurait pas eu de sens, et quelques écarts restent, en connaissance de cause :
 
-- les vidéos de conférences n'ont pas de transcription, mais ce sont celles des organisateurs, hébergées chez eux (souvent sur Youtube) ;
+- les vidéos de conférences n'ont pas de transcription, mais ce sont celles des organisateurs, hébergées chez eux (souvent sur YouTube) ;
 - le script de mesure d'audience n'a pas de contrôle d'intégrité, parce qu'il change sans prévenir et qu'un contrôle le casserait. L'exception est [documentée](/sous-le-capot/).
 
 ## Et au final ?
