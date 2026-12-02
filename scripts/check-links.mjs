@@ -8,7 +8,7 @@
 // - every internal _redirects target resolves;
 // - every URL listed in scripts/published-urls.txt still resolves. Add a line
 //   there when a page goes live; remove one only with a redirect in place.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import { checkLinks } from './lib/link-check.mjs';
 
@@ -16,6 +16,9 @@ import { checkLinks } from './lib/link-check.mjs';
 const dist = resolve(process.argv[2] || 'dist');
 if (!dist.startsWith(process.cwd() + sep)) {
   throw new Error(`${dist} : le dossier du build doit être dans le dépôt`);
+}
+if (!existsSync(resolve(dist, '_redirects'))) {
+  throw new Error(`${dist}/_redirects absent : le build est incomplet`);
 }
 
 const published = readFileSync(new URL('./published-urls.txt', import.meta.url), 'utf8')
