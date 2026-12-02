@@ -1,0 +1,82 @@
+---js
+// What I have been up to, in figures from the sources the build already reads
+// (src/_data/: dawarich, githubActivity, trek, setlistfm, karakeep, freshrss).
+// Months and years already over only (src/11ty/today.js). Each part shows only
+// when its source answered.
+const title = "Aujourd'hui";
+const permalink = '/today/';
+const layout = 'layouts/base.njk';
+const metaDesc = "Ce que fait Sylvain MÉTAYER, en chiffres : déplacements, voyages, concerts, code et lecture, mois après mois.";
+---
+{% from 'partials/macros.njk' import cmd with context %}
+{# A table, one row per month (YYYY-MM) or year, with a bar before each value #}
+{% macro chart(caption, rows, unit, months = true) %}
+<table class="chart">
+  <caption>{{ caption }}</caption>
+  <thead><tr><th scope="col">{{ 'Mois' if months else 'Année' }}</th><th scope="col">{{ unit }}</th></tr></thead>
+  <tbody>
+    {% for row in rows | bars %}
+      <tr>
+        <th scope="row">{{ (row.label + '-01') | date('MMM YYYY') if months else row.label }}</th>
+        <td><span class="bar" style="--share: {{ row.share }}"></span>{{ row.value | round }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+<section class="section" aria-labelledby="page-title">
+  {{ cmd('uptime') }}
+  <h1 id="page-title" class="page-title">Ce que je fais, en chiffres</h1>
+  <p class="page-lead">Mes derniers mois, tirés des services que j'utilise au quotidien et mis à jour à chaque build. Seuls les mois terminés comptent : rien ici ne dit où je suis ni ce que je fais en ce moment.</p>
+</section>
+<div class="prose">
+  {% if dawarich %}
+    <h2>Déplacements</h2>
+    <p>Mon historique de localisation, tenu sur une instance <a href="https://dawarich.app/">Dawarich</a> que j'héberge. Seuls les totaux sortent de chez moi, jamais un lieu.</p>
+    {{ chart('Kilomètres parcourus par mois', dawarich.months, 'km') }}
+    {% if dawarich.years.length %}
+      <table>
+        <caption>Par année</caption>
+        <thead><tr><th scope="col">Année</th><th scope="col">km</th><th scope="col">Villes</th><th scope="col">Pays</th></tr></thead>
+        <tbody>
+          {% for year in dawarich.years %}
+            <tr><th scope="row">{{ year.year }}</th><td>{{ year.km | round }}</td><td>{{ year.cities }}</td><td>{{ year.countries }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  {% endif %}
+
+  {% if trek or setlistfm.length %}
+    <h2>Voyages et concerts</h2>
+    {% if trek %}
+      <p><strong>{{ trek.trips }}</strong> voyages, <strong>{{ trek.countries }}</strong> pays et <strong>{{ trek.days }}</strong> jours sur la route : le détail est sur <a href="/voyages/">/voyages</a>.</p>
+    {% endif %}
+    {% if setlistfm.length %}
+      {{ chart('Concerts par année', setlistfm | perYear('date'), 'concerts', false) }}
+      <p>La liste est sur <a href="/concerts/">/concerts</a>.</p>
+    {% endif %}
+  {% endif %}
+
+  {% if githubActivity.commits or githubActivity.pullRequests %}
+    <h2>Code</h2>
+    <p>Mon activité publique sur <a href="https://github.com/sylvainmetayer">GitHub</a>.</p>
+    {% if githubActivity.commits %}
+      {{ chart('Commits par mois', githubActivity.commits, 'commits') }}
+    {% endif %}
+    {% if githubActivity.pullRequests %}
+      {{ chart('Pull requests fusionnées dans les projets des autres, par mois', githubActivity.pullRequests | perMonth, 'PR') }}
+    {% endif %}
+  {% endif %}
+
+  {% if karakeep.length or freshrss %}
+    <h2>Lecture</h2>
+    {% if freshrss %}
+      <p>Je suis <strong>{{ freshrss.split('xmlUrl=').length - 1 }}</strong> flux, listés sur <a href="/blogroll/">/blogroll</a>.</p>
+    {% endif %}
+    {% if karakeep.length %}
+      {{ chart('Liens partagés par mois', karakeep | perMonth('date'), 'liens') }}
+      <p>Les liens eux-mêmes sont sur <a href="/liens/">/liens</a>.</p>
+    {% endif %}
+  {% endif %}
+</div>

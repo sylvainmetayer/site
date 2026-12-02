@@ -11,6 +11,7 @@ import filters from './src/11ty/filters/index.js';
 import baseline from './src/11ty/shortcodes/baseline.js';
 import youtube from './src/11ty/shortcodes/youtube.js';
 import { mastodonAccount } from './src/11ty/fediverse.js';
+import { bars, countByMonth, countByYear, lastMonths } from './src/11ty/today.js';
 import parseTransform from './src/transforms/parse-transform.js';
 import markdownLibrary from './src/utils/markdown.js';
 import site from './src/_data/site.json' with { type: 'json' };
@@ -169,6 +170,14 @@ export default function eleventyConfig(config) {
     .filter(item => !/^\/(en\/)?article\/|^\/tags\/.|^\/notes\/.|\/pdf\/$/.test(item.url))
     .filter(item => !item.data.pagination?.pageNumber)
     .sort((a, b) => a.url.localeCompare(b.url)));
+
+  // Charts of /today/ (src/11ty/today.js): dates counted over the twelve months
+  // over or per year (dates, or items with the date in `key`), and each row's
+  // share of the highest value
+  const dates = (items, key) => items.map(item => key ? item[key] : item);
+  config.addFilter('perMonth', (items, key) => countByMonth(dates(items, key), lastMonths(new Date())));
+  config.addFilter('perYear', (items, key) => countByYear(dates(items, key)));
+  config.addFilter('bars', bars);
 
   // The first `count` items of a list
   config.addFilter('head', (items, count) => items.slice(0, count));

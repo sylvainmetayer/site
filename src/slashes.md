@@ -50,6 +50,7 @@ Les [slash pages](https://slashpages.net/) de ce site : des pages à l'adresse c
 {% if collections.notes.length -%}
 - [/til](/notes/) : des notes courtes, ce que j'apprends au fil des jours.
 {% endif -%}
+- [/today](/today/) : ce que je fais, en chiffres.
 - [/uses](/uses/) : le matériel et les logiciels que j'utilise.
 - [/verify](/verify/) : mes comptes en ligne, et comment les vérifier.
 {% if trek -%}
