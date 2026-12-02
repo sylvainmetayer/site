@@ -1,13 +1,13 @@
 ---js
 import { blogroll } from './src/11ty/blogroll.js';
 // What I have been up to, in figures from the sources the build already reads
-// (src/_data/: dawarich, githubActivity, trek, setlistfm, karakeep, freshrss).
+// (src/_data/: dawarich, trek, setlistfm, karakeep, freshrss).
 // Months and years already over only (src/11ty/today.js). Each part shows only
 // when its source answered.
 const title = "Aujourd'hui";
 const permalink = '/today/';
 const layout = 'layouts/base.njk';
-const metaDesc = "Ce que fait Sylvain MÉTAYER, en chiffres : déplacements, voyages, concerts, code et lecture, mois après mois.";
+const metaDesc = "Ce que fait Sylvain MÉTAYER, en chiffres : déplacements, voyages, concerts et lecture, mois après mois.";
 // The feeds /blogroll/ lists (web links only), not every outline of the OPML
 const eleventyComputed = { feedCount: data => blogroll(data.freshrss).length };
 ---
@@ -59,12 +59,6 @@ const eleventyComputed = { feedCount: data => blogroll(data.freshrss).length };
       {{ chart('Concerts par année', setlistfm | perYear('date'), 'concerts', false) }}
       <p>La liste est sur <a href="/concerts/">/concerts</a>.</p>
     {% endif %}
-  {% endif %}
-
-  {% if githubActivity.commits %}
-    <h2>Code</h2>
-    <p>Mon activité publique sur <a href="https://github.com/sylvainmetayer">GitHub</a>.</p>
-    {{ chart('Commits par mois', githubActivity.commits, 'commits') }}
   {% endif %}
 
   {% if karakeep.length or feedCount %}
