@@ -53,8 +53,6 @@ Ensuite, une série de petites choses que je n'avais jamais remarquées :
 - plusieurs pages contenaient des sigles jamais expliqués (CI, SSH, YAML…). La première occurrence de chaque sigle est maintenant expliquée au survol, et un [glossaire](/glossaire/) les rassemble ;
 - le curseur de l'en-tête clignotait sans fin, il s'arrête maintenant après quatre clignotements.
 
-Ma préférée : un titre « TODO » oublié dans un article de 2020 (Indiquer le lien vers l'article concerné). Six ans qu'il était là, sans que personne ne le remarque ! 😆
-
 Le reste tient en une ligne : la durée des vidéos, le poids du CV en PDF, les dates écrites en toutes lettres plutôt que `2023-04-27`.
 
 ## Ce que j'ai laissé de côté
@@ -70,7 +68,7 @@ Les contrôles automatiques rassurent, mais ils ne regardent que la technique. I
 
 Pour une liste de règles fermées comme celle-ci, un agent IA fait très bien le travail : il n'y a pas d'avis à donner, seulement des constats à vérifier. Les décisions, elles, restent à prendre soi-même.
 
-Si vous avez un site perso, la [liste Opquast](https://checklists.opquast.com/fr/qualite-numerique/) est libre et se parcourt en une soirée. Je suis prêt à parier que vous y trouverez, vous aussi, un « TODO » qui traîne.
+Si vous avez un site perso, la [liste Opquast](https://checklists.opquast.com/fr/qualite-numerique/) est libre et se parcourt en une soirée. Je suis prêt à parier que vous y trouverez, vous aussi, quelques oublis 😉
 
 [^1]: Deux règles sur le parcours au clavier n'ont pas pu être vérifiées automatiquement.
 [^prompt]: Pour les feignants, voici le prompt : « Lance une analyse du site https://sylvain.dev pour voir s'il est conforme aux bonnes pratiques Opquast https://checklists.opquast.com/fr/qualite-numerique/ ».
