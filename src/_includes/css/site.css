@@ -1571,6 +1571,13 @@ a abbr[title] {
   background: var(--accent);
 }
 
+@media (forced-colors: active) {
+  .bar {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
+
 /* GitHub stats of a project card (src/_data/githubRepos.js) */
 .repo-stats {
   margin: 0;

@@ -176,7 +176,8 @@ export default function eleventyConfig(config) {
   // share of the highest value
   const dates = (items, key) => items.map(item => key ? item[key] : item);
   config.addFilter('perMonth', (items, key) => countByMonth(dates(items, key), lastMonths(new Date())));
-  config.addFilter('perYear', (items, key) => countByYear(dates(items, key)));
+  // Years over only: the current one is left out, like the current month
+  config.addFilter('perYear', (items, key) => countByYear(dates(items, key).filter(date => date.slice(0, 4) < String(new Date().getUTCFullYear()))));
   config.addFilter('bars', bars);
 
   // The first `count` items of a list

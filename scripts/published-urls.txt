@@ -112,6 +112,7 @@
 /pfp/
 /posse/
 /since/
+/today/
 /verify/
 /where/
 /why/

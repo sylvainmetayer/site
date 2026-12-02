@@ -24,6 +24,8 @@ async function mergedPullRequests(months) {
     const owners = [USER, ...orgs.map(org => org.login)].map(owner => `-user:${owner}`).join(' ');
     const q = `is:pr is:merged is:public author:${USER} ${owners} merged:${months[0]}-01..${lastDay}`;
     const body = await get(`https://api.github.com/search/issues?q=${encodeURIComponent(q)}&per_page=100`);
+    // One page of the search: more would be a silently short chart
+    if (body.total_count > body.items.length) throw new Error('more than 100 pull requests');
     return body.items.map(item => item.pull_request.merged_at);
   } catch (error) {
     console.warn(`[githubActivity] pull requests: ${error.message}`);

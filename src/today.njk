@@ -1,4 +1,5 @@
 ---js
+import { blogroll } from './src/11ty/blogroll.js';
 // What I have been up to, in figures from the sources the build already reads
 // (src/_data/: dawarich, githubActivity, trek, setlistfm, karakeep, freshrss).
 // Months and years already over only (src/11ty/today.js). Each part shows only
@@ -7,6 +8,8 @@ const title = "Aujourd'hui";
 const permalink = '/today/';
 const layout = 'layouts/base.njk';
 const metaDesc = "Ce que fait Sylvain MÉTAYER, en chiffres : déplacements, voyages, concerts, code et lecture, mois après mois.";
+// The feeds /blogroll/ lists (web links only), not every outline of the OPML
+const eleventyComputed = { feedCount: data => blogroll(data.freshrss).length };
 ---
 {% from 'partials/macros.njk' import cmd with context %}
 {# A table, one row per month (YYYY-MM) or year, with a bar before each value #}
@@ -69,10 +72,10 @@ const metaDesc = "Ce que fait Sylvain MÉTAYER, en chiffres : déplacements, voy
     {% endif %}
   {% endif %}
 
-  {% if karakeep.length or freshrss %}
+  {% if karakeep.length or feedCount %}
     <h2>Lecture</h2>
-    {% if freshrss %}
-      <p>Je suis <strong>{{ freshrss.split('xmlUrl=').length - 1 }}</strong> flux, listés sur <a href="/blogroll/">/blogroll</a>.</p>
+    {% if feedCount %}
+      <p>Je suis <strong>{{ feedCount }}</strong> flux, listés sur <a href="/blogroll/">/blogroll</a>.</p>
     {% endif %}
     {% if karakeep.length %}
       {{ chart('Liens partagés par mois', karakeep | perMonth('date'), 'liens') }}
