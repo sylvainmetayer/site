@@ -4,7 +4,7 @@ date: 2026-12-02
 updated: ""
 excerpt: >-
   Un ami passait des dizaines d'heures sur un tableur pour faire le planning
-  d'un festival. J'en ai fait un outil libre, Planning Équipes, et une démo en
+  d'un évènement. J'en ai fait un outil libre, Planning Équipes, et une démo en
   ligne permet de l'essayer.
 tags:
   - projet
@@ -18,7 +18,7 @@ coauthors: []
 metaTitle: "Planning bénévoles sans tableur : Planning Équipes · Sylvain"
 metaDesc: >-
   Planning Équipes est un logiciel libre qui place des animateurs sur les stands
-  d'un événement, Code du travail compris. Une démo en ligne permet de
+  d'un évènement, Code du travail compris. Une démo en ligne permet de
   l'essayer.
 ---
 [Le site](https://planning.sylvain.dev/) [Essayer la démo](https://planning.sylvain.dev/demo/) [Sources (GitHub)](https://github.com/sylvainmetayer/planning-equipes)
@@ -41,7 +41,7 @@ Cependant, il devait y avoir une meilleure façon de faire pour ne pas passer de
 
 ## Ce que fait l'outil
 
-On commence par décrire son événement, c'est-à-dire les stands, leurs horaires, et les animateurs avec leurs compétences et leurs disponibilités. Ensuite on clique sur « Calculer », et l'outil place chaque personne sur ses créneaux, en respectant cet ordre de priorité :
+On commence par décrire son évènement, c'est-à-dire les stands, leurs horaires, et les animateurs avec leurs compétences et leurs disponibilités. Ensuite on clique sur « Calculer », et l'outil place chaque personne sur ses créneaux, en respectant cet ordre de priorité :
 
 1. **d'abord la loi** : le Code du travail n'est jamais franchi, pas plus que les incompatibilités ou les affectations imposées ;
 2. **puis chaque place** : chaque poste est tenu, et s'il en manque un, l'outil dit lequel ;
@@ -49,7 +49,7 @@ On commence par décrire son événement, c'est-à-dire les stands, leurs horair
 
 ![Planning d'une journée dans l'application : une ligne par stand, une colonne par créneau, et dans chaque case les prénoms des animateurs affectés](/images/planning-equipes/planning.webp "Une journée de la Fête du jeu de Pierrefeuille, un festival inventé pour les démonstrations (aucun vrai prénom n'a été maltraité).")
 
-Même s'il est né pour un festival, il peut tout à fait servir pour un [salon](https://planning.sylvain.dev/planning-salon-foire/) ou à un [événement sportif](https://planning.sylvain.dev/planning-evenement-sportif/), dès qu'il y a quelques dizaines de personnes à répartir sur plusieurs jours.
+Même s'il est né pour un festival, il peut tout à fait servir pour un [salon](https://planning.sylvain.dev/planning-salon-foire/) ou à un [évènement sportif](https://planning.sylvain.dev/planning-evenement-sportif/), dès qu'il y a quelques dizaines de personnes à répartir sur plusieurs jours.
 
 ## Le Code du travail, mineurs compris
 
@@ -59,7 +59,7 @@ Quand un poste est refusé, l'écran cite l'article du Code du travail concerné
 
 ![Écran Règles du planning : la liste des obligations légales avec, pour chacune, les articles du Code du travail, ses réglages et son état, puis la politique de l'organisation avec un niveau à choisir par règle](/images/planning-equipes/regles.webp "Chaque règle légale avec ses articles, puis les règles propres à l'organisation.")
 
-Attention cependant, le logiciel ne fait qu'aider à décider, et le responsable qui publie le planning reste l'organisateur de l'évènement.
+Attention cependant, le logiciel ne fait qu'aider à décider : l'organisateur qui publie le planning reste l'employeur, et donc responsable du respect du Code du travail.
 
 ## Et le jour J ?
 
@@ -95,7 +95,7 @@ Sous le capot, c'est du Java (Quarkus), un solveur[^2] (Timefold), du PostgreSQL
 
 {# TODO: décommenter à la publication de B : Je raconte les choix techniques dans [un second article, pour les développeurs](/article/planning-equipes-technique/). #}
 
-## Écrit avec des agents de code
+## Écrit avec des agents IA
 
 Comme [kdvc](/article/kdrive-version-cleaner/), ce projet est écrit avec des agents IA, mais à une tout autre échelle. kdvc m'avait pris deux soirées, alors qu'ici j'ai commencé en juillet 2026.
 
@@ -103,11 +103,15 @@ Sans agents, ce projet n'existerait tout simplement pas. Seul et sur mon temps l
 
 En revanche, tout ça a un prix. Mon rôle a surtout été de fixer les règles, de relire et de trancher, et relire prend du temps, bien plus que ce que met l'agent à écrire le code. Je maîtrise aussi moins le code que si je l'avais écrit moi-même 🥲
 
-Enfin, des erreurs sont passées. La première version du planning avec cet outil indiquait que l'on pouvait par exemple tenir l'évènement avec moitié moins de personnes que prévu, faute de contraintes assez cadrées dans l'outil. C'est là que les tests, et la connaissance métier (*« Mais dis-moi Sylvain, j'ai quand même passé des soirées à chercher le minimum d'animateurs pour l'évènement, et là tu me dis qu'on peut faire avec largement moins, t'es sûr de ton coup ? »*) entrent en compte, et la réactivité qu'offre l'usage de l'IA a permis de corriger le tir rapidement, pour arriver à un outil qui, aujourd'hui, est à mon sens utilisable pour votre évènement de demain 😊
+Enfin, des erreurs sont passées. La première version du planning avec cet outil indiquait que l'on pouvait tenir l'évènement avec moitié moins de personnes que prévu, faute de contraintes assez cadrées dans l'outil.
+
+> Mais dis-moi Sylvain, j'ai quand même passé des soirées à chercher le minimum d'animateurs pour l'évènement, et là tu me dis qu'on peut faire avec largement moins, t'es sûr de ton coup ?
+
+C'est là que les tests et la connaissance métier entrent en compte. La réactivité qu'offre l'IA a permis de corriger le tir rapidement, pour arriver à un outil qui, aujourd'hui, est à mon sens utilisable pour votre évènement de demain 😊
 
 ## Et maintenant ?
 
-Si vous organisez un événement, essayez [la démo](https://planning.sylvain.dev/demo/) et [dites-moi](https://planning.sylvain.dev/contact/) ce qui vous manque, ce sont les retours de terrain qui font avancer l'outil. Et si vous trouvez un bug, les [tickets GitHub](https://github.com/sylvainmetayer/planning-equipes/issues) sont ouverts !
+Si vous organisez un évènement, essayez [la démo](https://planning.sylvain.dev/demo/) et [dites-moi](https://planning.sylvain.dev/contact/) ce qui vous manque, ce sont les retours de terrain qui font avancer l'outil. Et si vous trouvez un bug, les [tickets GitHub](https://github.com/sylvainmetayer/planning-equipes/issues) sont ouverts !
 
 [^1]: Une licence libre qui impose de partager ses modifications, y compris quand le logiciel est proposé comme un service en ligne.
 [^2]: Un programme à qui l'on décrit un problème et ses règles, et qui cherche tout seul une bonne solution.
