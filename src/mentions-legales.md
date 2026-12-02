@@ -33,7 +33,7 @@ Le site n'a ni compte, ni formulaire, ni cookie. Il ne collecte que ce qui suit.
 - **Préférences dans le navigateur** : le thème choisi (clair, sombre ou automatique) et le refus de la suggestion de version anglaise sont enregistrés dans le stockage local de votre navigateur. Ils ne sont jamais envoyés au serveur ; vider les données du site les efface.
 - **Mode hors ligne** : un service worker garde une copie des pages consultées dans votre navigateur.
 - **Vidéos** : les vidéos YouTube ne se chargent qu'au clic, depuis le domaine youtube-nocookie.com. La [politique de confidentialité de Google](https://policies.google.com/privacy?hl=fr) s'applique alors.
-- **Mentions et réponses** : si vous citez un article depuis votre site ([webmention](https://indieweb.org/Webmention)) ou répondez à sa publication sur Mastodon ou Bluesky, votre nom public, le lien et le texte de la réponse peuvent s'afficher sous l'article.
+- **Mentions et réponses** : si vous citez un article depuis votre site ([webmention](https://indieweb.org/Webmention)) ou répondez à sa publication sur Mastodon ou Bluesky quand il y en a une, votre nom public, le lien et le texte de la réponse peuvent s'afficher sous l'article.
 
 ### Vos droits
 

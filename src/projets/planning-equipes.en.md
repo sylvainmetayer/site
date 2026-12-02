@@ -12,4 +12,4 @@ repo: https://github.com/sylvainmetayer/planning-equipes
 featured: true
 ---
 
-An open source tool that automatically assigns staff and volunteers to the stands of an event, presented on [planning.sylvain.dev](https://planning.sylvain.dev/en/). {# TODO: uncomment when A is published: The article (in French) presents it. #}
+An open source tool that automatically assigns staff and volunteers to the stands of an event, presented on [planning.sylvain.dev](https://planning.sylvain.dev/en/), with an [online demo](https://planning.sylvain.dev/en/demo/). {# TODO: uncomment when A is published: The article (in French) presents it. #}

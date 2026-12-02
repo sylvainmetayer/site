@@ -4,7 +4,7 @@ permalink: /posse/
 layout: layouts/page.njk
 translationKey: posse
 updated: 2026-11-30
-metaDesc: "Comment les articles de sylvain.dev sont publiés ici d'abord, puis relayés sur Mastodon, Bluesky et dev.to."
+metaDesc: "Comment les articles de sylvain.dev sont publiés ici d'abord, puis relayés ailleurs : dev.to, webmentions, et Mastodon et Bluesky (en pause)."
 ---
 
 [POSSE](https://indieweb.org/POSSE) : publier sur son site d'abord, relayer ailleurs ensuite. Ce que j'écris vit ici, et les réseaux n'en reçoivent qu'un lien ou une copie.
