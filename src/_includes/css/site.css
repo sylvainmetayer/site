@@ -1558,6 +1558,26 @@ a abbr[title] {
   margin-top: 0.2rem;
 }
 
+/* Charts of /today/: a bar before each value, its share (0-100) of the highest */
+.prose .chart td {
+  white-space: nowrap;
+}
+
+.bar {
+  display: inline-block;
+  width: calc(var(--share) * 0.12rem);
+  height: 0.7em;
+  margin-right: 0.5rem;
+  background: var(--accent);
+}
+
+@media (forced-colors: active) {
+  .bar {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
+
 /* GitHub stats of a project card (src/_data/githubRepos.js) */
 .repo-stats {
   margin: 0;

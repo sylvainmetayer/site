@@ -8,6 +8,7 @@ import markdown from '../src/utils/markdown.js';
 import check from '../src/11ty/front-matter.js';
 import { countriesFrom, frenchCountries } from '../src/11ty/countries.js';
 import { concerts } from '../src/11ty/concerts.js';
+import { bars, countByMonth, countByYear, dawarichStats, lastMonths } from '../src/11ty/today.js';
 import { playlistVideos } from '../src/11ty/playlist.js';
 import { JSDOM } from 'jsdom';
 import { videoLength } from '../src/11ty/shortcodes/youtube.js';
@@ -237,4 +238,32 @@ test('freshFetch: an answer kept too long is an error, a recent one is not', asy
     server.close();
     rmSync(options.directory, { recursive: true, force: true });
   }
+});
+
+test('today: twelve months over, the current one left out', () => {
+  const months = lastMonths(new Date('2026-01-15T00:00:00Z'));
+  assert.equal(months.length, 12);
+  assert.equal(months[0], '2025-01');
+  assert.equal(months.at(-1), '2025-12');
+  assert.deepEqual(countByMonth(['2025-12-03', '2025-12-30', '2026-01-02'], ['2025-11', '2025-12']),
+    [{ label: '2025-11', value: 0 }, { label: '2025-12', value: 2 }]);
+  assert.deepEqual(countByYear(['2024-05-01', '2025-01-01', '2025-02-01']),
+    [{ label: '2025', value: 2 }, { label: '2024', value: 1 }]);
+  assert.deepEqual(bars([{ value: 5 }, { value: 10 }]).map(row => row.share), [50, 100]);
+  assert.deepEqual(bars([{ value: 0 }]).map(row => row.share), [0]);
+});
+
+test('today: Dawarich gives months and years over only', () => {
+  const stats = {
+    yearlyStats: [
+      { year: 2026, totalDistanceKm: 900, totalCountriesVisited: 3, totalCitiesVisited: 9, monthlyDistanceKm: { november: 120, december: 777 } },
+      { year: 2025, totalDistanceKm: 500, totalCountriesVisited: 2, totalCitiesVisited: 7, monthlyDistanceKm: { december: 40 } },
+    ],
+  };
+  const { months, years } = dawarichStats(stats, new Date('2026-12-03T00:00:00Z'));
+  assert.deepEqual(months.at(-1), { label: '2026-11', value: 120 });
+  assert.deepEqual(months[0], { label: '2025-12', value: 40 });
+  assert.ok(!months.some(row => row.label === '2026-12'));
+  assert.deepEqual(years, [{ year: 2025, km: 500, cities: 7, countries: 2 }]);
+  assert.throws(() => dawarichStats({ yearlyStats: [{ year: 2025, totalDistanceKm: 'x' }] }, new Date('2026-12-03T00:00:00Z')));
 });
