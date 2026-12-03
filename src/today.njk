@@ -1,7 +1,8 @@
 ---js
 // What I have been up to, in figures from the sources the build already reads
 // (src/_data/: dawarich, trek, setlistfm, visitedCountries).
-// Months and years already over only (src/11ty/today.js). Each part shows only
+// Months already over only (src/11ty/today.js): the current year of the
+// concerts counts up to the last month. Each part shows only
 // when its source answered.
 const title = "Aujourd'hui";
 const permalink = '/today/';
@@ -75,10 +76,10 @@ const metaDesc = "Ce que fait Sylvain MÉTAYER, en chiffres : déplacements, voy
   </p>
 {% endif %}
 
-{% if setlistfm.length %}
+{% if pastShows.length %}
   <h2>Concerts</h2>
   <ol class="tickets">
-    {% for show in setlistfm | beforeThisMonth('date') | head(3) %}{{ ticket(show) }}{% endfor %}
+    {% for show in pastShows | head(3) %}{{ ticket(show) }}{% endfor %}
   </ol>
   {{ histogram('Concerts par année', pastShows | perYear('date') | reverse, 'concert', 'concerts', false) }}
   <p>Tous mes concerts sont sur <a href="/concerts/">/concerts</a>.</p>
