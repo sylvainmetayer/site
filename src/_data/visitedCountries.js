@@ -1,5 +1,5 @@
 import { pangolinHeaders } from '../11ty/pangolin.js';
-import { freshFetch, sourceFailed } from '../11ty/source-failed.js';
+import { freshFetch, sourceFailed, missingVariables } from '../11ty/source-failed.js';
 import { frenchCountries } from '../11ty/countries.js';
 
 // Countries I have been to, shown on /pays/ and /today/: those of my Dawarich
@@ -10,7 +10,7 @@ import { frenchCountries } from '../11ty/countries.js';
 const { DAWARICH_URL, DAWARICH_API_KEY } = process.env;
 
 export default async function visitedCountries() {
-  if (!DAWARICH_URL || !DAWARICH_API_KEY) return [];
+  if (missingVariables('visitedCountries', ['DAWARICH_URL', 'DAWARICH_API_KEY'])) return [];
   const now = new Date();
   const url = new URL('api/v1/countries/visited', DAWARICH_URL.replace(/\/?$/, '/'));
   url.searchParams.set('start_at', '0');

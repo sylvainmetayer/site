@@ -7,12 +7,13 @@
 // No eleventy-fetch cache: it would keep a login page for a day, and one
 // request per build is enough.
 import { pangolinHeaders } from '../11ty/pangolin.js';
+import { missingVariables } from '../11ty/source-failed.js';
 
 const { FRESHRSS_OPML_URL } = process.env;
 const headers = pangolinHeaders('FRESHRSS');
 
 export default async function freshrss() {
-  if (!FRESHRSS_OPML_URL) return '';
+  if (missingVariables('freshrss', ['FRESHRSS_OPML_URL'])) return '';
   try {
     // The URL carries the FreshRSS token: errors give the status, never the URL
     const response = await fetch(FRESHRSS_OPML_URL, { headers, signal: AbortSignal.timeout(15000) });

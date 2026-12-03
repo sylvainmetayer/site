@@ -1,5 +1,5 @@
 import { pangolinHeaders } from '../11ty/pangolin.js';
-import { freshFetch, sourceFailed } from '../11ty/source-failed.js';
+import { freshFetch, sourceFailed, missingVariables } from '../11ty/source-failed.js';
 import { pastTrips, tripCountries } from '../11ty/trips.js';
 import { country } from '../11ty/countries.js';
 import { countryAt } from '../11ty/world-map.js';
@@ -16,7 +16,7 @@ import { countryAt } from '../11ty/world-map.js';
 const { TREK_URL, TREK_API_KEY } = process.env;
 
 export default async function trek() {
-  if (!TREK_URL || !TREK_API_KEY) return null;
+  if (missingVariables('trek', ['TREK_URL', 'TREK_API_KEY'])) return null;
   const get = path => freshFetch(new URL(path, TREK_URL.replace(/\/?$/, '/')).href, {
     duration: '1d',
     type: 'json',
@@ -34,11 +34,7 @@ export default async function trek() {
     if (!Object.values(totals).every(Number.isFinite)) throw new Error('unexpected answer');
     // Past trips are a bonus: a key without the scope (403), or Pangolin not
     // letting the route through, leaves them out without stopping the build
-    // The reason also goes in a comment of /voyages/: the build log of Pages
-    // does not show it
-    let tripsError = '';
     const allowed = error => {
-      tripsError = error.message;
       console.warn(`[trek] trips: ${error.message}`);
       return null;
     };
@@ -51,7 +47,7 @@ export default async function trek() {
     }
     // One line in the build log: an empty timeline must say why (none read, none over)
     console.log(`[trek] ${trips.length} past trips, ${trips.filter(trip => trip.countries.length).length} with countries`);
-    return { ...totals, pastTrips: trips, tripsError };
+    return { ...totals, pastTrips: trips };
   } catch (error) {
     return sourceFailed('trek', error.message, null);
   }

@@ -1,6 +1,6 @@
 import { setTimeout as wait } from 'node:timers/promises';
 import { concerts } from '../11ty/concerts.js';
-import { freshFetch, retryAfter429, sourceFailed } from '../11ty/source-failed.js';
+import { freshFetch, retryAfter429, sourceFailed, missingVariables } from '../11ty/source-failed.js';
 
 // Concerts marked "I was there" on setlist.fm (https://api.setlist.fm), shown
 // on /concerts/. Without SETLISTFM_API_KEY and SETLISTFM_USER (local and
@@ -9,7 +9,7 @@ import { freshFetch, retryAfter429, sourceFailed } from '../11ty/source-failed.j
 const { SETLISTFM_API_KEY, SETLISTFM_USER } = process.env;
 
 export default async function setlistfm() {
-  if (!SETLISTFM_API_KEY || !SETLISTFM_USER) return [];
+  if (missingVariables('setlistfm', ['SETLISTFM_API_KEY', 'SETLISTFM_USER'])) return [];
   const setlists = [];
   try {
     let total = Infinity;
