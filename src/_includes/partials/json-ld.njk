@@ -13,7 +13,7 @@
 {%- set person = {
   '@type': 'Person', '@id': base + '/#person', name: site.authorName, url: base + '/',
   image: base + '/images/profile.jpg', jobTitle: site.role,
-  worksFor: { '@type': 'Organization', name: job.data.title, url: job.data.link } if job and not job.data.end,
+  worksFor: { '@type': 'Organization', name: job.data.title, url: job.data.link } if job and not job.data.end else none,
   alumniOf: alumniOf, knowsAbout: knowsAbout,
   address: { '@type': 'PostalAddress', addressLocality: site.location, addressCountry: 'FR' },
   sameAs: social.links | uniqueValues('url')

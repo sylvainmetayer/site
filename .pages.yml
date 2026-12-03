@@ -306,6 +306,7 @@ content:
             fields:
               - { name: title, label: Titre, type: string, required: true }
               - { name: location, label: Établissement, type: string, required: true }
+              - { name: school, label: École (nom court, pour les données structurées), type: string }
               - { name: link, label: Lien, type: string }
               - { name: start, label: Année de début, type: number }
               - { name: end, label: Année de fin, type: number, required: true }
