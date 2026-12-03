@@ -74,9 +74,9 @@
 
     {# `tldr` front matter: the article in 2 or 3 points, for hurried readers and AI answers #}
     {% if tldr %}
-      <aside class="tldr p-summary" aria-label="{{ 'post.tldr' | t }}">
+      <aside class="tldr" aria-label="{{ 'post.tldr' | t }}">
         <p class="cmd" aria-hidden="true"><span class="prompt">$</span> head -n {{ tldr.length }} {{ page.fileSlug }}.md</p>
-        <ul>{% for point in tldr %}<li>{{ point | markdownInline | safe }}</li>{% endfor %}</ul>
+        <ul class="p-summary">{% for point in tldr %}<li>{{ point | markdownInline | safe }}</li>{% endfor %}</ul>
       </aside>
     {% endif %}
 
