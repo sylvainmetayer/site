@@ -12,8 +12,24 @@ for (const a of letters) for (const b of letters) if (en.of(a + b)) codes.set(en
 // Emoji flag of a two-letter code: its two regional indicator symbols
 const flagOf = code => String.fromCodePoint(...[...code].map(letter => 0x1F1A5 + letter.charCodeAt(0)));
 
+// Short names of Natural Earth (the world map, the countries Dawarich gives)
+// that are not the English name Node knows
+const ALIASES = {
+  'antigua and barb.': 'AG', 'ashmore and cartier is.': 'AU', 'bosnia and herz.': 'BA', 'br. indian ocean ter.': 'IO',
+  'british virgin is.': 'VG', 'cabo verde': 'CV', 'cayman is.': 'KY', 'central african rep.': 'CF', congo: 'CG',
+  'cook is.': 'CK', "côte d'ivoire": 'CI', 'dem. rep. congo': 'CD', 'dominican rep.': 'DO', 'eq. guinea': 'GQ',
+  'faeroe is.': 'FO', 'falkland is.': 'FK', 'fr. polynesia': 'PF', 'fr. s. antarctic lands': 'TF',
+  'heard i. and mcdonald is.': 'HM', 'hong kong': 'HK', 'indian ocean ter.': 'AU', macao: 'MO', macedonia: 'MK',
+  'marshall is.': 'MH', myanmar: 'MM', 'n. mariana is.': 'MP', palestine: 'PS', 'pitcairn is.': 'PN',
+  's. geo. and the is.': 'GS', 's. sudan': 'SS', 'saint helena': 'SH', 'saint lucia': 'LC',
+  'são tomé and principe': 'ST', 'solomon is.': 'SB', 'st-barthélemy': 'BL', 'st-martin': 'MF',
+  'st. kitts and nevis': 'KN', 'st. pierre and miquelon': 'PM', 'st. vin. and gren.': 'VC',
+  'trinidad and tobago': 'TT', 'turks and caicos is.': 'TC', turkey: 'TR', 'u.s. virgin is.': 'VI',
+  'united states of america': 'US', vatican: 'VA', 'w. sahara': 'EH', 'wallis and futuna is.': 'WF', åland: 'AX',
+};
+
 // Two-letter code of an English country name, or undefined
-export const codeOf = name => codes.get(name.trim().toLowerCase());
+export const codeOf = name => codes.get(name.trim().toLowerCase()) ?? ALIASES[name.trim().toLowerCase()];
 
 // { code, name, flag } of a two-letter code, the name in French
 export const country = code => ({ code, name: fr.of(code), flag: flagOf(code) });
@@ -28,20 +44,4 @@ export function frenchCountries(names) {
     byName.set(found.name, found);
   }
   return [...byName.values()].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
-}
-
-// The countries ({ name, flag }) of a JSON array of English names; none when it is absent
-// or is not such an array.
-export function countriesFrom(json) {
-  if (!json) return [];
-  try {
-    const names = JSON.parse(json);
-    if (!Array.isArray(names) || !names.every(name => typeof name === 'string' && name.trim())) throw new Error('a JSON array of names is expected');
-    // A name Node cannot translate is shown as written: most likely a typo
-    names.filter(name => !codeOf(name)).forEach(name => console.warn(`[visitedCountries] unknown country: ${name}`));
-    return frenchCountries(names);
-  } catch (error) {
-    console.warn(`[visitedCountries] ${error.message}`);
-    return [];
-  }
 }

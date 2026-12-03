@@ -1,5 +1,6 @@
 ---js
-// Countries I have been to, a list kept by hand (src/_data/visitedCountries.js).
+// Countries I have been to, from my Dawarich location history
+// (src/_data/visitedCountries.js).
 // No page while there are none.
 const title = 'Pays visités';
 const permalink = data => data.visitedCountries.length > 0 && '/pays/';
@@ -10,7 +11,7 @@ const metaDesc = 'Les pays où Sylvain MÉTAYER est passé.';
 <section class="section" aria-labelledby="page-title">
   {{ cmd('ls pays/') }}
   <h1 id="page-title" class="page-title">Les pays où je suis passé</h1>
-  <p class="page-lead">{{ visitedCountries.length }} pays, dans une liste que je tiens à la main.</p>
+  <p class="page-lead">{{ visitedCountries.length }} pays, d'après mon historique de localisation.</p>
 </section>
 <ul class="flags">
   {% for country in visitedCountries %}
