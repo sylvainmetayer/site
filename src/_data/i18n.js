@@ -141,7 +141,7 @@ export default {
     'projects.pushed': 'dernier commit {date}',
     'projects.archived': 'archivé',
 
-    'talks.summary': '{count} talks en conférence depuis {since} (Devoxx France, BDX I/O…) sur SOPS, asdf, l\'automatisation du poste et Kubernetes.',
+    'talks.summary': '{count} interventions en conférence depuis {since} (Devoxx France, BDX I/O…) sur SOPS, asdf, l\'automatisation du poste et Kubernetes.',
     'talks.lead': 'Talks donnés en conférence et en meetup, avec les slides de chaque édition et les replays quand il y en a. Les vidéos sont aussi dans <a href="{playlist}">une playlist YouTube</a>.',
     'talks.list': 'Liste des talks',
     'talks.sessions.one': '{count} session',
@@ -320,7 +320,7 @@ export default {
     'projects.pushed': 'last commit {date}',
     'projects.archived': 'archived',
 
-    'talks.summary': '{count} conference talks since {since} (Devoxx France, BDX I/O…) on SOPS, asdf, workstation automation and Kubernetes.',
+    'talks.summary': '{count} conference appearances since {since} (Devoxx France, BDX I/O…) on SOPS, asdf, workstation automation and Kubernetes.',
     'talks.lead': 'Talks given at conferences and meetups, in French, with the slides of each edition and the recordings when there are some. The videos are also in <a href="{playlist}">a YouTube playlist</a>.',
     'talks.list': 'List of talks',
     'talks.sessions.one': '{count} session',
