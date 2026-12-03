@@ -1,4 +1,3 @@
-import { missingVariables } from '../11ty/source-failed.js';
 // Followed feeds (FollowSpec, src/following-opml.njk): the OPML of a FreshRSS
 // user query shared as OPML (`f=opml`), e.g. the "IT" category. Without
 // FRESHRSS_OPML_URL (local and preview builds), or if FreshRSS does not answer
@@ -8,6 +7,7 @@ import { missingVariables } from '../11ty/source-failed.js';
 // No eleventy-fetch cache: it would keep a login page for a day, and one
 // request per build is enough.
 import { pangolinHeaders } from '../11ty/pangolin.js';
+import { missingVariables } from '../11ty/source-failed.js';
 
 const { FRESHRSS_OPML_URL } = process.env;
 const headers = pangolinHeaders('FRESHRSS');

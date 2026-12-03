@@ -15,7 +15,7 @@ export function sourceFailed(name, message, fallback, env = process.env) {
 // not answer: an emptied secret dropped /voyages/ without a word on
 // 2026-12-03. Anywhere else (local, previews have none) the page goes without.
 export function missingVariables(name, names, env = process.env) {
-  const missing = names.filter(variable => !env[variable]);
+  const missing = names.filter(variable => !env[variable]?.trim());
   if (!missing.length) return false;
   if (env.CF_PAGES && env.CF_PAGES_BRANCH === 'main') throw new Error(`[${name}] empty or missing: ${missing.join(', ')}`);
   return true;

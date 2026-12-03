@@ -309,5 +309,6 @@ test('missingVariables: an empty variable stops the production build only', asyn
   assert.equal(missingVariables('trek', ['A', 'B'], { A: 'x', B: 'y', ...production }), false);
   assert.throws(() => missingVariables('trek', ['A', 'B'], { A: 'x', B: '', ...production }), /\[trek\] empty or missing: B/);
   assert.equal(missingVariables('trek', ['A'], { CF_PAGES: '1', CF_PAGES_BRANCH: 'feat' }), true);
+  assert.throws(() => missingVariables('trek', ['A'], { A: ' \n', ...production }), /empty or missing: A/);
   assert.equal(missingVariables('trek', ['A'], {}), true);
 });
