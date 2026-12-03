@@ -204,3 +204,7 @@ pagescms
 Timefold
 décommenter
 Webring
+Breizh
+pyenv
+tfenv
+pipx
