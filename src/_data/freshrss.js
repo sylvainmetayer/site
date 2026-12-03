@@ -1,3 +1,4 @@
+import { missingVariables } from '../11ty/source-failed.js';
 // Followed feeds (FollowSpec, src/following-opml.njk): the OPML of a FreshRSS
 // user query shared as OPML (`f=opml`), e.g. the "IT" category. Without
 // FRESHRSS_OPML_URL (local and preview builds), or if FreshRSS does not answer
@@ -12,7 +13,7 @@ const { FRESHRSS_OPML_URL } = process.env;
 const headers = pangolinHeaders('FRESHRSS');
 
 export default async function freshrss() {
-  if (!FRESHRSS_OPML_URL) return '';
+  if (missingVariables('freshrss', ['FRESHRSS_OPML_URL'])) return '';
   try {
     // The URL carries the FreshRSS token: errors give the status, never the URL
     const response = await fetch(FRESHRSS_OPML_URL, { headers, signal: AbortSignal.timeout(15000) });

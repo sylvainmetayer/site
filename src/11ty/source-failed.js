@@ -10,6 +10,17 @@ export function sourceFailed(name, message, fallback, env = process.env) {
   return fallback;
 }
 
+// Whether a source goes without: some of the variables it needs are empty or
+// absent. In the production build, that is an error like a source that does
+// not answer: an emptied secret dropped /voyages/ without a word on
+// 2026-12-03. Anywhere else (local, previews have none) the page goes without.
+export function missingVariables(name, names, env = process.env) {
+  const missing = names.filter(variable => !env[variable]);
+  if (!missing.length) return false;
+  if (env.CF_PAGES && env.CF_PAGES_BRANCH === 'main') throw new Error(`[${name}] empty or missing: ${missing.join(', ')}`);
+  return true;
+}
+
 // One more try, after a wait, when the source answers 429 (too many requests):
 // eleventy-fetch gives the status in the message of its error.
 export async function retryAfter429(request, delay = 5000) {

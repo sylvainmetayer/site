@@ -302,3 +302,12 @@ test('tripCountries: countries of the planned places, once each', () => {
   };
   assert.deepEqual(tripCountries(trip, countryAt), ['BE', 'FR']);
 });
+
+test('missingVariables: an empty variable stops the production build only', async () => {
+  const { missingVariables } = await import('../src/11ty/source-failed.js');
+  const production = { CF_PAGES: '1', CF_PAGES_BRANCH: 'main' };
+  assert.equal(missingVariables('trek', ['A', 'B'], { A: 'x', B: 'y', ...production }), false);
+  assert.throws(() => missingVariables('trek', ['A', 'B'], { A: 'x', B: '', ...production }), /\[trek\] empty or missing: B/);
+  assert.equal(missingVariables('trek', ['A'], { CF_PAGES: '1', CF_PAGES_BRANCH: 'feat' }), true);
+  assert.equal(missingVariables('trek', ['A'], {}), true);
+});

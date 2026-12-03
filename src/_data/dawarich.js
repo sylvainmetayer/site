@@ -1,5 +1,5 @@
 import { pangolinHeaders } from '../11ty/pangolin.js';
-import { freshFetch, sourceFailed } from '../11ty/source-failed.js';
+import { freshFetch, sourceFailed, missingVariables } from '../11ty/source-failed.js';
 import { dawarichStats } from '../11ty/today.js';
 
 // Distances, cities and countries from my Dawarich instance (its API,
@@ -11,7 +11,7 @@ import { dawarichStats } from '../11ty/today.js';
 const { DAWARICH_URL, DAWARICH_API_KEY } = process.env;
 
 export default async function dawarich() {
-  if (!DAWARICH_URL || !DAWARICH_API_KEY) return null;
+  if (missingVariables('dawarich', ['DAWARICH_URL', 'DAWARICH_API_KEY'])) return null;
   try {
     const stats = await freshFetch(new URL('api/v1/stats', DAWARICH_URL.replace(/\/?$/, '/')).href, {
       duration: '1d',
