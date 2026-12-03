@@ -34,7 +34,11 @@ export default async function trek() {
     if (!Object.values(totals).every(Number.isFinite)) throw new Error('unexpected answer');
     // Past trips are a bonus: a key without the scope (403), or Pangolin not
     // letting the route through, leaves them out without stopping the build
+    // The reason also goes in a comment of /voyages/: the build log of Pages
+    // does not show it
+    let tripsError = '';
     const allowed = error => {
+      tripsError = error.message;
       console.warn(`[trek] trips: ${error.message}`);
       return null;
     };
@@ -47,7 +51,7 @@ export default async function trek() {
     }
     // One line in the build log: an empty timeline must say why (none read, none over)
     console.log(`[trek] ${trips.length} past trips, ${trips.filter(trip => trip.countries.length).length} with countries`);
-    return { ...totals, pastTrips: trips };
+    return { ...totals, pastTrips: trips, tripsError };
   } catch (error) {
     return sourceFailed('trek', error.message, null);
   }
