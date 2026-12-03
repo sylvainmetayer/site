@@ -13,5 +13,7 @@ eleventyExcludeFromCollections: true
 
 {{ helpers.url() }}{{ item.url }} · {{ item.date | date('YYYY-MM-DD') }}
 
-{{ item.inputPath | rawMarkdown | replace('](/', '](' + helpers.url() + '/') | safe }}
+{% for point in item.data.tldr %}- {{ point | replace('](/', '](' + helpers.url() + '/') | safe }}
+{% endfor %}{% if item.data.tldr %}
+{% endif %}{{ item.inputPath | rawMarkdown | replace('](/', '](' + helpers.url() + '/') | safe }}
 {% endfor %}

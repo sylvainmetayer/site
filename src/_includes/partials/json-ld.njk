@@ -65,6 +65,7 @@
     '@type': 'BlogPosting',
     headline: title,
     description: pageDesc,
+    abstract: (tldr | join(' ') | markdownText) if tldr else none,
     url: currentUrl,
     mainEntityOfPage: currentUrl,
     inLanguage: lang,

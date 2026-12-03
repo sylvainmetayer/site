@@ -9,6 +9,7 @@ const RULES = {
   page: value => !Number.isNaN(value.date.getTime()) || 'date invalide',
   tags: value => value === undefined || (Array.isArray(value) && value.every(tag => /^[\p{Ll}\p{N}-]+$/u.test(tag))) || 'liste de mots en minuscules, sans espace',
   excerpt: value => value === undefined || typeof value === 'string' || 'texte',
+  tldr: value => value === undefined || (Array.isArray(value) && value.length > 0 && value.every(point => typeof point === 'string' && point.trim() !== '')) || 'liste de phrases',
   draft: value => value === undefined || typeof value === 'boolean' || 'true ou false',
   star: value => value === undefined || typeof value === 'boolean' || 'true ou false',
   series: value => value === undefined || (typeof value === 'string' && value.trim() !== '') || 'texte',
