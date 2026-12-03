@@ -19,6 +19,8 @@ const metaDesc = 'Les voyages de Sylvain MÉTAYER en quelques chiffres : pays, v
   <div><dt>jours de voyage</dt><dd>{{ trek.days | number }}</dd></div>
   <div><dt>km en avion</dt><dd>{{ trek.km | number }}</dd></div>
 </dl>
+{# What the build got for the timeline: the build log of Pages does not show it #}
+<!-- trek: {{ trek.pastTrips.length }} voyages passés{% if trek.tripsError %}, erreur : {{ trek.tripsError }}{% endif %} -->
 {% if trek.pastTrips.length %}
   {# Dates only: titles stay in TREK (src/11ty/trips.js) #}
   {% for year, trips in trek.pastTrips | groupby('year') | dictsort | reverse %}
