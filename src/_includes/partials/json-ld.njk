@@ -2,7 +2,22 @@
     the article on the article pages, the breadcrumb on the other pages. Included
     by partials/meta.njk, whose pageDesc, currentUrl and socialImage it reuses -#}
 {%- set base = helpers.url() -%}
-{%- set person = { '@type': 'Person', '@id': base + '/#person', name: site.authorName, url: base + '/', jobTitle: site.role, sameAs: social.links | uniqueValues('url') } -%}
+{#- Who the author is, for AI answers: current employer, schools, skills -#}
+{%- set knowsAbout = [] -%}
+{%- for group in skills.groups -%}{%- set knowsAbout = knowsAbout.concat(group.skills) -%}{%- endfor -%}
+{%- set alumniOf = [] -%}
+{%- for formation in formations.formations | selectattr('school') -%}
+  {%- set alumniOf = (alumniOf.push({ '@type': 'EducationalOrganization', name: formation.school, url: formation.link }), alumniOf) -%}
+{%- endfor -%}
+{%- set job = collections.work | first -%}
+{%- set person = {
+  '@type': 'Person', '@id': base + '/#person', name: site.authorName, url: base + '/',
+  image: base + '/images/profile.jpg', jobTitle: site.role,
+  worksFor: { '@type': 'Organization', name: job.data.title, url: job.data.link } if job and not job.data.end,
+  alumniOf: alumniOf, knowsAbout: knowsAbout,
+  address: { '@type': 'PostalAddress', addressLocality: site.location, addressCountry: 'FR' },
+  sameAs: social.links | uniqueValues('url')
+} -%}
 {%- set isHome = page.url == '/' or page.url == '/en/' -%}
 {%- set isArticle = page.url and (page.url.startsWith('/article/') or page.url.startsWith('/en/article/')) -%}
 {%- set graph = [] -%}
