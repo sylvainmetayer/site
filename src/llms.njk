@@ -10,7 +10,25 @@ eleventyExcludeFromCollections: true
 - [CV]({{ helpers.url() }}/cv/): parcours, compétences
 - [Projets]({{ helpers.url() }}/projets/)
 - [Talks]({{ helpers.url() }}/talks/): slides et replays
+- [Ce que j'utilise]({{ helpers.url() }}/uses/): matériel, logiciels, homelab
+- [Maintenant]({{ helpers.url() }}/now/): ce sur quoi je travaille en ce moment
+- [IA]({{ helpers.url() }}/ai/): comment j'utilise l'IA
+- [Bio]({{ helpers.url() }}/.well-known/about.md): en Markdown
+- [Tout le texte]({{ helpers.url() }}/llms-full.txt): articles et notes en un seul fichier
 
+## Talks
+
+{% for talk in talks.talks -%}
+{%- set sessions = talk.sessions | sort(false, false, 'date') -%}
+{%- set from = (sessions | first).date | truncate(4, true, '') -%}
+{%- set to = (sessions | last).date | truncate(4, true, '') -%}
+- [{{ talk.title | safe }}]({{ helpers.url() }}/talks/#{{ talk.title | slugify }}): {{ sessions.length }} session{{ 's' if sessions.length > 1 }} ({{ sessions | uniqueValues('event') | join(', ') }}), {{ from }}{{ '–' + to if to != from }}
+{% endfor %}
+## Notes
+
+{% for note in collections.notes -%}
+- [{{ note.data.title | safe }}]({{ helpers.url() }}{{ note.url }})
+{% endfor %}
 ## Articles
 
 {% for post in collections.posts -%}
