@@ -40,6 +40,26 @@
   {%- endfor -%}
   {%- set graph = (graph.push({ '@type': 'BreadcrumbList', itemListElement: items }), graph) -%}
 {%- endif -%}
+{#- /talks/: each session as an Event, with the author as performer -#}
+{%- if page.url == '/talks/' or page.url == '/en/talks/' -%}
+  {%- set graph = (graph.push(person), graph) -%}
+  {%- for talk in talks.talks -%}{%- for session in talk.sessions -%}
+    {#- note is already in the page's language (src/11ty/i18n.js) -#}
+    {%- set online = session.note in ['en ligne', 'online'] -%}
+    {%- set graph = (graph.push({
+      '@type': 'Event',
+      name: talk.title,
+      startDate: session.date,
+      url: session.event_url or session.slides or talk.repo,
+      inLanguage: 'en' if session.note in ['en anglais', 'in English'] else 'fr',
+      eventAttendanceMode: 'https://schema.org/' + ('OnlineEventAttendanceMode' if online else 'OfflineEventAttendanceMode'),
+      location: { '@type': 'VirtualLocation', name: session.event } if online else { '@type': 'Place', name: session.event },
+      performer: [{ '@id': base + '/#person' }, { '@type': 'Person', name: talk.with.name, url: talk.with.url }] if talk.with else { '@id': base + '/#person' },
+      workFeatured: { '@type': 'PresentationDigitalDocument', url: session.slides } if session.slides else none,
+      recordedIn: { '@type': 'CreativeWork', url: session.video } if session.video else none
+    }), graph) -%}
+  {%- endfor -%}{%- endfor -%}
+{%- endif -%}
 {%- if isArticle -%}
   {%- set graph = (graph.push({
     '@type': 'BlogPosting',

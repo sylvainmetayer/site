@@ -246,7 +246,7 @@ export default function eleventyConfig(config) {
 
   // JSON for a <script type="application/ld+json">: "<" escaped so a value
   // cannot close the script element
-  config.addFilter('jsonLd', value => JSON.stringify(value).replace(/</g, '\\u003c'));
+  config.addFilter('jsonLd', value => JSON.stringify(value, (_key, item) => item ?? undefined).replace(/</g, '\\u003c'));
 
   // /js/x.js -> /js/v/x.<hash>.js: a minified copy named after its content, written to
   // dist/js/v/ at the end of the build, the only copy published. Those names
