@@ -2,16 +2,16 @@
 permalink: /llms-full.txt
 eleventyExcludeFromCollections: true
 ---
-{#- https://llmstxt.org: the whole text of the articles and notes, in French, for LLMs (index in src/llms.njk) -#}
+{#- https://llmstxt.org: the whole text of the articles and notes, in French, for LLMs (index in src/llms.njk); the separator is not `---`, which the excerpt separator of eleventy.config.js swallows -#}
 # {{ site.name }} ({{ site.authorName }})
 
-> {{ site.shortDesc | safe }}. Tous les articles et notes, en Markdown.
+> {{ site.shortDesc | safe }}. Tous les articles et notes en français, en Markdown.
 {% for item in collections.posts.concat(collections.notes) %}
----
+***
 
 # {{ item.data.title | safe }}
 
 {{ helpers.url() }}{{ item.url }} · {{ item.date | date('YYYY-MM-DD') }}
 
-{{ item.inputPath | rawMarkdown | safe }}
+{{ item.inputPath | rawMarkdown | replace('](/', '](' + helpers.url() + '/') | safe }}
 {% endfor %}

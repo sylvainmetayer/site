@@ -14,4 +14,4 @@ const eleventyExcludeFromCollections = true;
 
 {{ helpers.url() }}{{ post.url }} · {{ post.date | date('YYYY-MM-DD') }}{% if post.data.updated %} ({{ 'post.updated' | t({ date: post.data.updated | date('YYYY-MM-DD') }, post.data.lang) }}){% endif %}
 
-{{ post.inputPath | rawMarkdown | safe }}
+{{ post.inputPath | rawMarkdown | replace('](/', '](' + helpers.url() + '/') | safe }}
