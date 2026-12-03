@@ -72,6 +72,14 @@
       </nav>
     {% endif %}
 
+    {# `tldr` front matter: the article in 2 or 3 points, for hurried readers and AI answers #}
+    {% if tldr %}
+      <aside class="tldr p-summary" aria-label="{{ 'post.tldr' | t }}">
+        <p class="cmd" aria-hidden="true"><span class="prompt">$</span> head -n {{ tldr.length }} {{ page.fileSlug }}.md</p>
+        <ul>{% for point in tldr %}<li>{{ point | markdownInline | safe }}</li>{% endfor %}</ul>
+      </aside>
+    {% endif %}
+
     {% set tocContent = content | toc %}
     {% if tocContent and ('<li' in tocContent) and not noToc %}
       <aside class="toc" aria-label="{{ 'post.toc' | t }}">

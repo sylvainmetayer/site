@@ -901,19 +901,22 @@ samp {
   text-decoration: underline;
 }
 
-.toc {
+.toc,
+.tldr {
   padding: 0.9rem 1rem;
   border: 1px dashed var(--line);
   border-radius: var(--radius);
   font: 400 0.85rem/1.5 var(--mono);
 }
 
-.toc > .cmd {
+.toc > .cmd,
+.tldr > .cmd {
   margin-bottom: 0.4rem;
 }
 
 .toc ol,
-.toc ul {
+.toc ul,
+.tldr ul {
   margin: 0;
   padding-left: 1.1rem;
 }

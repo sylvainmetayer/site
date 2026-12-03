@@ -75,6 +75,7 @@ content:
       - { name: date, component: date, required: true }
       - { name: updated, component: updated, description: "Dernière mise à jour du contenu. Affichée sous le titre, elle remplace la date de publication pour l'avertissement « article ancien »." }
       - { name: excerpt, label: Extrait, type: text, description: "Affiché dans les listes d'articles et utilisé comme description par défaut." }
+      - { name: tldr, label: En bref, type: string, list: true, description: "2 ou 3 points qui résument l'article, affichés en tête et repris pour les assistants IA. Pour les nouveaux articles." }
       - { name: tags, label: Tags, type: string, list: true }
       - { name: redirect_from, label: Anciennes URL, type: string, list: true, description: "Chemins qui redirigent vers cet article (301), ex. /blog/mon-article/." }
       - { name: short, label: Lien court, type: string, pattern: { regex: "^[a-z0-9-]*$", message: "Minuscules, chiffres et tirets" }, description: "Code du lien court /s/<code> (QR codes, slides)." }

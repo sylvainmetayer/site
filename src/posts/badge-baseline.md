@@ -7,6 +7,9 @@ tags:
   - blog
 series: "Vitrine"
 short: vitrine
+tldr:
+  - "Un article peut commencer par 2 ou 3 points **en bref**, tirés du champ `tldr`."
+  - "Ils sont repris dans la version Markdown et dans le JSON-LD (`abstract`)."
 excerpt: "Article de démonstration, jamais publié : tout ce qu'un article peut contenir, du badge Baseline aux notes en marge."
 metaDesc: "Article de démonstration : badge Baseline, encadrés, blocs de code, figures, vidéos, notes en marge, tableaux."
 ---
