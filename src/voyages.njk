@@ -1,5 +1,6 @@
 ---js
-// Travel totals from my TREK instance (src/_data/trek.js). No page without them.
+// Travel totals and past trips from my TREK instance (src/_data/trek.js). No
+// page without them.
 const title = 'Voyages';
 const permalink = data => Boolean(data.trek) && '/voyages/';
 const layout = 'layouts/base.njk';
@@ -9,12 +10,31 @@ const metaDesc = 'Les voyages de Sylvain MÉTAYER en quelques chiffres : pays, v
 <section class="section" aria-labelledby="page-title">
   {{ cmd('wc -l voyages/') }}
   <h1 id="page-title" class="page-title">Mes voyages en chiffres</h1>
-  <p class="page-lead">Ces chiffres viennent de mon carnet de voyage, tenu sur une instance <a href="https://github.com/liketrek/TREK">TREK</a> que j'héberge, et se mettent à jour tout seuls.</p>
+  <p class="page-lead">Ces chiffres viennent de mon carnet de voyage, tenu sur une instance <a href="https://github.com/liketrek/TREK">TREK</a>.</p>
 </section>
-<ul>
-  <li><strong>{{ trek.trips }}</strong> voyages</li>
-  <li><strong>{{ trek.countries }}</strong> pays</li>
-  <li><strong>{{ trek.cities }}</strong> villes</li>
-  <li><strong>{{ trek.days }}</strong> jours de voyage</li>
-  <li><strong>{{ trek.km | round }}</strong> km en avion</li>
-</ul>
+<dl class="tiles">
+  <div><dt>voyages</dt><dd>{{ trek.trips }}</dd></div>
+  <div><dt>pays</dt><dd>{{ trek.countries }}</dd></div>
+  <div><dt>villes</dt><dd>{{ trek.cities }}</dd></div>
+  <div><dt>jours de voyage</dt><dd>{{ trek.days | number }}</dd></div>
+  <div><dt>km en avion</dt><dd>{{ trek.km | number }}</dd></div>
+</dl>
+{% if trek.pastTrips.length %}
+  {# Dates only: titles stay in TREK (src/11ty/trips.js) #}
+  {% for year, trips in trek.pastTrips | groupby('year') | dictsort | reverse %}
+    <h2>{{ year }}</h2>
+    <ol class="tickets">
+      {% for trip in trips %}
+        <li class="ticket">
+          <time class="ticket-date" datetime="{{ trip.start }}">{{ trip.start | date('MMMM YYYY') }}</time>
+          <p class="ticket-headliner">{{ trip.days }} {{ 'jour' if trip.days < 2 else 'jours' }}</p>
+          {% if trip.countries.length %}
+            <ul class="flag-row">
+              {% for country in trip.countries %}<li><span class="flag" aria-hidden="true">{{ country.flag }}</span> {{ country.name }}</li>{% endfor %}
+            </ul>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  {% endfor %}
+{% endif %}

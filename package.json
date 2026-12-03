@@ -36,6 +36,7 @@
     "chrome-launcher": "^1.2.2",
     "cross-env": "^10.1.0",
     "cspell": "^10.0.0",
+    "d3-geo": "^3.1.2",
     "eleventy-plugin-toc": "^1.1.5",
     "esbuild": "^0.28.2",
     "gray-matter": "^4.0.3",
@@ -51,7 +52,9 @@
     "pdfjs-dist": "^6.4.299",
     "qrcode": "^1.5.4",
     "sharp": "^0.35.6",
-    "shiki": "^4.5.0"
+    "shiki": "^4.5.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   },
   "scripts": {
     "start": "npm run serve",

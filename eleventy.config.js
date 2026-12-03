@@ -11,7 +11,8 @@ import filters from './src/11ty/filters/index.js';
 import baseline from './src/11ty/shortcodes/baseline.js';
 import youtube from './src/11ty/shortcodes/youtube.js';
 import { mastodonAccount } from './src/11ty/fediverse.js';
-import { bars, countByMonth, countByYear, lastMonths } from './src/11ty/today.js';
+import { bars, countByYear } from './src/11ty/today.js';
+import { worldMap } from './src/11ty/world-map.js';
 import parseTransform from './src/transforms/parse-transform.js';
 import markdownLibrary from './src/utils/markdown.js';
 import site from './src/_data/site.json' with { type: 'json' };
@@ -171,14 +172,16 @@ export default function eleventyConfig(config) {
     .filter(item => !item.data.pagination?.pageNumber)
     .sort((a, b) => a.url.localeCompare(b.url)));
 
-  // Charts of /today/ (src/11ty/today.js): dates counted over the twelve months
-  // over or per year (dates, or items with the date in `key`), and each row's
-  // share of the highest value
+  // Charts of /today/ (src/11ty/today.js): dates counted per year (dates, or
+  // items with the date in `key`), and each row's share of the highest value
   const dates = (items, key) => items.map(item => key ? item[key] : item);
-  config.addFilter('perMonth', (items, key) => countByMonth(dates(items, key), lastMonths(new Date())));
   // Years over only: the current one is left out, like the current month
   config.addFilter('perYear', (items, key) => countByYear(dates(items, key).filter(date => date.slice(0, 4) < String(new Date().getUTCFullYear()))));
   config.addFilter('bars', bars);
+  // SVG world map of /pays/, the countries ({ code }) of the list filled
+  config.addFilter('worldMap', countries => worldMap(countries.map(country => country.code)));
+  // 23979 → « 23 979 », French thousands separator
+  config.addFilter('number', value => Math.round(value).toLocaleString('fr-FR'));
 
   // The first `count` items of a list
   config.addFilter('head', (items, count) => items.slice(0, count));
