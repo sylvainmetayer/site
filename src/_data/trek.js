@@ -45,6 +45,8 @@ export default async function trek() {
       trip.countries = detail ?? [];
       delete trip.id;
     }
+    // One line in the build log: an empty timeline must say why (none read, none over)
+    console.log(`[trek] ${trips.length} past trips, ${trips.filter(trip => trip.countries.length).length} with countries`);
     return { ...totals, pastTrips: trips };
   } catch (error) {
     return sourceFailed('trek', error.message, null);
