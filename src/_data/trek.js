@@ -38,10 +38,11 @@ export default async function trek() {
       console.warn(`[trek] trips: ${error.message}`);
       return null;
     };
-    const trips = (await get('api/v1/trips').then(body => pastTrips(body.trips, new Date()), allowed)) ?? [];
+    // .catch after .then: an answer of another shape throws in pastTrips too
+    const trips = (await get('api/v1/trips').then(body => pastTrips(body.trips, new Date())).catch(allowed)) ?? [];
     for (const trip of trips) {
-      const detail = await get(`api/v1/trips/${encodeURIComponent(trip.id)}?include=places`).catch(allowed);
-      trip.countries = detail ? tripCountries(detail, countryAt).map(country) : [];
+      const detail = await get(`api/v1/trips/${encodeURIComponent(trip.id)}?include=places`).then(body => tripCountries(body, countryAt).map(country)).catch(allowed);
+      trip.countries = detail ?? [];
       delete trip.id;
     }
     return { ...totals, pastTrips: trips };

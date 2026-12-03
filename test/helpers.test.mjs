@@ -289,6 +289,7 @@ test('world map: the country of a point, visited countries filled', () => {
   assert.equal(countryAt(-30, 40), '');
   const svg = worldMap(['FR']);
   assert.equal(svg.match(/class="visited"/g).length, 1);
+  assert.ok(!worldMap(['']).includes('class="visited"'));
   assert.ok(svg.startsWith('<svg') && svg.includes('aria-hidden="true"'));
 });
 

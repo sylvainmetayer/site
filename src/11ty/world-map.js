@@ -36,7 +36,8 @@ export function countryAt(lng, lat) {
 // The SVG map, the countries whose code is in `visited` filled. Decorative:
 // the list of the page says the same to a screen reader.
 export function worldMap(visited) {
-  const codes = new Set(visited);
+  // '' (a name without code) is not a country: it would fill every shape without one
+  const codes = new Set(visited.filter(Boolean));
   const shapes = countries.map(c => `<path${codes.has(c.code) ? ' class="visited"' : ''} d="${path(c.shape)}"/>`).join('');
   return `<svg class="world-map" viewBox="0 0 ${WIDTH} ${HEIGHT}" aria-hidden="true" focusable="false">${shapes}</svg>`;
 }
