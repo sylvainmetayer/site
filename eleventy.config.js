@@ -240,9 +240,8 @@ export default function eleventyConfig(config) {
   // No raw HTML here: the notes of the Karakeep bookmarks come through an API
   const inlineMarkdown = markdownIt({ breaks: true, linkify: true, typographer: true });
   config.addFilter('markdownInline', text => inlineMarkdown.renderInline(text));
-  // Same, as plain text (JSON-LD): no tags, entities decoded back
-  config.addFilter('markdownText', text => inlineMarkdown.renderInline(text).replace(/<[^>]*>/g, '')
-    .replace(/&(lt|gt|quot|#39|amp);/g, (_, name) => ({ lt: '<', gt: '>', quot: '"', '#39': "'", amp: '&' })[name]));
+  // Inline Markdown as plain text (JSON-LD): link text kept, emphasis and code marks dropped
+  config.addFilter('markdownText', text => text.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*`]/g, ''));
 
   // "@user@instance" -> { user, instance, url } (src/_data/site.json `mastodon`)
   config.addFilter('mastodonAccount', mastodonAccount);
