@@ -6,6 +6,12 @@
 <section class="section" aria-labelledby="page-title">
   {{ cmd('ls -l talks/') }}
   <h1 id="page-title" class="page-title">{{ title }}</h1>
+  {#- Conference sessions only: meetups are left out of the count -#}
+  {%- set confs = [] -%}
+  {%- for talk in talks.talks -%}{%- for session in talk.sessions -%}
+    {%- if not session.event.startsWith('Meetup') -%}{%- set confs = (confs.push(session.date), confs) -%}{%- endif -%}
+  {%- endfor -%}{%- endfor %}
+  <p class="page-lead">{{ 'talks.summary' | t({ count: confs.length, since: (confs | sort | first) | truncate(4, true, "") }) }}</p>
   <p class="page-lead">{{ 'talks.lead' | t({ playlist: talks.playlist }) | safe }}</p>
 </section>
 
