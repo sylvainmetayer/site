@@ -9,11 +9,6 @@ export function lastMonths(now, n = 12) {
     new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - n + i, 1)).toISOString().slice(0, 7));
 }
 
-// [{ label, value }] for these months, from dates that start with YYYY-MM
-export function countByMonth(dates, months) {
-  return months.map(month => ({ label: month, value: dates.filter(date => date.startsWith(month)).length }));
-}
-
 // [{ label, value }] per year of these dates (YYYY…), newest first
 export function countByYear(dates) {
   const years = [...new Set(dates.map(date => date.slice(0, 4)))].sort((a, b) => b.localeCompare(a));
@@ -29,12 +24,14 @@ export function dawarichStats(stats, now) {
     return { label: month, value: byYear.get(year)?.monthlyDistanceKm?.[MONTH_NAMES[m - 1]] ?? 0 };
   });
   const years = stats.yearlyStats
-    .filter(year => year.year < now.getUTCFullYear())
+    // A year without a km is stray points (a wrong date), not a year of travel
+    .filter(year => year.year < now.getUTCFullYear() && year.totalDistanceKm !== 0)
     .map(year => ({ year: year.year, km: year.totalDistanceKm, cities: year.totalCitiesVisited, countries: year.totalCountriesVisited }))
     .sort((a, b) => b.year - a.year);
   const numbers = [...months.map(row => row.value), ...years.flatMap(row => [row.year, row.km, row.cities, row.countries])];
   if (!numbers.every(Number.isFinite)) throw new Error('unexpected answer');
-  return { months, years };
+  // share: the bar of each year, against the year with the most km
+  return { months, years: bars(years.map(year => ({ ...year, value: year.km }))) };
 }
 
 // Rows of a bar chart: each with its share of the highest value, in percent

@@ -8,7 +8,9 @@ import markdown from '../src/utils/markdown.js';
 import check from '../src/11ty/front-matter.js';
 import { countriesFrom, frenchCountries } from '../src/11ty/countries.js';
 import { concerts } from '../src/11ty/concerts.js';
-import { bars, countByMonth, countByYear, dawarichStats, lastMonths } from '../src/11ty/today.js';
+import { pastTrips, tripCountries } from '../src/11ty/trips.js';
+import { countryAt, worldMap } from '../src/11ty/world-map.js';
+import { bars, countByYear, dawarichStats, lastMonths } from '../src/11ty/today.js';
 import { playlistVideos } from '../src/11ty/playlist.js';
 import { JSDOM } from 'jsdom';
 import { videoLength } from '../src/11ty/shortcodes/youtube.js';
@@ -126,7 +128,8 @@ test('freshrss: OPML kept, anything else dropped without logging the URL', async
 });
 
 test('frenchCountries: French names, sorted, unknown names kept', () => {
-  assert.deepEqual(frenchCountries(['United Kingdom', 'Germany', 'France', 'Atlantis', 'germany']), ['Allemagne', 'Atlantis', 'France', 'Royaume-Uni']);
+  assert.deepEqual(frenchCountries(['United Kingdom', 'Germany', 'France', 'Atlantis', 'germany']).map(country => country.name), ['Allemagne', 'Atlantis', 'France', 'Royaume-Uni']);
+  assert.deepEqual(frenchCountries(['France', 'Atlantis', 'Germany', 'United Kingdom']).map(country => country.flag), ['🇩🇪', '', '🇫🇷', '🇬🇧']);
 });
 
 test('pangolinHeaders: the access token of one resource, or nothing', () => {
@@ -180,7 +183,7 @@ test('playlistVideos: only the videos no session links to, newest first', () => 
 });
 
 test('countriesFrom: reads the JSON list, nothing when absent or malformed', () => {
-  assert.deepEqual(countriesFrom('["Spain", " France "]'), ['Espagne', 'France']);
+  assert.deepEqual(countriesFrom('["Spain", " France "]').map(country => country.name), ['Espagne', 'France']);
   assert.deepEqual(countriesFrom(undefined), []);
   assert.deepEqual(countriesFrom('France'), []);
   assert.deepEqual(countriesFrom('[1]'), []);
@@ -245,8 +248,6 @@ test('today: twelve months over, the current one left out', () => {
   assert.equal(months.length, 12);
   assert.equal(months[0], '2025-01');
   assert.equal(months.at(-1), '2025-12');
-  assert.deepEqual(countByMonth(['2025-12-03', '2025-12-30', '2026-01-02'], ['2025-11', '2025-12']),
-    [{ label: '2025-11', value: 0 }, { label: '2025-12', value: 2 }]);
   assert.deepEqual(countByYear(['2024-05-01', '2025-01-01', '2025-02-01']),
     [{ label: '2025', value: 2 }, { label: '2024', value: 1 }]);
   assert.deepEqual(bars([{ value: 5 }, { value: 10 }]).map(row => row.share), [50, 100]);
@@ -257,6 +258,7 @@ test('today: Dawarich gives months and years over only', () => {
   const stats = {
     yearlyStats: [
       { year: 2026, totalDistanceKm: 900, totalCountriesVisited: 3, totalCitiesVisited: 9, monthlyDistanceKm: { november: 120, december: 777 } },
+      { year: 1979, totalDistanceKm: 0, totalCountriesVisited: 1, totalCitiesVisited: 0, monthlyDistanceKm: {} },
       { year: 2025, totalDistanceKm: 500, totalCountriesVisited: 2, totalCitiesVisited: 7, monthlyDistanceKm: { december: 40 } },
     ],
   };
@@ -264,6 +266,39 @@ test('today: Dawarich gives months and years over only', () => {
   assert.deepEqual(months.at(-1), { label: '2026-11', value: 120 });
   assert.deepEqual(months[0], { label: '2025-12', value: 40 });
   assert.ok(!months.some(row => row.label === '2026-12'));
-  assert.deepEqual(years, [{ year: 2025, km: 500, cities: 7, countries: 2 }]);
+  assert.deepEqual(years, [{ year: 2025, km: 500, cities: 7, countries: 2, value: 500, share: 100 }]);
   assert.throws(() => dawarichStats({ yearlyStats: [{ year: 2025, totalDistanceKm: 'x' }] }, new Date('2026-12-03T00:00:00Z')));
+});
+
+test('pastTrips: dates only, trips over before the current month, newest first', () => {
+  const trips = [
+    { title: 'Secret', start_date: '2026-11-28', end_date: '2026-12-02' },
+    { id: 2, title: 'Toscane', start_date: '2024-06-14', end_date: '2024-06-22' },
+    { id: 3, title: 'Japon', start_date: '2025-03-01', end_date: '2025-03-01' },
+    { title: 'Sans dates', start_date: null, end_date: null },
+  ];
+  assert.deepEqual(pastTrips(trips, new Date('2026-12-03T00:00:00Z')), [
+    { id: 3, start: '2025-03-01', year: '2025', days: 1 },
+    { id: 2, start: '2024-06-14', year: '2024', days: 9 },
+  ]);
+});
+
+test('world map: the country of a point, visited countries filled', () => {
+  assert.equal(countryAt(4.35, 50.85), 'BE');
+  assert.equal(countryAt(-3.19, 55.95), 'GB');
+  assert.equal(countryAt(-30, 40), '');
+  const svg = worldMap(['FR']);
+  assert.equal(svg.match(/class="visited"/g).length, 1);
+  assert.ok(svg.startsWith('<svg') && svg.includes('aria-hidden="true"'));
+});
+
+test('tripCountries: countries of the planned places, once each', () => {
+  const trip = {
+    days: [
+      { places: [{ lat: 50.85, lng: 4.35 }, { lat: 51.21, lng: 3.22 }, { lat: null, lng: null }] },
+      { places: [{ lat: 48.85, lng: 2.35 }] },
+    ],
+    unplanned_places: [{ lat: 35.68, lng: 139.69 }],
+  };
+  assert.deepEqual(tripCountries(trip, countryAt), ['BE', 'FR']);
 });

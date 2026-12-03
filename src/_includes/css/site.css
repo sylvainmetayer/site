@@ -1558,24 +1558,257 @@ a abbr[title] {
   margin-top: 0.2rem;
 }
 
-/* Charts of /today/: a bar before each value, its share (0-100) of the highest */
-.prose .chart td {
-  white-space: nowrap;
+/* /today/: tiles, histograms and year bars (src/today.njk) */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 2rem;
+}
+
+.tiles div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.tiles dt {
+  color: var(--muted);
+  font: 400 0.8rem/1.4 var(--mono);
+}
+
+.tiles dd {
+  margin: 0;
+  font: 700 1.6rem/1.2 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.histogram {
+  margin: 1.5rem 0;
+}
+
+.histogram figcaption {
+  margin-bottom: 0.6rem;
+  font: 600 0.85rem/1.4 var(--mono);
+}
+
+.histogram ol {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 0.3rem;
+  height: 10rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.histogram li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  color: var(--muted);
+  font: 400 0.65rem/1.3 var(--mono);
+}
+
+.histogram-track {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  width: 100%;
+}
+
+.histogram-bar {
+  width: 100%;
+  min-height: 2px;
+  height: calc(var(--share) * 1%);
+  border-radius: 3px 3px 0 0;
+  background: var(--accent);
+}
+
+.histogram-label {
+  margin-top: 0.3rem;
+}
+
+/* A bar of each year, its share (0-100) of the year with the most km */
+.year-bars {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.year-bars li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.6rem;
+  padding: 0.3rem 0;
+}
+
+.year-bars-year {
+  width: 3rem;
+  font: 600 0.85rem/1.4 var(--mono);
 }
 
 .bar {
   display: inline-block;
   width: calc(var(--share) * 0.12rem);
   height: 0.7em;
-  margin-right: 0.5rem;
+  border-radius: 2px;
   background: var(--accent);
 }
 
+@media (max-width: 40rem) {
+  .histogram-value {
+    display: none;
+  }
+}
+
 @media (forced-colors: active) {
-  .bar {
+  .bar,
+  .histogram-bar {
     forced-color-adjust: none;
     background: CanvasText;
   }
+}
+
+/* Countries (/pays/, /today/): emoji flags */
+.flags {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.5rem 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.flag {
+  font-size: 1.3em;
+}
+
+.flag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.flag-row li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+
+/* World map of /pays/ (src/11ty/world-map.js): the visited countries filled */
+.world-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 2rem 0;
+}
+
+.world-map path {
+  fill: var(--line);
+  stroke: var(--bg);
+  stroke-width: 0.5;
+}
+
+.world-map .visited {
+  fill: var(--accent);
+}
+
+@media (forced-colors: active) {
+  .world-map path {
+    forced-color-adjust: none;
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  .world-map .visited {
+    fill: CanvasText;
+  }
+}
+
+/* Concerts as tickets (/concerts/, /today/): a dashed tear line with a notch
+   on each side, cut in the page background */
+.tickets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.ticket {
+  position: relative;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.ticket::before,
+.ticket::after {
+  content: "";
+  position: absolute;
+  top: 2.1rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.ticket::before {
+  left: -0.5rem;
+  clip-path: inset(0 0 0 50%);
+}
+
+.ticket::after {
+  right: -0.5rem;
+  clip-path: inset(0 50% 0 0);
+}
+
+.ticket-date {
+  display: block;
+  margin-bottom: 0.7rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px dashed var(--line);
+  color: var(--accent);
+  font: 600 0.78rem/1.4 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ticket-headliner {
+  margin: 0;
+  font: 700 1.05rem/1.3 var(--mono);
+}
+
+.ticket-headliner a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ticket-headliner a:hover {
+  color: var(--accent);
+}
+
+.ticket-support,
+.ticket-venue {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
 }
 
 /* GitHub stats of a project card (src/_data/githubRepos.js) */

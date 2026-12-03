@@ -12,8 +12,9 @@ const metaDesc = 'Les pays où Sylvain MÉTAYER est passé.';
   <h1 id="page-title" class="page-title">Les pays où je suis passé</h1>
   <p class="page-lead">{{ visitedCountries.length }} pays, dans une liste que je tiens à la main.</p>
 </section>
-<ul>
+<ul class="flags">
   {% for country in visitedCountries %}
-    <li>{{ country }}</li>
+    <li>{% if country.flag %}<span class="flag" aria-hidden="true">{{ country.flag }}</span> {% endif %}{{ country.name }}</li>
   {% endfor %}
 </ul>
+{{ visitedCountries | worldMap | safe }}
