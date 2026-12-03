@@ -175,8 +175,13 @@ export default function eleventyConfig(config) {
   // Charts of /today/ (src/11ty/today.js): dates counted per year (dates, or
   // items with the date in `key`), and each row's share of the highest value
   const dates = (items, key) => items.map(item => key ? item[key] : item);
-  // Years over only: the current one is left out, like the current month
-  config.addFilter('perYear', (items, key) => countByYear(dates(items, key).filter(date => date.slice(0, 4) < String(new Date().getUTCFullYear()))));
+  config.addFilter('perYear', (items, key) => countByYear(dates(items, key)));
+  // Items dated (in `key`, YYYY-MM-DD) before the current month, like the rest of /today/
+  config.addFilter('beforeThisMonth', (items, key) => {
+    const now = new Date();
+    const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString().slice(0, 10);
+    return items.filter(item => item[key] < monthStart);
+  });
   config.addFilter('bars', bars);
   // SVG world map of /pays/, the countries ({ code }) of the list filled
   config.addFilter('worldMap', countries => worldMap(countries.map(country => country.code)));

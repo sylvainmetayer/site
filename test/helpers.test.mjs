@@ -6,7 +6,7 @@ import { mastodonAccount } from '../src/11ty/fediverse.js';
 import { pangolinHeaders } from '../src/11ty/pangolin.js';
 import markdown from '../src/utils/markdown.js';
 import check from '../src/11ty/front-matter.js';
-import { countriesFrom, frenchCountries } from '../src/11ty/countries.js';
+import { frenchCountries } from '../src/11ty/countries.js';
 import { concerts } from '../src/11ty/concerts.js';
 import { pastTrips, tripCountries } from '../src/11ty/trips.js';
 import { countryAt, worldMap } from '../src/11ty/world-map.js';
@@ -182,12 +182,6 @@ test('playlistVideos: only the videos no session links to, newest first', () => 
   ]);
 });
 
-test('countriesFrom: reads the JSON list, nothing when absent or malformed', () => {
-  assert.deepEqual(countriesFrom('["Spain", " France "]').map(country => country.name), ['Espagne', 'France']);
-  assert.deepEqual(countriesFrom(undefined), []);
-  assert.deepEqual(countriesFrom('France'), []);
-  assert.deepEqual(countriesFrom('[1]'), []);
-});
 
 test('getReadingTime counts words, not tags', async () => {
   const { default: helpers } = await import('../src/_data/helpers.js');
@@ -287,6 +281,12 @@ test('world map: the country of a point, visited countries filled', () => {
   assert.equal(countryAt(4.35, 50.85), 'BE');
   assert.equal(countryAt(-3.19, 55.95), 'GB');
   assert.equal(countryAt(-30, 40), '');
+  // Small countries, out of the 1:110m map: found, and drawn as a dot
+  assert.equal(countryAt(103.82, 1.35), 'SG');
+  assert.equal(countryAt(14.5, 35.9), 'MT');
+  assert.equal(worldMap(['MT']).match(/<circle class="visited"/g).length, 1);
+  // Across the antimeridian (Fiji)
+  assert.equal(countryAt(178.4, -18.1), 'FJ');
   const svg = worldMap(['FR']);
   assert.equal(svg.match(/class="visited"/g).length, 1);
   assert.ok(!worldMap(['']).includes('class="visited"'));

@@ -37,7 +37,8 @@ const metaDesc = "Ce que fait Sylvain MÉTAYER, en chiffres : déplacements, voy
   {% if dawarich %}<div><dt>km sur 12 mois</dt><dd>{{ dawarich.months | sum('value') | number }}</dd></div>{% endif %}
   {% if visitedCountries.length %}<div><dt>pays visités</dt><dd>{{ visitedCountries.length }}</dd></div>{% endif %}
   {% if trek %}<div><dt>jours de voyage</dt><dd>{{ trek.days | number }}</dd></div>{% endif %}
-  {% if setlistfm.length %}<div><dt>concerts</dt><dd>{{ setlistfm.length }}</dd></div>{% endif %}
+  {% set pastShows = setlistfm | beforeThisMonth('date') %}
+  {% if pastShows.length %}<div><dt>concerts</dt><dd>{{ pastShows.length }}</dd></div>{% endif %}
 </dl>
 
 {% if dawarich %}
@@ -77,9 +78,9 @@ const metaDesc = "Ce que fait Sylvain MÉTAYER, en chiffres : déplacements, voy
 {% if setlistfm.length %}
   <h2>Concerts</h2>
   <ol class="tickets">
-    {% for show in setlistfm | head(3) %}{{ ticket(show) }}{% endfor %}
+    {% for show in setlistfm | beforeThisMonth('date') | head(3) %}{{ ticket(show) }}{% endfor %}
   </ol>
-  {{ histogram('Concerts par année', setlistfm | perYear('date') | reverse, 'concert', 'concerts', false) }}
+  {{ histogram('Concerts par année', pastShows | perYear('date') | reverse, 'concert', 'concerts', false) }}
   <p>Tous mes concerts sont sur <a href="/concerts/">/concerts</a>.</p>
 {% endif %}
 

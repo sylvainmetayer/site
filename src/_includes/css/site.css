@@ -1667,6 +1667,13 @@ a abbr[title] {
   }
 }
 
+/* A phone: one label in two, or they run into each other */
+@media (max-width: 30rem) {
+  .histogram li:nth-child(even) .histogram-label {
+    visibility: hidden;
+  }
+}
+
 @media (forced-colors: active) {
   .bar,
   .histogram-bar {
