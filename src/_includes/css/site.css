@@ -2571,6 +2571,7 @@ a abbr[title] {
     --code-fg: #5dfc8a;
     --code-line: #145a2a;
     --code-muted: #3fbf68;
+    --code-highlight: rgb(93 252 138 / 0.14);
     color-scheme: dark;
   }
 

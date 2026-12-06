@@ -59,7 +59,14 @@
   }
 
   button.addEventListener('click', function () {
-    copy().then(
+    var done;
+    try {
+      done = copy();
+    } catch (e) {
+      // ClipboardItem refusing a promise (older browsers): same message as a refused write
+      done = Promise.reject(e);
+    }
+    done.then(
       function () {
         say(script.dataset.copied);
       },

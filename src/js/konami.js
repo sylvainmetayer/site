@@ -20,6 +20,8 @@
     var target = event.target;
     // Typing in a field (search palette included) or a shortcut is not the code
     if (event.ctrlKey || event.metaKey || event.altKey) return;
+    // Autofill sends keydown events without a key; a held key or a bare Shift is not a step
+    if (!event.key || event.repeat || event.key === 'Shift') return;
     if (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
 
     typed.push(event.key.length === 1 ? event.key.toLowerCase() : event.key);
