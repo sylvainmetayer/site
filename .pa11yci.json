@@ -3,6 +3,8 @@
     "standard": "WCAG2AA",
     "runners": ["axe", "htmlcs"],
     "timeout": 30000,
+    "concurrency": 4,
+    "useIncognitoBrowserContext": false,
     "chromeLaunchConfig": {
       "args": ["--no-sandbox"]
     }

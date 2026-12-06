@@ -1939,6 +1939,17 @@ a abbr[title] {
   color: var(--muted);
 }
 
+/* "Copy as Markdown" (js/copy-markdown.js): a button that reads as one of the links around it */
+.post-source button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 /* Share links (layouts/post.njk) */
 .share {
   display: flex;
@@ -2540,6 +2551,43 @@ a abbr[title] {
 .site-foot a:hover {
   color: var(--fg);
   text-decoration: underline;
+}
+
+/* ---------- Konami code (js/konami.js) ---------- */
+
+/* Phosphor-green screen. Still image only: no flicker, nothing moves.
+   After the theme rules, which have the same specificity. */
+@media screen {
+  :root[data-crt] {
+    --bg: #020a04;
+    --surface: #06140a;
+    --fg: #5dfc8a;
+    --muted: #3fbf68;
+    --line: #145a2a;
+    --accent: #b6ffcb;
+    --visited: #8ee8a6;
+    --ok: #5dfc8a;
+    --code-bg: #010602;
+    --code-fg: #5dfc8a;
+    --code-line: #145a2a;
+    --code-muted: #3fbf68;
+    --code-highlight: rgb(93 252 138 / 0.14);
+    color-scheme: dark;
+  }
+
+  :root[data-crt] body {
+    text-shadow: 0 0 2px rgb(93 252 138 / 0.45);
+  }
+
+  /* Scan lines over the whole page; clicks go through */
+  :root[data-crt] body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 0.22) 2px 3px);
+    pointer-events: none;
+  }
 }
 
 /* ---------- Print (CV first) ---------- */

@@ -67,6 +67,10 @@
     {% include "partials/lang-suggest.njk" %}
     <script src="{{ '/js/palette.js' | hashed }}" defer></script>
     <script src="{{ '/js/lang-suggest.js' | hashed }}" defer></script>
+    <script src="{{ '/js/konami.js' | hashed }}" data-on="{{ 'konami.on' | t }}" data-off="{{ 'konami.off' | t }}" data-hint="{{ 'konami.hint' | t }}" defer></script>
+    {# Chromium fetches an internal page when its link is hovered. prefetch, not prerender: no script runs, so no visit is counted.
+       Allowed by 'inline-speculation-rules' in the CSP (src/_headers) #}
+    <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/*.xml","/*.md","/*.pdf","/*.vcf","/*.txt","/*.json","/*.opml"]}}]},"eagerness":"moderate"}]}</script>
     <script src="{{ '/js/register-service-worker.js' | hashed }}" async defer></script>
     {% if site.cfBeaconToken and global.environment == 'production' %}
       {# Cloudflare Web Analytics: sylvain.dev is not a Cloudflare zone, so the beacon is not injected automatically (homelab tofu/site).
