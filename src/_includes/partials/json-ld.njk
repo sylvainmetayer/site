@@ -53,7 +53,10 @@
       url: session.event_url or session.slides or talk.repo,
       inLanguage: 'en' if session.note in ['en anglais', 'in English'] else 'fr',
       eventAttendanceMode: 'https://schema.org/' + ('OnlineEventAttendanceMode' if online else 'OfflineEventAttendanceMode'),
-      location: { '@type': 'VirtualLocation', name: session.event } if online else { '@type': 'Place', name: session.event },
+      description: 'talks.context' | t({ event: session.event, year: session.date | truncate(4, true, ''), title: talk.title }),
+      image: base + socialImage,
+      organizer: { '@type': 'Organization', name: session.event, url: session.event_url },
+      location: { '@type': 'VirtualLocation', name: session.event, url: session.event_url } if online else { '@type': 'Place', name: session.event, address: session.address },
       performer: [{ '@id': base + '/#person' }, { '@type': 'Person', name: talk.with.name, url: talk.with.url }] if talk.with else { '@id': base + '/#person' },
       workFeatured: { '@type': 'PresentationDigitalDocument', url: session.slides } if session.slides else none,
       recordedIn: { '@type': 'CreativeWork', url: session.video } if session.video else none

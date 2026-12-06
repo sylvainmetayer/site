@@ -23,7 +23,8 @@
         {
           "event": "Cloud Toulouse",
           "date": "2025-05-15",
-          "slides": "https://sylvainmetayer.github.io/talk-k8s-2-az/cloud-toulouse-2025/"
+          "slides": "https://sylvainmetayer.github.io/talk-k8s-2-az/cloud-toulouse-2025/",
+          "address": "Toulouse, France"
         }
       ]
     },
@@ -37,47 +38,54 @@
           "date": "2025-11-05",
           "slides": "https://sops.talks.sylvain.dev/bdxio-2025/",
           "video": "https://www.youtube.com/watch?v=hNXHopcpSYc",
-          "duration": 14
+          "duration": 14,
+          "address": "Bordeaux, France"
         },
         {
           "event": "Touraine Tech",
           "date": "2025-02-07",
           "slides": "https://sops.talks.sylvain.dev/tnt-2025/",
           "video": "https://www.youtube.com/watch?v=L30ZqpJZQgU",
-          "duration": 15
+          "duration": 15,
+          "address": "Tours, France"
         },
         {
           "event": "SnowCamp",
           "date": "2025-01-22",
-          "slides": "https://sops.talks.sylvain.dev/snowcamp-2025/"
+          "slides": "https://sops.talks.sylvain.dev/snowcamp-2025/",
+          "address": "Grenoble, France"
         },
         {
           "event": "DevFest Toulouse",
           "date": "2024-11-07",
           "slides": "https://sops.talks.sylvain.dev/devfest-toulouse-2024/",
           "video": "https://www.youtube.com/watch?v=oulAQGfdThI",
-          "duration": 15
+          "duration": 15,
+          "address": "Toulouse, France"
         },
         {
           "event": "Sunny Tech",
           "date": "2024-07-04",
           "slides": "https://sops.talks.sylvain.dev/sunnytech2024/",
           "video": "https://www.youtube.com/watch?v=-zol8XV1CBU",
-          "duration": 19
+          "duration": 19,
+          "address": "Montpellier, France"
         },
         {
           "event": "BreizhCamp",
           "date": "2024-06-24",
           "slides": "https://sops.talks.sylvain.dev/breizhcamp2024/",
           "video": "https://www.youtube.com/watch?v=RD5_FDoqBMc",
-          "duration": 13
+          "duration": 13,
+          "address": "Rennes, France"
         },
         {
           "event": "Devoxx France",
           "date": "2024-04-16",
           "slides": "https://sops.talks.sylvain.dev/devoxxfr2024/",
           "video": "https://www.youtube.com/watch?v=LYmxIvpcqoA",
-          "duration": 14
+          "duration": 14,
+          "address": "Paris, France"
         }
       ]
     },
@@ -91,21 +99,24 @@
           "date": "2024-06-27",
           "slides": "https://asdf.talks.sylvain.dev/breizhcamp2024/",
           "video": "https://www.youtube.com/watch?v=GNH2BYGkvqM",
-          "duration": 24
+          "duration": 24,
+          "address": "Rennes, France"
         },
         {
           "event": "Devoxx France",
           "date": "2024-04-16",
           "slides": "https://asdf.talks.sylvain.dev/devoxxfr2024/",
           "video": "https://www.youtube.com/watch?v=hoogrBDrAlI",
-          "duration": 28
+          "duration": 28,
+          "address": "Paris, France"
         },
         {
           "event": "DevFest Nantes",
           "date": "2023-10-19",
           "slides": "https://asdf.talks.sylvain.dev/devfest-nantes-2023/",
           "video": "https://www.youtube.com/watch?v=i2AfuQAaALQ",
-          "duration": 20
+          "duration": 20,
+          "address": "Nantes, France"
         }
       ]
     },
@@ -117,7 +128,8 @@
         {
           "event": "Touraine Tech",
           "date": "2025-02-05",
-          "slides": "https://workstation-automation.talks.sylvain.dev/tnt-2025/"
+          "slides": "https://workstation-automation.talks.sylvain.dev/tnt-2025/",
+          "address": "Tours, France"
         },
         {
           "event": "Devoxx UK",
@@ -126,33 +138,38 @@
           "video": "https://www.youtube.com/watch?v=KjJf9cQ6NNA",
           "duration": 15,
           "note": "en anglais",
-          "note_en": "in English"
+          "note_en": "in English",
+          "address": "London, United Kingdom"
         },
         {
           "event": "Devoxx France",
           "date": "2024-04-08",
           "slides": "https://workstation-automation.talks.sylvain.dev/devoxx2024/",
           "note": "en anglais",
-          "note_en": "in English"
+          "note_en": "in English",
+          "address": "Paris, France"
         },
         {
           "event": "SnowCamp",
           "date": "2024-02-02",
-          "slides": "https://workstation-automation.talks.sylvain.dev/snowcamp-2024/"
+          "slides": "https://workstation-automation.talks.sylvain.dev/snowcamp-2024/",
+          "address": "Grenoble, France"
         },
         {
           "event": "BDX I/O",
           "date": "2023-11-10",
           "slides": "https://workstation-automation.talks.sylvain.dev/bdxio-2023/",
           "video": "https://www.youtube.com/watch?v=iCDTtNnBcVQ",
-          "duration": 16
+          "duration": 16,
+          "address": "Bordeaux, France"
         },
         {
           "event": "Sunny Tech",
           "date": "2023-06-29",
           "slides": "https://workstation-automation.talks.sylvain.dev/sunnytech-2023/",
           "video": "https://www.youtube.com/watch?v=u1Pvdbojl2Q",
-          "duration": 19
+          "duration": 19,
+          "address": "Montpellier, France"
         }
       ]
     },
