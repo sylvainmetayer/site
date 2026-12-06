@@ -42,8 +42,8 @@ const putInCache = async (request, response) => {
   await trimCache(CACHE_KEYS.RUNTIME, MAX_RUNTIME_ENTRIES);
 };
 
-// Pages: the network first, so a deployment shows up right away, then the
-// cached copy, then the offline page
+// Pages and the Markdown copy of an article: the network first, so a deployment
+// shows up right away, then the cached copy, then (pages only) the offline page
 const networkFirst = async evt => {
   try {
     const response = await fetch(evt.request);
@@ -54,7 +54,7 @@ const networkFirst = async evt => {
     // The runtime copy first: the pre-cached home page dates from the installation
     const runtime = await caches.open(CACHE_KEYS.RUNTIME);
     const cached = (await runtime.match(evt.request)) || (await caches.match(evt.request));
-    return cached || (await caches.match(OFFLINE_PAGE)) || Response.error();
+    return cached || (evt.request.mode === 'navigate' && (await caches.match(OFFLINE_PAGE))) || Response.error();
   }
 };
 
@@ -134,7 +134,8 @@ self.addEventListener('fetch', evt => {
     return;
   }
 
-  if (request.mode === 'navigate') {
+  // index.md is what "copy as Markdown" copies (js/copy-markdown.js): never a stale one
+  if (request.mode === 'navigate' || url.pathname.endsWith('.md')) {
     evt.respondWith(networkFirst(evt));
   } else if (url.pathname.startsWith(IMMUTABLE_PATH)) {
     evt.respondWith(cacheFirst(evt));

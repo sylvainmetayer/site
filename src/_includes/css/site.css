@@ -1950,7 +1950,7 @@ a abbr[title] {
   cursor: pointer;
 }
 
-/* Share links (layouts/post.njk) */
+/* Share and reply links (layouts/post.njk, partials/reply.njk) */
 .share {
   display: flex;
   flex-wrap: wrap;
