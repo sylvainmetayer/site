@@ -127,14 +127,7 @@
     </ul>
   </nav>
 
-  {# Reply: no comment form, an e-mail with the article as its subject or a LinkedIn message #}
-  <nav class="share" aria-label="{{ 'reply.label' | t }}">
-    <span>{{ 'reply.label' | t }}<span class="visually-hidden"> :</span></span>
-    <ul>
-      <li><a href="mailto:{{ site.authorEmail }}?subject={{ ('Re: ' + title) | urlencode }}">{{ 'reply.email' | t }}</a></li>
-      {% for link in social.links %}{% if link.label == 'linkedin' %}<li><a href="{{ link.url }}">LinkedIn</a></li>{% endif %}{% endfor %}
-    </ul>
-  </nav>
+  {% include 'partials/reply.njk' %}
 
   {% set relatedPosts = siblings | related(page.url, backlinkPosts) %}
   {% if relatedPosts.length or backlinkPosts.length %}

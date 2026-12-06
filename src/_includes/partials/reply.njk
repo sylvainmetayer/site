@@ -1,0 +1,8 @@
+{#- Reply under an article or a note: no comment form, an e-mail with the title as its subject or a LinkedIn message -#}
+<nav class="share" aria-label="{{ 'reply.label' | t }}">
+  <span>{{ 'reply.label' | t }}<span class="visually-hidden"> :</span></span>
+  <ul>
+    <li><a href="mailto:{{ site.authorEmail }}?subject={{ ('Re: ' + title) | urlencode }}">{{ 'reply.email' | t }}</a></li>
+    {% for link in social.links %}{% if link.label == 'linkedin' %}<li><a href="{{ link.url }}">LinkedIn</a></li>{% endif %}{% endfor %}
+  </ul>
+</nav>
