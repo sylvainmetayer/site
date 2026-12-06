@@ -184,7 +184,8 @@
           "video": "https://www.youtube.com/watch?v=GR_YJIfo8jg&list=PLm-YYS9h2JhWiAZ5QuuJD6jyghWjkK09q&index=27",
           "duration": 45,
           "article": "/article/meetup-terraform/",
-          "article_en": "/en/article/meetup-terraform/"
+          "article_en": "/en/article/meetup-terraform/",
+          "address": "Bordeaux, France"
         }
       ]
     }
