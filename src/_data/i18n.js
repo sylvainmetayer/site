@@ -119,6 +119,13 @@ export default {
 
     'code.copy': 'copier',
     'code.copied': 'copié',
+    'markdown.copy': 'copier en Markdown',
+    'markdown.failed': 'copie impossible',
+    'reply.label': 'Répondre',
+    'reply.email': 'par e-mail',
+    'konami.on': 'Mode écran cathodique activé',
+    'konami.off': 'Mode écran cathodique désactivé',
+    'konami.hint': 'Curieux ? Essaie ↑ ↑ ↓ ↓ ← → ← → B A.',
 
     'baseline.widely': 'Baseline : largement disponible depuis {date}',
     'baseline.newly': 'Baseline : nouvellement disponible depuis {date}',
@@ -299,6 +306,13 @@ export default {
 
     'code.copy': 'copy',
     'code.copied': 'copied',
+    'markdown.copy': 'copy as Markdown',
+    'markdown.failed': 'copy failed',
+    'reply.label': 'Reply',
+    'reply.email': 'by e-mail',
+    'konami.on': 'CRT screen mode on',
+    'konami.off': 'CRT screen mode off',
+    'konami.hint': 'Curious? Try ↑ ↑ ↓ ↓ ← → ← → B A.',
 
     'baseline.widely': 'Baseline: widely available since {date}',
     'baseline.newly': 'Baseline: newly available since {date}',

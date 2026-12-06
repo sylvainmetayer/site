@@ -22,6 +22,11 @@
 
   apply(read());
 
+  // Konami code (konami.js): kept for the browsing session, restored here to avoid a flash
+  try {
+    if (sessionStorage.getItem('crt')) root.dataset.crt = '';
+  } catch (e) {}
+
   function sync(value) {
     document.querySelectorAll('[data-theme-switch] button[data-theme-value]').forEach(function (button) {
       button.setAttribute('aria-pressed', String(button.dataset.themeValue === (value || 'auto')));
