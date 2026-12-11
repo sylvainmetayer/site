@@ -14,6 +14,7 @@ short: planning
 draft: true
 star: true
 noToc: false
+aiAssisted: true
 coauthors: []
 metaTitle: "Planning d'évènement sans tableur : Planning Équipes · Sylvain"
 metaDesc: >-
