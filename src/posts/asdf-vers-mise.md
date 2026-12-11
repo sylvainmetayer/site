@@ -14,6 +14,7 @@ redirect_from: []
 draft: true
 star: false
 noToc: false
+aiAssisted: true
 coauthors: []
 metaTitle: "De asdf à mise : versions, tâches et secrets · Sylvain"
 metaDesc: >-
