@@ -12,6 +12,7 @@ redirect_from: []
 draft: false
 star: false
 noToc: false
+aiAssisted: true
 coauthors: []
 metaTitle: "Audit Opquast d'un site perso : 245 règles · Sylvain"
 metaDesc: >-

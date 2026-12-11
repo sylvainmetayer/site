@@ -10,6 +10,7 @@ short: kdvc
 metaDesc: Mon kDrive se remplissait tout seul. La faute aux anciennes versions des fichiers, que l'interface ne permet pas de supprimer en masse.
 excerpt: Mon kDrive se remplissait tout seul. La faute aux anciennes versions des fichiers, que l'interface ne permet pas de supprimer en masse.
 noToc: false
+aiAssisted: true
 ---
 
 [Sources (GitHub)](https://github.com/sylvainmetayer/kdrive-version-cleaner) [Dernière version](https://github.com/sylvainmetayer/kdrive-version-cleaner/releases/latest)
