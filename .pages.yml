@@ -83,6 +83,7 @@ content:
       - { name: body, component: body }
       - { name: draft, label: Brouillon, type: boolean, default: false }
       - { name: star, label: Mis en avant, type: boolean, default: false }
+      - { name: aiAssisted, label: Rédigé avec l'aide d'une IA, type: boolean, default: false, description: "Affiche un bandeau en tête d'article : rédigé avec l'aide d'une IA, le sujet, les idées et la relecture restent de moi." }
       - { name: noToc, label: Masquer le sommaire, type: boolean, default: false }
       - { name: repost, label: Republier sur dev.to, type: select, options: { values: ["dev.to"] }, description: "Ajoute l'article au flux /devto.rss.xml importé par dev.to." }
       - { name: canonical, label: URL canonique, type: string, description: "Article republié depuis une autre plateforme (dev.to, Medium…) : URL de l'original. L'article sort du sitemap." }

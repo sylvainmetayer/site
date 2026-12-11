@@ -55,6 +55,7 @@ test('checkPostFrontMatter: names every invalid field', () => {
   assert.doesNotThrow(() => check({ title: 'Brouillon sans date', draft: true, page }));
   assert.doesNotThrow(() => check({ title: 'En bref', date: page.date, page, tldr: ['Un point.', 'Un autre.'] }));
   assert.throws(() => check({ title: 'En bref', date: page.date, page, tldr: 'pas une liste' }), /tldr : liste de phrases/);
+  assert.throws(() => check({ title: 'IA', date: page.date, page, aiAssisted: 'oui' }), /aiAssisted : true ou false/);
   assert.throws(() => check({ title: '', date: page.date, page, tags: ['Bad Tag'], canonical: 'dev.to/x' }), /title.*tags.*canonical/);
 });
 
