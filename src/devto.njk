@@ -24,7 +24,7 @@ eleventyExcludeFromCollections: true
       {%- for tag in post.data.tags %}
       <category>{{ tag }}</category>
       {%- endfor %}
-      <description><![CDATA[{{ post.templateContent | htmlToAbsoluteUrls(absolutePostUrl) | safe }}]]></description>
+      <description><![CDATA[{% if post.data.aiAssisted %}<p><em>{{ 'post.aiAssisted' | t({ more: '<a href="' + helpers.url() + '/ai/">' + ('post.aiAssistedMore' | t) + '</a>' }) | safe }}</em></p>{% endif %}{{ post.templateContent | htmlToAbsoluteUrls(absolutePostUrl) | safe }}]]></description>
     </item>
     {%- endfor %}
   </channel>

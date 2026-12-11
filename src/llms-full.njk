@@ -13,7 +13,9 @@ eleventyExcludeFromCollections: true
 
 {{ helpers.url() }}{{ item.url }} · {{ item.date | date('YYYY-MM-DD') }}
 
-{% for point in item.data.tldr %}- {{ point | replace('](/', '](' + helpers.url() + '/') | safe }}
+{% if item.data.aiAssisted %}> {{ 'post.aiAssisted' | t({ more: '[' + ('post.aiAssistedMore' | t) + '](' + helpers.url() + '/ai/)' }) | safe }}
+
+{% endif %}{% for point in item.data.tldr %}- {{ point | replace('](/', '](' + helpers.url() + '/') | safe }}
 {% endfor %}{% if item.data.tldr %}
 {% endif %}{{ item.inputPath | rawMarkdown | replace('](/', '](' + helpers.url() + '/') | safe }}
 {% endfor %}
