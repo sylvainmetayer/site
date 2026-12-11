@@ -59,6 +59,10 @@
     {% if (global.now - reviewed.getTime()) > 31557600000 %}
       <p class="post-notice">{{ ('post.oldUpdated' if updated else 'post.old') | t({ year: reviewed | date('YYYY') }) }}</p>
     {% endif %}
+    {# `aiAssisted` front matter: AI helped with the writing, the author stays the author (/ai/) #}
+    {% if aiAssisted %}
+      <p class="post-notice">{{ 'post.aiAssisted' | t({ more: '<a href="' + langPrefix + '/ai/">' + ('post.aiAssistedMore' | t) + '</a>' }) | safe }}</p>
+    {% endif %}
 
     {# Articles sharing the `series` front matter, oldest first #}
     {% if series %}

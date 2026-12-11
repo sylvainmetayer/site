@@ -9,6 +9,7 @@ date: "2026-10-29"
 metaDesc: My kDrive kept filling up on its own. The culprit was old file versions, which the web interface can't delete in bulk.
 excerpt: My kDrive kept filling up on its own. The culprit was old file versions, which the web interface can't delete in bulk.
 noToc: false
+aiAssisted: true
 ---
 
 [Sources (GitHub)](https://github.com/sylvainmetayer/kdrive-version-cleaner) [Latest release](https://github.com/sylvainmetayer/kdrive-version-cleaner/releases/latest)

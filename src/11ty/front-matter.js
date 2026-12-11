@@ -11,6 +11,7 @@ const RULES = {
   excerpt: value => value === undefined || typeof value === 'string' || 'texte',
   tldr: value => value === undefined || (Array.isArray(value) && value.length > 0 && value.every(point => typeof point === 'string' && point.trim() !== '')) || 'liste de phrases',
   draft: value => value === undefined || typeof value === 'boolean' || 'true ou false',
+  aiAssisted: value => value === undefined || typeof value === 'boolean' || 'true ou false',
   star: value => value === undefined || typeof value === 'boolean' || 'true ou false',
   series: value => value === undefined || (typeof value === 'string' && value.trim() !== '') || 'texte',
   short: value => value === undefined || /^[a-z0-9-]+$/.test(value) || 'minuscules, chiffres et tirets',

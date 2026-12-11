@@ -14,6 +14,8 @@ const eleventyExcludeFromCollections = true;
 
 {{ helpers.url() }}{{ post.url }} · {{ post.date | date('YYYY-MM-DD') }}{% if post.data.updated %} ({{ 'post.updated' | t({ date: post.data.updated | date('YYYY-MM-DD') }, post.data.lang) }}){% endif %}
 
-{% for point in post.data.tldr %}- {{ point | replace('](/', '](' + helpers.url() + '/') | safe }}
+{% if post.data.aiAssisted %}> {{ 'post.aiAssisted' | t({ more: '[' + ('post.aiAssistedMore' | t({}, post.data.lang)) + '](' + helpers.url() + post.data.langPrefix + '/ai/)' }, post.data.lang) | safe }}
+
+{% endif %}{% for point in post.data.tldr %}- {{ point | replace('](/', '](' + helpers.url() + '/') | safe }}
 {% endfor %}{% if post.data.tldr %}
 {% endif %}{{ post.inputPath | rawMarkdown | replace('](/', '](' + helpers.url() + '/') | safe }}
