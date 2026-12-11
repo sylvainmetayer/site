@@ -3,6 +3,7 @@ title: "Planning Équipes sous le capot : ce que j'ai décidé, ce que j'ai dél
 metaTitle: "Planning Équipes : Quarkus, Timefold et agents de code · Sylvain"
 date: "2026-11-24"
 draft: true
+aiAssisted: true
 tags:
   - projet
   - java
