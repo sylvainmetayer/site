@@ -114,7 +114,6 @@ async function optimiseImage(document, image) {
   placeholder.className = 'lqip';
   placeholder.setAttribute('src', `data:image/webp;base64,${tiny.toString('base64')}`);
   placeholder.setAttribute('alt', '');
-  placeholder.setAttribute('aria-hidden', 'true');
   const wrapper = document.createElement('span');
   wrapper.className = 'lqip-wrap';
   wrapper.append(placeholder, picture);
