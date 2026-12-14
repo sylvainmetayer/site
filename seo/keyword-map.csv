@@ -1,20 +1,20 @@
 query,intent,monthly volume,difficulty,target URL,status,current position,last checked
-sylvain métayer,navigationnelle,n/d,n/d,/,live,non vérifié,2026-12-14
+sylvain métayer,navigationnelle,n/d,n/d,/,live,"6,6 sur « sylvain metayer » sans accent (12 impr., /cv/ et ancien CV.pdf) ; accueil 2e sur Google FR avec accent",2026-12-14
 sylvain métayer cv,navigationnelle,n/d,n/d,/cv/,live,non vérifié,2026-12-14
 sylvain métayer resume,navigationnelle,n/d,n/d,/en/cv/,live,non vérifié,2026-12-14
 sylvain métayer talks,navigationnelle,n/d,n/d,/talks/,live,non vérifié,2026-12-14
 sylvain métayer devops,navigationnelle,n/d,n/d,/,live,non vérifié,2026-12-14
-talk sops secrets,informationnelle,n/d,n/d,/talks/,live,absent (recherche web),2026-12-14
+talk sops secrets,informationnelle,n/d,n/d,/talks/,live,aucune impression,2026-12-14
 sops passez un savon à vos secrets,navigationnelle,n/d,n/d,/talks/,live,non vérifié,2026-12-14
 automatisez l'installation de votre poste de travail,navigationnelle,n/d,n/d,/talks/,live,non vérifié,2026-12-14
 asdf un outil pour toutes vos versions,navigationnelle,n/d,n/d,/talks/,live,non vérifié,2026-12-14
 kubernetes sur deux sites disponibilité,informationnelle,n/d,n/d,/talks/,live,non vérifié,2026-12-14
-kdrive supprimer anciennes versions,informationnelle,n/d,n/d,/article/kdrive-version-cleaner/,live,absent (recherche web),2026-12-14
+kdrive supprimer anciennes versions,informationnelle,n/d,n/d,/article/kdrive-version-cleaner/,live,aucune impression,2026-12-14
 delete old kdrive file versions,informationnelle,n/d,n/d,/en/article/kdrive-version-cleaner/,live,non vérifié,2026-12-14
 gestionnaire alias email gandi,informationnelle,n/d,n/d,/article/email-alias-manager/,live,non vérifié,2026-12-14
 gem jekyll fontawesome svg,informationnelle,n/d,n/d,/article/jekyll-gem-svg-fontawesome/,live,non vérifié,2026-12-14
 modèle latex rapport,informationnelle,n/d,n/d,/article/latex-starterkit/,live,non vérifié,2026-12-14
-bot interruptions tram tbm,informationnelle,n/d,n/d,/article/tbm-interruption/,live,absent (recherche web),2026-12-14
+bot interruptions tram tbm,informationnelle,n/d,n/d,/article/tbm-interruption/,live,aucune impression,2026-12-14
 récupérer données mysql mariadb,informationnelle,n/d,n/d,/article/recuperer-donnees-mysql/,live,non vérifié,2026-12-14
 importer historique google maps phonetrack,informationnelle,n/d,n/d,/article/importer-google-location-phonetrack/,live,non vérifié,2026-12-14
 terraform retour d'expérience développeur,informationnelle,n/d,n/d,/article/meetup-terraform/,live,non vérifié,2026-12-14
@@ -23,3 +23,11 @@ devoxx france 2024 build deploy,informationnelle,n/d,n/d,/en/article/devoxx-fran
 snowcamp 2025 retour,informationnelle,n/d,n/d,/en/article/snowcamp-2025/ (FR canonique sur LinkedIn),live,non vérifié,2026-12-14
 homelab auto-hébergement,informationnelle,n/d,n/d,/projets/#homelab,gap,n/a,2026-12-14
 de asdf à mise,informationnelle,n/d,n/d,,planned,n/a,2026-12-14
+asdf,informationnelle,575 impr./3 mois (GSC),n/d,asdf.talks.sylvain.dev (hors dépôt),live,"23,2",2026-12-14
+asdf vs mise,comparative,3 impr./3 mois (GSC),n/d,article « De asdf à mise »,planned,"18,7",2026-12-14
+mise vs asdf,comparative,1 impr./3 mois (GSC),n/d,article « De asdf à mise »,planned,"11,0",2026-12-14
+asdf plugins,informationnelle,13 impr./3 mois (GSC),n/d,asdf.talks.sylvain.dev (hors dépôt),live,"14,4",2026-12-14
+root@pam,informationnelle,"2 impr., 1 clic (GSC)",n/d,/notes/proxmox-root-pam-acme/,live,"2,0",2026-12-14
+mariadb dump,informationnelle,8 impr./3 mois (GSC),n/d,/en/article/recuperer-donnees-mysql/,live,"57,1",2026-12-14
+kit latex,informationnelle,6 impr./3 mois (GSC),n/d,/article/latex-starterkit/,live,"14,8",2026-12-14
+snowcamp,navigationnelle,22 impr./3 mois (GSC),n/d,/article/snowcamp-2025/ (canonique LinkedIn),live,"36,6",2026-12-14

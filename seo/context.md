@@ -51,13 +51,13 @@ Il n'y a rien à vendre. Les « conversions » retenues par Sylvain le 2026-12-1
 
 Pour un site personnel, ce sont les pages qui occupent les résultats visés :
 
-- Sur le nom : homonymes et profils (LinkedIn, GitHub, pages de conférences). **Non vérifié** : la recherche sur le nom n'a pas été lancée.
+- Sur le nom (Google FR, 2026-12-14) : LinkedIn en 1, l'accueil du site en 2, puis DevFest Toulouse, l'**ancien CV PDF** (`sylvain.dev/uploads/CV.pdf`, extrait périmé), Touraine Tech, l'annuaire LinkedIn, Opquast, et un homonyme sur societe.com.
 - « kdrive supprimer anciennes versions » : la FAQ Infomaniak occupe la page (recherche web du 2026-12-14).
 - « talk SOPS » : pages de CfgMgmtCamp, EmacsConf, korben.info (recherche web du 2026-12-14). Le site n'apparaît pas.
 
 ## Sources de données
 
-- Search Console : **non connectée**. Elle donnerait les positions, les impressions, les CTR et l'état d'indexation.
+- Search Console : **connectée** (propriété domaine `sylvain.dev`, qui couvre aussi ref., planning. et *.talks.). Lue dans le navigateur de Sylvain, en lecture seule. Relevé du 2026-12-14 (période du 2026-10-14 au 2026-12-12) : 22 clics, 3 450 impressions, CTR 0,6 %, position moyenne 25,3. Sitemap www : 108 URL indexées sur 109 (`/pays/` « détectée, non indexée »).
 - Ahrefs, DataForSEO : **non connectés**. Ils donneraient les volumes, la difficulté et les domaines référents.
 - Analytics : beacon Cloudflare (`cfBeaconToken` dans `site.json`), pas de lecture possible depuis l'agent.
-- Assistants IA : pas d'accès par l'agent, `ai-prompts.md` n'est donc pas encore rempli.
+- Assistants IA : pas encore vérifiés, `ai-prompts.md` n'est donc pas encore rempli.
