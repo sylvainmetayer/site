@@ -2,7 +2,7 @@
 layout: layouts/home.njk
 translationKey: home
 title: Sylvain
-metaTitle: Sylvain · développeur backend & DevOps
+metaTitle: Sylvain Métayer · développeur backend & DevOps
 postsHeading: Derniers articles
 starHeading: Articles mis en avant
 projectsHeading: Projets

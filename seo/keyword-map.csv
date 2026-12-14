@@ -1,0 +1,25 @@
+query,intent,monthly volume,difficulty,target URL,status,current position,last checked
+sylvain métayer,navigationnelle,n/d,n/d,/,live,non vérifié,2026-12-14
+sylvain métayer cv,navigationnelle,n/d,n/d,/cv/,live,non vérifié,2026-12-14
+sylvain métayer resume,navigationnelle,n/d,n/d,/en/cv/,live,non vérifié,2026-12-14
+sylvain métayer talks,navigationnelle,n/d,n/d,/talks/,live,non vérifié,2026-12-14
+sylvain métayer devops,navigationnelle,n/d,n/d,/,live,non vérifié,2026-12-14
+talk sops secrets,informationnelle,n/d,n/d,/talks/,live,absent (recherche web),2026-12-14
+sops passez un savon à vos secrets,navigationnelle,n/d,n/d,/talks/,live,non vérifié,2026-12-14
+automatisez l'installation de votre poste de travail,navigationnelle,n/d,n/d,/talks/,live,non vérifié,2026-12-14
+asdf un outil pour toutes vos versions,navigationnelle,n/d,n/d,/talks/,live,non vérifié,2026-12-14
+kubernetes sur deux sites disponibilité,informationnelle,n/d,n/d,/talks/,live,non vérifié,2026-12-14
+kdrive supprimer anciennes versions,informationnelle,n/d,n/d,/article/kdrive-version-cleaner/,live,absent (recherche web),2026-12-14
+delete old kdrive file versions,informationnelle,n/d,n/d,/en/article/kdrive-version-cleaner/,live,non vérifié,2026-12-14
+gestionnaire alias email gandi,informationnelle,n/d,n/d,/article/email-alias-manager/,live,non vérifié,2026-12-14
+gem jekyll fontawesome svg,informationnelle,n/d,n/d,/article/jekyll-gem-svg-fontawesome/,live,non vérifié,2026-12-14
+modèle latex rapport,informationnelle,n/d,n/d,/article/latex-starterkit/,live,non vérifié,2026-12-14
+bot interruptions tram tbm,informationnelle,n/d,n/d,/article/tbm-interruption/,live,absent (recherche web),2026-12-14
+récupérer données mysql mariadb,informationnelle,n/d,n/d,/article/recuperer-donnees-mysql/,live,non vérifié,2026-12-14
+importer historique google maps phonetrack,informationnelle,n/d,n/d,/article/importer-google-location-phonetrack/,live,non vérifié,2026-12-14
+terraform retour d'expérience développeur,informationnelle,n/d,n/d,/article/meetup-terraform/,live,non vérifié,2026-12-14
+ansible déploiement serveur,informationnelle,n/d,n/d,/article/ansible/,live,non vérifié,2026-12-14
+devoxx france 2024 build deploy,informationnelle,n/d,n/d,/en/article/devoxx-france-2024-build-deploy/ (FR canonique sur dev.to),live,non vérifié,2026-12-14
+snowcamp 2025 retour,informationnelle,n/d,n/d,/en/article/snowcamp-2025/ (FR canonique sur LinkedIn),live,non vérifié,2026-12-14
+homelab auto-hébergement,informationnelle,n/d,n/d,/projets/#homelab,gap,n/a,2026-12-14
+de asdf à mise,informationnelle,n/d,n/d,,planned,n/a,2026-12-14
