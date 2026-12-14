@@ -10,3 +10,6 @@ dist
 badges
 # Worktrees Claude Code (dépôts git embarqués)
 .claude/worktrees/
+
+# Suivi SEO local (seo-autopilot), hors dépôt
+seo/
