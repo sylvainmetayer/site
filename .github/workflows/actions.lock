@@ -28,7 +28,7 @@ workflows:
         - 'ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5'
     '.github/workflows/sonarcloud.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'sonarsource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16'
+        - 'sonarsource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079'
     '.github/workflows/syndicate.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
@@ -76,8 +76,8 @@ dependencies:
         commit: 'sha1-317443de07254248210a7c9e4ecd6633ed4822fa'
         owner_id: 18365890
         repo_id: 195505864
-    'sonarsource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16':
-        ref: 'v8.5.1'
-        commit: 'sha1-70bad232163b09d998ea0707ee80c0ec80798c16'
+    'sonarsource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079':
+        ref: 'v9.0.0'
+        commit: 'sha1-df8fcbf68e4d0aa897a60b23717c13dec6bfe079'
         owner_id: 545988
         repo_id: 366408409
