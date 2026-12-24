@@ -24,7 +24,7 @@
     "@11ty/eleventy": "^3.1.6",
     "@11ty/eleventy-fetch": "^6.0.0",
     "@11ty/eleventy-img": "^7.0.0",
-    "@11ty/eleventy-plugin-rss": "^3.1.0",
+    "@11ty/eleventy-plugin-rss": "^4.0.1",
     "@cspell/dict-fr-fr": "^2.3.2",
     "@fontsource-variable/ibm-plex-sans": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
