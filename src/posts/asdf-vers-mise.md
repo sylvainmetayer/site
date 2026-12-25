@@ -52,7 +52,7 @@ Bonne nouvelle pour la migration : mise lit les fichiers `.tool-versions` exista
 node = "26"
 ```
 
-C'est tout ce qu'il faut pour ce site. `mise install` installe Node, et dès qu'on entre dans le dossier, c'est cette version qui est utilisée.
+C'est tout ce qu'il faut pour ce site. `mise install` installe Node et, une fois mise activé dans le shell (`mise activate`), c'est cette version qui est utilisée dès qu'on entre dans le dossier.
 
 Là où mise va plus loin, c'est sur la provenance des outils. En plus des plugins asdf, il sait récupérer un binaire depuis les releases GitHub, depuis le registre [aqua](https://aquaproj.github.io/), ou passer par pipx, npm, cargo… Plus besoin d'attendre qu'un plugin existe pour l'outil qu'on veut :
 
@@ -97,7 +97,9 @@ _.path = [".venv/bin"]
 _.file = { path = "secrets/secrets.sops.yaml", redact = true }
 ```
 
-`_.file` charge un fichier dans l'environnement, y compris un fichier chiffré avec [SOPS](https://github.com/getsops/sops) : mise le déchiffre à la volée. Les secrets restent chiffrés dans le dépôt, et ne sont en clair qu'en mémoire, le temps de la commande. Avec `redact = true`, leurs valeurs sont en plus masquées dans la sortie des tâches, au cas où un script un peu bavard déciderait de les afficher.
+`_.file` charge un fichier dans l'environnement, y compris un fichier chiffré avec [SOPS](https://github.com/getsops/sops) : mise le déchiffre à la volée. Les secrets restent chiffrés sur le disque et ne sont en clair qu'en mémoire. Avec `redact = true`, leurs valeurs sont en plus masquées dans la sortie des tâches, au cas où un script un peu bavard déciderait de les afficher.
+
+Un point à garder en tête : avec `mise activate`, les secrets sont dans l'environnement du shell tant qu'on reste dans le dossier, donc lisibles par toutes les commandes qu'on y lance.
 
 Dans mon dépôt homelab, c'est comme ça qu'OpenTofu reçoit ses jetons d'API, sans qu'aucun secret ne traîne en clair sur le disque :
 
@@ -118,7 +120,7 @@ Tout n'est pas rose pour autant.
 
 **La CI.** Si la CI installe ses outils de son côté, on maintient les versions à deux endroits, et elles finissent par diverger. Il existe une [action GitHub](https://github.com/jdx/mise-action) qui installe les outils du `mise.toml`.
 
-**mise bouge vite.** Une nouvelle version presque chaque semaine. C'est plutôt bon signe, mais il arrive qu'un comportement change. Exemple vécu : la bibliothèque SOPS intégrée à mise ne savait pas lire mes clés age post-quantiques, il a fallu lui dire de passer par le binaire `sops` (`sops.rops = false`).
+**mise bouge vite.** Plusieurs nouvelles versions par semaine. C'est plutôt bon signe, mais il arrive qu'un comportement change. Exemple vécu : la bibliothèque SOPS intégrée à mise ne savait pas lire mes clés age post-quantiques, il a fallu lui dire de passer par le binaire `sops` (`sops.rops = false`).
 
 ## Et maintenant ?
 
