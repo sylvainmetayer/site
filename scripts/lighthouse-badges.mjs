@@ -49,13 +49,19 @@ const results = [];
 try {
   // One page at a time: Lighthouse measures performance on an idle browser
   for (const page of pages) {
-    // Awaited inside the loop on purpose: the audits must not overlap
-    const { lhr } = await lighthouse(`${site}${page}`, { // NOSONAR
-      port: chrome.port,
-      output: 'json',
-      logLevel: 'error',
-      onlyCategories: Object.keys(CATEGORIES),
-    });
+    // Chrome sometimes misses the trace of a page (NO_NAVSTART): one retry
+    let lhr;
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      // Awaited inside the loop on purpose: the audits must not overlap
+      ({ lhr } = await lighthouse(`${site}${page}`, { // NOSONAR
+        port: chrome.port,
+        output: 'json',
+        logLevel: 'error',
+        onlyCategories: Object.keys(CATEGORIES),
+      }));
+      if (!lhr.runtimeError) break;
+      console.warn(`${page} : ${lhr.runtimeError.message}`);
+    }
     if (lhr.runtimeError) throw new Error(`${page} : ${lhr.runtimeError.message}`);
     results.push({ page, lhr });
   }
