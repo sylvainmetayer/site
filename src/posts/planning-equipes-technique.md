@@ -43,7 +43,7 @@ Le tout tient dans [un seul service](https://planning.sylvain.dev/docs/comprendr
 
 Concrètement, mon travail sur ce projet se répartit comme ceci.
 
-**Arbitrer.** Entre deux options, c'est moi qui tranche. La décision est ensuite écrite dans le dépôt, avec les options écartées et ce qu'elle engage, dans un journal de décisions ([`docs/decisions/`](https://github.com/sylvainmetayer/planning-equipes/tree/main/docs/decisions)), qui compte environ 125 fichiers à ce jour. Il m'arrive aussi de refuser. Un agent m'avait par exemple proposé une navigation en six étapes, affichée en permanence. L'idée se tenait, mais une fois à l'écran, ça donnait « un écran dans l'écran ». J'ai refusé, et j'en ai tiré une règle que tous les agents suivent depuis, à savoir un seul niveau de navigation, et le contenu d'abord.
+**Arbitrer.** Entre deux options, c'est moi qui tranche. La décision est ensuite écrite dans le dépôt, avec les options écartées et ce qu'elle engage, dans un journal de décisions ([`docs/decisions/`](https://github.com/sylvainmetayer/planning-equipes/tree/main/docs/decisions)), qui compte environ 140 fichiers à ce jour. Il m'arrive aussi de refuser. Un agent m'avait par exemple proposé une navigation en six étapes, affichée en permanence. L'idée se tenait, mais une fois à l'écran, ça donnait « un écran dans l'écran ». J'ai refusé, et j'en ai tiré une règle que tous les agents suivent depuis, à savoir un seul niveau de navigation, et le contenu d'abord.
 
 **Fixer la méthode.** Un fichier unique, [`AGENTS.md`](https://github.com/sylvainmetayer/planning-equipes/blob/main/AGENTS.md), porte les conventions pour tous les agents. Cinq agents relecteurs spécialisés repassent sur les changements (Timefold, Angular, devops, RGPD, conformité RH), et un sixième trie et affine les tickets. Quelques règles se sont aussi imposées en route, que [la mémoire du projet](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/memoire-du-projet.md) a fini par écrire. En voici deux :
 
@@ -63,6 +63,8 @@ Au début, la base ne contenait qu'un seul référentiel. Préparer l'édition s
 Ça paraît simple, et pourtant un bug est passé, avant même la première version publique. Cocher une option sur une catégorie de jeu dans une édition l'effaçait en silence dans toutes les autres. Une requête `UPDATE` avait contourné l'outil qui pose le prédicat d'édition, et le prédicat était parti avec. Le bug a tenu deux versions avant d'être vu.
 
 Relire plus attentivement n'aurait pas suffi. Depuis, un test ([`IsolationEditionStructurelleTest`](https://github.com/sylvainmetayer/planning-equipes/blob/main/src/test/java/dev/sylvain/planning/service/IsolationEditionStructurelleTest.java)) lit le SQL de tout le backend et échoue sur toute requête qui vise une table métier sans ce prédicat. Et s'il tombe sur du SQL qu'il ne sait pas lire, il échoue aussi.
+
+Ce garde-fou ne lit que le code, et une requête qu'il ne sait pas lire lui échappe. La version 7.0 ajoute donc une seconde barrière, dans la base elle-même : une politique de ligne PostgreSQL ([ADR 0150](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0150-seconde-barriere-de-cloisonnement-dans-la-base.md)) fait que l'application, qui se connecte avec un compte limité, ne voit que l'édition posée sur sa connexion, même si un prédicat est oublié.
 
 > **Mon rôle :** j'ai tranché le modèle (une édition par requête, pas d'état global). Le garde-fou, lui, vient de l'agent, et j'aurais dû le demander plus tôt.
 
@@ -102,16 +104,16 @@ S'il y a une leçon que je retiens, c'est celle-là. Sur un projet de cette tail
 
 La relecture par un second agent attrape aussi des défauts avant même la fusion. Un exemple récent : en ajoutant deux routes qui fabriquent des documents pour toute l'équipe, l'agent les avait laissées ouvertes au compte en lecture seule. Or ces PDF portent le lien et le QR code personnels de chaque animateur. L'agent relecteur l'a relevé, et la correction est partie avec son test dans le même changement, si bien que rien n'a été publié dans cet état. La règle existait pourtant déjà ([ADR 0099](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0099-le-lecteur-voit-sans-rien-ecrire.md)), et c'est bien pour ça qu'elle a maintenant un test de plus.
 
-Aujourd'hui, plus de 2 800 tests tournent sans conteneur, et des tests de mutation passent chaque nuit. Plusieurs de ces garde-fous vérifient aussi qu'ils trouvent encore quelque chose, parce qu'un scan qui ne regarde plus rien passe au vert lui aussi.
+Aujourd'hui, plus de 4 000 tests côté serveur tournent, et des tests de mutation passent chaque nuit. Plusieurs de ces garde-fous vérifient aussi qu'ils trouvent encore quelque chose, parce qu'un scan qui ne regarde plus rien passe au vert lui aussi.
 
 ## Ce que je ne maîtrise pas (encore)
 
 Autant l'écrire moi-même.
 
-- **L'intérieur du second moteur de recherche.** Je trouvais le calcul trop lent, et j'ai demandé à creuser. L'agent a proposé, puis écrit, une recherche locale à la main ([ADR 0087](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0087-un-second-moteur-de-recherche-arbitre-par-timefold.md)), bien plus rapide parce qu'un déplacement ne relit que les deux personnes concernées. De mon côté, j'ai exigé un filet. Timefold note à nouveau le plan final, et si les deux scores diffèrent, le calcul échoue. Un test compare aussi les deux moteurs, règle par règle. Je sais expliquer pourquoi ce moteur existe et ce qui le rend sûr, mais je ne saurais pas réécrire sa recherche de tête.
+- **L'intérieur du second moteur de recherche.** Je trouvais le calcul trop lent, et j'ai demandé à creuser. L'agent a proposé, puis écrit, une recherche locale à la main ([ADR 0087](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0087-un-second-moteur-de-recherche-arbitre-par-timefold.md)), bien plus rapide parce qu'un déplacement ne relit que les deux personnes concernées. Depuis la 6.0, c'est le seul moteur de recherche ([ADR 0147](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0147-le-choix-de-l-ancien-moteur-de-calcul-est-retire.md)), et Timefold ne garde que le rôle d'arbitre. De mon côté, j'ai exigé un filet. Timefold note à nouveau le plan final, et si les deux scores diffèrent, le calcul échoue. Un test compare aussi les deux moteurs, règle par règle. Je sais expliquer pourquoi ce moteur existe et ce qui le rend sûr, mais je ne saurais pas réécrire sa recherche de tête.
 - **Angular.** J'en ai déjà fait, sans en être un expert. Je m'appuie sur le lint, les tests de bout en bout et un agent relecteur dédié.
 - **Le droit du travail.** Je ne suis pas juriste. Chaque règle cite son article, un agent « conformité RH » les relit, mais aucun juriste ne les a validées à ce jour. L'organisation qui publie le planning reste l'employeur.
-- **Le volume.** Avec plus de 2 000 commits en un peu plus de quatre mois, je n'ai pas lu chaque ligne avec la même attention, et je préfère le dire. C'est aussi pour ça que les garde-fous existent.
+- **Le volume.** Avec plus de 2 300 commits en cinq mois, je n'ai pas lu chaque ligne avec la même attention, et je préfère le dire. C'est aussi pour ça que les garde-fous existent.
 
 Il y a aussi des pans que je ne détaille pas ici faute de pouvoir les défendre sans rouvrir le dépôt, comme le [diagnostic](https://github.com/sylvainmetayer/planning-equipes/blob/main/docs/decisions/0013-diagnostic-par-le-score-director.md) d'un planning.
 
