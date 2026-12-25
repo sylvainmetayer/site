@@ -62,7 +62,7 @@ Là où mise va plus loin, c'est sur la provenance des outils. En plus des plugi
 
 ```toml
 [tools]
-opentofu = "1.13.10"
+opentofu = "1.13.13"
 sops = "3.13.3"
 "aqua:rhysd/actionlint" = "1.7.12"
 "pipx:ssh-audit" = "3.9.0"
@@ -101,7 +101,7 @@ _.path = [".venv/bin"]
 _.file = { path = "secrets/secrets.sops.yaml", redact = true }
 ```
 
-`_.file` charge un fichier dans l'environnement, y compris un fichier chiffré avec [SOPS](https://github.com/getsops/sops) : mise le déchiffre à la volée. Les secrets restent chiffrés sur le disque et ne sont en clair qu'en mémoire. Avec `redact = true`, leurs valeurs sont en plus masquées dans la sortie des tâches, au cas où un script un peu bavard déciderait de les afficher.
+`_.file` charge un fichier dans l'environnement, y compris un fichier chiffré avec [SOPS](https://github.com/getsops/sops) : mise le déchiffre à la volée. Les secrets restent chiffrés sur le disque et ne sont en clair qu'en mémoire. Avec `redact = true`, leurs valeurs sont en plus masquées dans la sortie des tâches, au cas où un script un peu bavard déciderait de les afficher. Attention, `mise env`, lui, les affiche toujours.
 
 Un point à garder en tête : avec `mise activate`, les secrets sont dans l'environnement du shell tant qu'on reste dans le dossier, donc lisibles par toutes les commandes qu'on y lance.
 
