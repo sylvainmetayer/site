@@ -6,6 +6,10 @@ excerpt: >-
   J'ai donné un talk sur asdf dans trois conférences. Aujourd'hui, je ne
   l'utilise plus : mise gère mes versions, mais aussi mes tâches et mes secrets,
   dans un seul fichier.
+tldr:
+  - "mise reprend l'idée d'asdf et décrit les outils, les tâches et l'environnement d'un projet dans un seul `mise.toml`."
+  - "La bascule est rapide : mise lit les fichiers `.tool-versions` existants, on migre projet par projet."
+  - "Les secrets SOPS sont déchiffrés à la volée ; avec `mise activate`, ils restent dans le shell tant qu'on est dans le dossier."
 tags:
   - blog
   - mise
