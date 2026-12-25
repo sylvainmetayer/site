@@ -1,15 +1,16 @@
 ---
-title: "De asdf à mise : versions, tâches et secrets dans un seul fichier"
+title: "De asdf à mise : versions, tâches et environnement dans un seul mise.toml"
 date: 2027-01-05
 updated: ""
 excerpt: >-
   J'ai donné un talk sur asdf dans trois conférences. Aujourd'hui, je ne
-  l'utilise plus : mise gère mes versions, mais aussi mes tâches et mes secrets,
-  dans un seul fichier.
+  l'utilise plus : mise gère mes versions, mais aussi mes tâches et mon
+  environnement, dans un seul `mise.toml`.
 tldr:
   - "mise reprend l'idée d'asdf et décrit les outils, les tâches et l'environnement d'un projet dans un seul `mise.toml`."
   - "La bascule est rapide : mise lit les fichiers `.tool-versions` existants, on migre projet par projet."
-  - "Les secrets SOPS sont déchiffrés à la volée ; avec `mise activate`, ils restent dans le shell tant qu'on est dans le dossier."
+  - "Les secrets restent dans un fichier SOPS à part, que mise déchiffre à la volée ; avec `mise activate`, ils restent dans le shell tant qu'on est dans le dossier."
+  - "Pour des versions reproductibles, `mise.lock` ; et un `mise.toml` peut exécuter du code, d'où `mise trust`."
 tags:
   - blog
   - mise
@@ -20,10 +21,10 @@ star: false
 noToc: false
 aiAssisted: true
 coauthors: []
-metaTitle: "De asdf à mise : versions, tâches et secrets · Sylvain"
+metaTitle: "De asdf à mise : versions, tâches et environnement · Sylvain"
 metaDesc: >-
   Pourquoi je suis passé d'asdf à mise : versions des outils, tâches à la place
-  du Makefile, et secrets SOPS déchiffrés à la volée, dans un seul mise.toml.
+  du Makefile, et secrets SOPS déchiffrés à la volée, le tout piloté par un seul mise.toml.
 ---
 {# TODO Sylvain : premier jet dans ton style, à relire et reprendre à ta façon. #}
 
@@ -31,9 +32,9 @@ Il y a quelque temps, je suis monté sur scène pour parler d'[asdf](https://asd
 
 Aujourd'hui, je n'utilise plus asdf. Pas parce qu'il est mauvais, loin de là, mais parce que [mise](https://mise.jdx.dev/) fait la même chose, et bien plus.
 
-Pourtant, j'ai mis du temps à passer le cap. J'avais vu mise prendre de l'ampleur, et on vantait partout sa rapidité par rapport à asdf, mais je restais accroché à ma config asdf. Et puis, soyons honnêtes, changer d'outil, c'était aussi refaire mon talk, ou ne plus pouvoir le présenter 😅
+Pourtant, j'ai mis du temps à passer le cap. J'avais vu mise prendre de l'ampleur, et on vantait partout sa rapidité par rapport à asdf, mais je restais accroché à ma config asdf.
 
-C'est finalement un collègue qui m'a décidé : il a basculé d'asdf à mise en une heure. Quelques semaines plus tard, j'ai emboîté le pas, et la migration a été tout aussi rapide.
+> **À compléter par Sylvain :** ce qui t'a vraiment décidé à passer à mise (un collègue, un projet, autre chose ?), combien de temps la migration a pris, et si tu as renoncé à refaire ton talk. Rien n'est affirmé ici tant que tu ne l'as pas écrit.
 
 ## Ce qu'asdf faisait très bien
 
@@ -41,7 +42,7 @@ Un fichier `.tool-versions` à la racine du projet, une ligne par outil, et chaq
 
 L'avantage : un seul outil pour tout, au lieu de nvm, pyenv, tfenv et compagnie.
 
-L'inconvénient ? Tout le reste. Les commandes du projet vivaient dans un Makefile ou des scripts, les variables d'environnement dans un `.envrc`, et les secrets… dans un coin, en espérant ne jamais les commiter 🥲
+L'inconvénient ? Tout le reste, ou presque. Les commandes du projet vivaient dans un Makefile ou des scripts, les variables d'environnement dans un `.envrc`, et les secrets… dans un coin, en espérant ne jamais les commiter 🥲
 
 ## mise, c'est quoi ?
 
@@ -56,9 +57,9 @@ Bonne nouvelle pour la migration : mise lit les fichiers `.tool-versions` exista
 node = "26"
 ```
 
-C'est tout ce qu'il faut pour ce site. `mise install` installe Node et, une fois mise activé dans le shell (`mise activate`), c'est cette version qui est utilisée dès qu'on entre dans le dossier.
+C'est tout ce qu'il faut pour ce site. `mise install` installe Node et, une fois mise activé dans le shell (`mise activate`, une ligne dans le `.bashrc` qui ajuste le `PATH` à chaque changement de dossier), c'est cette version qui est utilisée dès qu'on entre dans le dossier.
 
-Là où mise va plus loin, c'est sur la provenance des outils. En plus des plugins asdf, il sait récupérer un binaire depuis les releases GitHub, depuis le registre [aqua](https://aquaproj.github.io/), ou passer par pipx, npm, cargo… Plus besoin d'attendre qu'un plugin existe pour l'outil qu'on veut :
+Là où mise va plus loin, c'est sur la provenance des outils. En plus des plugins asdf, il sait récupérer un binaire depuis les releases GitHub, depuis le registre [aqua](https://aquaproj.github.io/) (un catalogue de binaires), ou passer par pipx (pour les outils Python), npm, cargo… Plus besoin d'attendre qu'un plugin existe pour l'outil qu'on veut :
 
 ```toml
 [tools]
@@ -85,7 +86,7 @@ depends = ["install", "clean"]
 run = "ELEVENTY_ENV=production npm run production"
 ```
 
-`mise run build` installe les dépendances, nettoie, puis construit. Et grâce à `sources` et `outputs`, `npm install` n'est relancé que si `package.json` a changé depuis la dernière fois.
+`mise run build` installe les dépendances, nettoie, puis construit. Et grâce à `sources` et `outputs`, `npm install` n'est relancé que si les fichiers listés dans `sources` sont plus récents que ceux d'`outputs`.
 
 Enfin, `mise tasks` liste tout ce qu'on peut faire dans le projet, description comprise. Bien pratique quand on revient sur un projet six mois plus tard et qu'on a tout oublié !
 
@@ -105,14 +106,7 @@ _.file = { path = "secrets/secrets.sops.yaml", redact = true }
 
 Un point à garder en tête : avec `mise activate`, les secrets sont dans l'environnement du shell tant qu'on reste dans le dossier, donc lisibles par toutes les commandes qu'on y lance.
 
-Dans mon dépôt homelab, c'est comme ça qu'OpenTofu reçoit ses jetons d'API, sans qu'aucun secret ne traîne en clair sur le disque :
-
-{% raw %}
-```toml
-[env]
-TF_VAR_api_key = "{{ env.api_key | default(value='') }}"
-```
-{% endraw %}
+Dans mon dépôt homelab, c'est comme ça qu'OpenTofu reçoit ses jetons d'API, sans qu'aucun secret ne traîne en clair sur le disque.
 
 Si SOPS ne vous dit rien, j'en ai parlé dans [un autre talk](/talks/#sops-passez-un-savon-a-vos-secrets-en-clair).
 
@@ -120,7 +114,9 @@ Si SOPS ne vous dit rien, j'en ai parlé dans [un autre talk](/talks/#sops-passe
 
 Tout n'est pas rose pour autant.
 
-**Les versions qui bougent.** `node = "26"` prend la dernière 26.x disponible : pratique, mais deux machines peuvent se retrouver avec deux versions différentes. Pour un projet où ça compte, j'épingle la version complète, et Renovate, qui sait lire un `mise.toml`, me propose les mises à jour.
+**Les versions qui bougent.** `node = "26"` prend la dernière 26.x disponible : pratique, mais deux machines peuvent se retrouver avec deux versions différentes. Pour un projet où ça compte, j'épingle la version complète, et Renovate, qui sait lire un `mise.toml`, me propose les mises à jour. Autre option : `mise.lock`. Avec `lockfile = true` dans la section `[settings]`, mise écrit dans ce fichier les versions exactes qu'il a résolues (avec les adresses de téléchargement et les sommes de contrôle quand c'est possible). On le commite à côté du `mise.toml`, et `mise install --locked` installe exactement ce qu'il contient. Il ne couvre que les outils, pas les dépendances npm. [La documentation](https://mise.jdx.dev/dev-tools/mise-lock.html) détaille le reste.
+
+**Un `mise.toml` exécute du code.** Entre les tâches et les modèles de l'environnement, un `mise.toml` peut faire exécuter des commandes. Pour un fichier de ce genre, mise demande donc de lui faire confiance (`mise trust`) avant de le charger. Un « oui » réflexe sur un dépôt cloné, et on lance le code de quelqu'un d'autre : à lire avant, comme un script.
 
 **La CI.** Si la CI installe ses outils de son côté, on maintient les versions à deux endroits, et elles finissent par diverger. Il existe une [action GitHub](https://github.com/jdx/mise-action) qui installe les outils du `mise.toml`.
 
@@ -130,4 +126,4 @@ Tout n'est pas rose pour autant.
 
 Si vous utilisez déjà asdf, la bascule ne coûte presque rien : installez mise, lancez-le dans un projet avec un `.tool-versions`, et tout fonctionne. Ensuite, déplacez une tâche, puis une variable d'environnement, et voyez si vous revenez en arrière.
 
-De mon côté, je ne reviendrai pas en arrière, même si asdf reste un excellent outil, et c'est grâce à lui que j'ai pris l'habitude d'épingler mes versions 😉
+Pour ma part, asdf reste un excellent outil, et c'est grâce à lui que j'ai pris l'habitude d'épingler mes versions 😉
