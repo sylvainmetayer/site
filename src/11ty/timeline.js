@@ -8,8 +8,8 @@ export function timeline({ posts = [], notes = [], work = [], projects = [], for
   const events = [
     ...posts.map(page('post')),
     ...notes.map(page('note')),
-    // One event per role: a promotion counts as much as an arrival
-    ...work.flatMap(({ data }) => data.roles.map(role => ({ kind: 'work', date: day(role.start), title: data.title, detail: role.title, lang: data.lang }))),
+    // One event per role: a promotion counts as much as an arrival. No roles on a job added in Pages CMS
+    ...work.flatMap(({ data }) => (data.roles ?? [{ start: data.start }]).map(role => ({ kind: 'work', date: day(role.start), title: data.title, detail: role.title, lang: data.lang }))),
     ...projects.map(project => ({ kind: 'project', date: String(project.data.year), title: project.data.title, anchor: slugOf(project), lang: project.data.lang })),
     // Listed oldest first in formations.json: reversed for the ties within a year
     ...formations.toReversed().map(({ title, shortTitle, start, end }) => ({ kind: 'study', date: String(start ?? end), title: shortTitle ?? title })),
