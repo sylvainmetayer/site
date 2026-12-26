@@ -16,7 +16,7 @@
 {% set shows = [] %}
 {% for show in setlistfm %}{% if show.year == year | string %}{% set shows = (shows.push(show), shows) %}{% endif %}{% endfor %}
 <section class="section" aria-labelledby="page-title">
-  {{ cmd('git shortlog --since=' + year + '-01-01') }}
+  {{ cmd('git shortlog --since=' + year + '-01-01 --until=' + (year + 1) + '-01-01') }}
   <h1 id="page-title" class="page-title">{{ title }}</h1>
   <p class="page-lead">{{ 'year.lead' | t({ year: year }) }}</p>
 </section>
@@ -33,10 +33,12 @@
     {% if tile[1] %}<div><dt>{{ ('year.' + tile[0]) | t({ count: tile[1] }) }}</dt><dd>{{ tile[1] }}</dd></div>{% endif %}
   {% endfor %}
 </dl>
-<section class="section" aria-labelledby="published">
-  <h2 id="published">{{ 'year.published' | t }}</h2>
-  <ol class="timeline compact">{{ timelineEvents(review.events) }}</ol>
-</section>
+{% if review.events.length %}
+  <section class="section" aria-labelledby="published">
+    <h2 id="published">{{ 'year.published' | t }}</h2>
+    <ol class="timeline compact">{{ timelineEvents(review.events) }}</ol>
+  </section>
+{% endif %}
 {% if projects.length %}
   <section class="section" aria-labelledby="built">
     <h2 id="built">{{ 'year.built' | t }}</h2>
