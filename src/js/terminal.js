@@ -2,7 +2,7 @@
 // index (/search.json) and the Markdown version of the articles. createShell() holds the
 // commands, without the DOM, for the tests; the page is wired at the end of the file.
 
-const normalize = text => String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const normalize = text => String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replaceAll('œ', 'oe').replaceAll('æ', 'ae');
 
 // '/en/article/ansible/' -> ['articles', 'ansible']; '/projets/#ardoise' -> ['projets', 'ardoise'];
 // '/uses/' -> ['', 'uses'], a file of the home directory
@@ -38,6 +38,8 @@ export function createShell({ entries, text, load }) {
         steps.pop();
       } else if (step && step !== '.') steps.push(step);
     }
+    // The tree has one level of directories: nothing is deeper
+    if (steps.length > 2) return null;
     // A name that is both a page and a directory (/talks/) is a directory
     if (steps.length < 2 && dirs.has(steps[0] ?? '')) return { dir: steps[0] ?? '' };
     const [name, dir = ''] = steps.reverse();
@@ -95,13 +97,25 @@ export function createShell({ entries, text, load }) {
     open(path) {
       if (!path) return fail(text.usage, 'open');
       const entry = find(path);
-      return entry ? { open: entry.u, lines: [entry.u] } : fail(text.missing, path);
+      if (entry) return { open: entry.u, lines: [entry.u] };
+      // /en/ has the tags and the notes, not their list page
+      const target = resolve(path);
+      return fail(target && !target.name ? text.noPage : text.missing, path);
     },
 
     grep(...words) {
       const wanted = words.map(normalize).filter(Boolean);
       if (!wanted.length) return fail(text.usage, 'grep');
-      const found = entries.filter(entry => entry.u && entry.k !== 'action' && wanted.every(word => normalize([entry.t, entry.s, entry.d, entry.b].join(' ')).includes(word)));
+      const found = entries.filter(entry => {
+        if (!entry.u || entry.k === 'action') return false;
+        const head = normalize([entry.t, entry.s, entry.d].join(' '));
+        return wanted.every(word => {
+          if (head.includes(word) || entry.b?.includes(word)) return true;
+          // Cut like the index (src/11ty/search-words.js): l'api finds api
+          const parts = (word.match(/[a-z0-9][a-z0-9_.-]*[a-z0-9]/g) ?? []).filter(part => part.length > 2);
+          return parts.length > 0 && parts.every(part => entry.b?.includes(part));
+        });
+      });
       return { lines: found.length ? found.map(entry => [{ text: entry.t, url: entry.u }]) : [fill(text.none, { name: words.join(' ') })] };
     },
 
@@ -123,7 +137,8 @@ export function createShell({ entries, text, load }) {
       if (!word) return line;
       let names = Object.keys(commands).filter(name => name !== 'sudo');
       let folder = '';
-      if (before?.trim()) {
+      if (before?.trim() === 'theme') names = ['auto', 'dark', 'light'];
+      else if (before?.trim()) {
         folder = word.slice(0, word.lastIndexOf('/') + 1);
         const target = resolve(folder);
         if (!target || target.name) return line;
@@ -178,7 +193,11 @@ function start(root) {
         if (part.url) item.href = part.url;
         else {
           item.type = 'button';
-          item.addEventListener('click', () => submit(`cd ${part.cd}`).then(() => submit('ls')));
+          // From ~: the button of an earlier listing still works after a cd
+          item.addEventListener('click', () => {
+            submit(`cd ~/${part.cd}`);
+            submit('ls');
+          });
         }
         row.append(item);
       });
@@ -187,7 +206,7 @@ function start(root) {
     return row;
   }
 
-  async function submit(line) {
+  async function execute(line) {
     let sh;
     try {
       sh = await ready();
@@ -206,6 +225,12 @@ function start(root) {
     output.scrollTop = typed.offsetTop - output.offsetTop;
   }
 
+  // One command at a time: a slow answer is printed before the next command
+  let queue = Promise.resolve();
+  function submit(line) {
+    queue = queue.then(() => execute(line)).catch(() => { print(text.unavailable); });
+  }
+
   form.addEventListener('submit', event => {
     event.preventDefault();
     const line = input.value;
@@ -218,7 +243,10 @@ function start(root) {
   input.addEventListener('keydown', event => {
     if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
       event.preventDefault();
-      position = Math.min(history.length, Math.max(0, position + (event.key === 'ArrowUp' ? -1 : 1)));
+      const next = Math.min(history.length, Math.max(0, position + (event.key === 'ArrowUp' ? -1 : 1)));
+      // Nowhere to go: what is being typed stays
+      if (next === position) return;
+      position = next;
       input.value = history[position] ?? '';
     } else if (event.key === 'Tab' && !event.shiftKey && shell) {
       // With nothing to complete, Tab leaves the field as everywhere else

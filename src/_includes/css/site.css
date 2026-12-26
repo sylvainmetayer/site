@@ -1373,6 +1373,13 @@ a abbr[title] {
   font: 400 0.88rem/1.6 var(--mono);
 }
 
+/* Dark theme colours inside, the light ones are under 3:1 on the box. Not on the box
+   itself: its focus ring is drawn on the page */
+.terminal > * {
+  --accent: #62acff;
+  --visited: #c49bff;
+}
+
 .terminal-output {
   max-height: 60vh;
   overflow-y: auto;
@@ -1389,7 +1396,7 @@ a abbr[title] {
   padding: 0;
   border: 0;
   background: none;
-  color: #62acff;
+  color: var(--accent);
   font: inherit;
   text-decoration: underline;
   cursor: pointer;

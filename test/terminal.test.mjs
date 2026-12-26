@@ -30,7 +30,7 @@ test('terminal: ls and cd over the directories made from the URLs', async () => 
   assert.deepEqual(names(await session(sh, 'cd ../talks', 'ls')), ['sops']);
   await sh.run('cd');
   assert.equal(sh.prompt(), '~ $');
-  for (const line of ['cd ..', 'cd nope', 'cd uses', 'ls nope', 'cat', 'cat talks', 'cat nope', 'open nope', 'open articles/nope', 'grep', 'theme pink', 'nope', 'constructor']) {
+  for (const line of ['cd ..', 'cd nope', 'cd uses', 'ls nope', 'cat', 'cat talks', 'cat nope', 'open nope', 'open articles/nope', 'open articles', 'cat nope/articles/ansible', 'cd talks/talks/talks', 'grep', 'theme pink', 'nope', 'constructor']) {
     const { lines, open, theme } = await sh.run(line);
     assert.ok(lines.length === 1 && typeof lines[0] === 'string' && !open && !theme, line);
   }
@@ -49,6 +49,9 @@ test('terminal: cat, open, grep and theme', async () => {
   assert.equal((await sh.run('grep etes')).lines[0][0].url, '/article/anniversaire/');
   assert.equal((await sh.run('grep sombre')).lines.length, 1);
   assert.equal((await sh.run('theme dark')).theme, 'dark');
+  assert.equal((await sh.run('grep l\'playbook')).lines[0][0].url, '/article/ansible/');
+  const ligature = createShell({ entries: [{ t: 'Œuvre', u: '/uses/', k: 'page' }], text });
+  assert.equal((await ligature.run('grep oeuvre')).lines[0][0].url, '/uses/');
 });
 
 test('terminal: Tab completes as far as the names allow', async () => {
@@ -59,6 +62,7 @@ test('terminal: Tab completes as far as the names allow', async () => {
   assert.equal(sh.complete('op'), 'open');
   assert.equal(sh.complete('open zz'), 'open zz');
   assert.equal(sh.complete(''), '');
+  assert.equal(sh.complete('theme d'), 'theme dark');
   await sh.run('cd articles');
   assert.equal(sh.complete('cat anni'), 'cat anniversaire');
 });
