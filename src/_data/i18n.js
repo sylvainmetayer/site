@@ -194,6 +194,19 @@ export default {
     'discussion.title': 'Discussion',
     'discussion.reply': 'Répondre sur {network}',
     'discussion.on': 'a répondu sur {network}',
+
+    'timeline.lead': 'Études, postes, articles, talks et projets, année par année.',
+    'timeline.post': 'article',
+    'timeline.note': 'note',
+    'timeline.work': 'poste',
+    'timeline.project': 'projet',
+    'timeline.study': 'études',
+    'timeline.talk': 'talk',
+    'timeline.life': 'loisirs',
+    'timeline.concerts.one': '{count} concert',
+    'timeline.concerts.other': '{count} concerts',
+    'timeline.trips.one': '{count} voyage',
+    'timeline.trips.other': '{count} voyages',
   },
 
   en: {
@@ -383,5 +396,18 @@ export default {
     'discussion.title': 'Discussion',
     'discussion.reply': 'Reply on {network}',
     'discussion.on': 'replied on {network}',
+
+    'timeline.lead': 'Studies, jobs, articles, talks and projects, year by year.',
+    'timeline.post': 'article',
+    'timeline.note': 'note',
+    'timeline.work': 'job',
+    'timeline.project': 'project',
+    'timeline.study': 'studies',
+    'timeline.talk': 'talk',
+    'timeline.life': 'leisure',
+    'timeline.concerts.one': '{count} concert',
+    'timeline.concerts.other': '{count} concerts',
+    'timeline.trips.one': '{count} trip',
+    'timeline.trips.other': '{count} trips',
   },
 };

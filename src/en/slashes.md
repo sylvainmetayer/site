@@ -51,6 +51,7 @@ The [slash pages](https://slashpages.net/) of this site: pages at an agreed addr
 {% if collections.notes.length -%}
 - [/til](/notes/): short notes, what I learn day by day (in French).
 {% endif -%}
+- [/timeline](/en/timeline/): my path, year by year.
 - [/today](/today/): what I am up to, in figures (in French).
 - [/uses](/en/uses/): the hardware and software I use.
 - [/verify](/en/verify/): my online accounts, and how to verify them.

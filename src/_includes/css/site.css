@@ -1835,6 +1835,26 @@ a abbr[title] {
   color: var(--muted);
 }
 
+/* /chronologie/: one line per event */
+.timeline.compact > li {
+  padding: 0.35rem 0;
+}
+
+.timeline.compact h3 {
+  font-weight: 500;
+}
+
+/* Links to the years of /chronologie/ */
+.year-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 400 0.9rem/1.6 var(--mono);
+}
+
 /* Tag index (/tags/) */
 .tag-index {
   border-top: 0;

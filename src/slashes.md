@@ -15,6 +15,7 @@ Les [slash pages](https://slashpages.net/) de ce site : des pages à l'adresse c
 - [/blogroll](/blogroll/) : les sites que je suis.
 {% endif -%}
 - [/changelog](/changelog/) : les grands changements du site.
+- [/chronologie](/chronologie/) : mon parcours, année par année.
 - [/cli](/cli) : le site dans un terminal, avec `curl -L sylvain.dev/cli`.
 - [/colophon](/sous-le-capot/) : comment ce site est fait.
 {% if setlistfm.length -%}

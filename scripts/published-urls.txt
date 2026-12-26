@@ -47,6 +47,7 @@
 /en/feed.xml
 /en/projects/
 /en/talks/
+/en/timeline/
 /experiences/
 /feed.xml
 /humans.txt
@@ -84,6 +85,7 @@
 /tags/serverless/
 /tags/terraform/
 /tags/twitter/
+/chronologie/
 /talks/
 /uploads/CV-en.pdf
 /uploads/CV.pdf

@@ -12,6 +12,7 @@ import { pastTrips, tripCountries } from '../src/11ty/trips.js';
 import { countryAt, worldMap } from '../src/11ty/world-map.js';
 import { bars, countByYear, dawarichStats, lastMonths } from '../src/11ty/today.js';
 import { playlistVideos } from '../src/11ty/playlist.js';
+import { timeline } from '../src/11ty/timeline.js';
 import { searchWords } from '../src/11ty/search-words.js';
 import { JSDOM } from 'jsdom';
 import { videoLength } from '../src/11ty/shortcodes/youtube.js';
@@ -322,4 +323,22 @@ test('searchWords: words of the page once, without accents, tags nor link target
   assert.equal(searchWords('Un <a href="/x/">lien</a> vers https://exemple.fr/page <!-- todo --> docker-compose.yml.'), 'lien vers docker-compose.yml');
   assert.equal(searchWords('Merci <3\nnœud <<< fin > ok {% raw %}{% fa_svg %}{% endraw %}'), 'merci noeud fin fa_svg');
   assert.equal(searchWords(''), '');
+});
+
+test('timeline: everything by year, newest first, undated events last, concerts and trips only counted', () => {
+  const years = timeline({
+    posts: [{ date: new Date('2018-05-02'), url: '/article/a/', data: { title: 'A', lang: 'fr' } }],
+    work: [{ data: { title: 'onepoint', start: new Date('2017-09-01'), roles: [{ title: 'Développeur' }, { title: 'Alternant' }] } }],
+    projects: [{ fileSlug: 'p', data: { title: 'p', year: 2018 } }],
+    formations: [{ title: 'EPSI Bordeaux', start: 2017, end: 2019 }, { title: 'Bac', end: 2013 }],
+    talks: [{ title: 'SOPS', sessions: [{ event: 'Devoxx', date: '2018-04-17' }] }],
+    concerts: [{ year: '2019', venue: 'secret' }, { year: '2019' }],
+    trips: [{ year: '2018', start: '2018-07-01' }],
+  }, item => item.fileSlug ?? item.title);
+  assert.deepEqual(years.map(({ year }) => year), ['2019', '2018', '2017', '2013']);
+  assert.deepEqual(years[0], { year: '2019', events: [], concerts: 2, trips: 0 });
+  assert.deepEqual(years[1].events.map(({ kind }) => kind), ['post', 'talk', 'project']);
+  assert.equal(years[1].trips, 1);
+  // The first role is the last of the list: the one the job started with
+  assert.deepEqual(years[2].events.map(({ title, detail }) => [title, detail]), [['onepoint', 'Alternant'], ['EPSI Bordeaux', undefined]]);
 });
