@@ -13,8 +13,10 @@ const metaDesc = 'Les concerts auxquels Sylvain MÉTAYER a assisté, avec la set
 </section>
 {% from 'partials/concert-ticket.njk' import ticket %}
 {% for year, shows in setlistfm | groupby('year') | dictsort | reverse %}
+  <div>
   <h2>{{ year }}</h2>
   <ol class="tickets">
     {% for show in shows %}{{ ticket(show) }}{% endfor %}
   </ol>
+  </div>
 {% endfor %}

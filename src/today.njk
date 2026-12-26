@@ -1,13 +1,16 @@
 ---js
 // What I have been up to, in figures from the sources the build already reads
-// (src/_data/: dawarich, trek, setlistfm, visitedCountries).
+// (src/_data/: dawarich, trek, setlistfm, visitedCountries, githubCommits,
+// freshrss, karakeep).
 // Months already over only (src/11ty/today.js): the current year of the
 // concerts counts up to the last month. Each part shows only
 // when its source answered.
+import { blogroll } from './src/11ty/blogroll.js';
 const title = "Aujourd'hui";
 const permalink = '/today/';
 const layout = 'layouts/base.njk';
-const metaDesc = "Ce que fait Sylvain MÉTAYER, en chiffres : déplacements, voyages, concerts et lecture, mois après mois.";
+const metaDesc = "Ce que fait Sylvain MÉTAYER, en chiffres : déplacements, voyages, concerts, code et lecture, mois après mois.";
+const eleventyComputed = { feeds: data => blogroll(data.freshrss) };
 ---
 {% from 'partials/macros.njk' import cmd with context %}
 {% from 'partials/concert-ticket.njk' import ticket %}
@@ -40,9 +43,11 @@ const metaDesc = "Ce que fait Sylvain MÉTAYER, en chiffres : déplacements, voy
   {% if trek %}<div><dt>jours de voyage</dt><dd>{{ trek.days | number }}</dd></div>{% endif %}
   {% set pastShows = setlistfm | beforeThisMonth('date') %}
   {% if pastShows.length %}<div><dt>concerts</dt><dd>{{ pastShows.length }}</dd></div>{% endif %}
+  {% if githubCommits.length %}<div><dt>commits sur 12 mois</dt><dd>{{ githubCommits | sum('value') | number }}</dd></div>{% endif %}
 </dl>
 
 {% if dawarich %}
+<div>
   <h2>Déplacements</h2>
   <p>Mon historique de localisation, tenu sur une instance <a href="https://dawarich.app/">Dawarich</a> que j'héberge.</p>
   {{ histogram('Kilomètres parcourus par mois', dawarich.months, 'km', 'km') }}
@@ -58,9 +63,11 @@ const metaDesc = "Ce que fait Sylvain MÉTAYER, en chiffres : déplacements, voy
       {% endfor %}
     </ul>
   {% endif %}
+</div>
 {% endif %}
 
 {% if visitedCountries.length or trek %}
+<div>
   <h2>Voyages</h2>
   {% if visitedCountries.length %}
     <ul class="flag-row">
@@ -74,14 +81,33 @@ const metaDesc = "Ce que fait Sylvain MÉTAYER, en chiffres : déplacements, voy
     {%- if trek and visitedCountries.length %} ; {% endif -%}
     {%- if visitedCountries.length %}la liste des pays est sur <a href="/pays/">/pays</a>{% endif %}.
   </p>
+</div>
 {% endif %}
 
 {% if pastShows.length %}
+<div>
   <h2>Concerts</h2>
   <ol class="tickets">
     {% for show in pastShows | head(3) %}{{ ticket(show) }}{% endfor %}
   </ol>
   {{ histogram('Concerts par année', pastShows | perYear('date') | reverse, 'concert', 'concerts', false) }}
   <p>Tous mes concerts sont sur <a href="/concerts/">/concerts</a>.</p>
+</div>
+{% endif %}
+
+{% if githubCommits.length %}
+<div>
+  <h2>Code</h2>
+  {{ histogram('Commits par mois dans des dépôts publics', githubCommits, 'commit', 'commits') }}
+  <p>Mes projets sont sur <a href="/projets/">/projets</a>, le reste sur <a href="https://github.com/sylvainmetayer">GitHub</a>.</p>
+</div>
+{% endif %}
+
+{% if feeds.length or karakeep.length %}
+<div>
+  <h2>Lecture</h2>
+  {% if feeds.length %}<p>Je suis <strong>{{ feeds.length }}</strong> {{ 'site' if feeds.length < 2 else 'sites' }} par leur flux RSS, listés sur <a href="/blogroll/">/blogroll</a>.</p>{% endif %}
+  {% if karakeep.length %}<p>J'ai partagé <strong>{{ karakeep.length }}</strong> {{ 'lien' if karakeep.length < 2 else 'liens' }} sur <a href="/liens/">/liens</a>.</p>{% endif %}
+</div>
 {% endif %}
 
