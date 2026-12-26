@@ -31,7 +31,7 @@
         <li>
           <span class="when">{{ ('timeline.' + event.kind) | t }}</span>
           <div>
-            <h3>{% if url %}<a href="{{ url }}"{% if foreign %} lang="{{ event.lang }}" hreflang="{{ event.lang }}"{% endif %}>{{ event.title }}</a>{% else %}{{ event.title }}{% endif %}{% if foreign %} <span class="post-lang">{{ 'lang.inFrench' | t }} ·</span>{% endif %}
+            <h3>{% if url %}<a href="{{ url }}"{% if foreign %} lang="{{ event.lang }}" hreflang="{{ event.lang }}"{% endif %}>{{ event.title }}</a>{% else %}{{ event.title }}{% endif %}{% if foreign %} <span class="post-lang">{{ 'lang.inFrench' | t }}{% if event.detail or event.date.length > 4 %} ·{% endif %}</span>{% endif %}
               {%- if event.detail or event.date.length > 4 %}<span class="visually-hidden">, </span><small>{% if event.detail %}{{ event.detail }}{% endif %}{% if event.detail and event.date.length > 4 %} · {% endif %}{% if event.date.length > 4 %}<time datetime="{{ event.date }}">{{ event.date | date('MMMM') }}</time>{% endif %}</small>{% endif %}</h3>
           </div>
         </li>
@@ -40,9 +40,10 @@
         <li>
           <span class="when">{{ 'timeline.life' | t }}</span>
           <div><h3>
-            {%- if item.concerts %}<a href="/concerts/">{{ 'timeline.concerts' | t({ count: item.concerts }) }}</a>{% endif %}
+            {%- if item.concerts %}<a href="/concerts/"{% if lang != 'fr' %} hreflang="fr"{% endif %}>{{ 'timeline.concerts' | t({ count: item.concerts }) }}</a>{% endif %}
             {%- if item.concerts and item.trips %}, {% endif %}
-            {%- if item.trips %}<a href="/voyages/">{{ 'timeline.trips' | t({ count: item.trips }) }}</a>{% endif -%}
+            {%- if item.trips %}<a href="/voyages/"{% if lang != 'fr' %} hreflang="fr"{% endif %}>{{ 'timeline.trips' | t({ count: item.trips }) }}</a>{% endif %}
+            {%- if lang != 'fr' %} <span class="post-lang">{{ 'lang.inFrench' | t }}</span>{% endif -%}
           </h3></div>
         </li>
       {% endif %}

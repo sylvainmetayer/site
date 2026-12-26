@@ -328,7 +328,7 @@ test('searchWords: words of the page once, without accents, tags nor link target
 test('timeline: everything by year, newest first, undated events last, concerts and trips only counted', () => {
   const years = timeline({
     posts: [{ date: new Date('2018-05-02'), url: '/article/a/', data: { title: 'A', lang: 'fr' } }],
-    work: [{ data: { title: 'onepoint', start: new Date('2017-09-01'), roles: [{ title: 'Développeur' }, { title: 'Alternant' }] } }],
+    work: [{ data: { title: 'onepoint', start: new Date('2017-09-01'), roles: [{ title: 'Développeur', start: new Date('2019-08-01') }, { title: 'Alternant', start: new Date('2017-09-01') }] } }],
     projects: [{ fileSlug: 'p', data: { title: 'p', year: 2018 } }],
     formations: [{ title: 'EPSI Bordeaux', start: 2017, end: 2019 }, { title: 'Bac', end: 2013 }],
     talks: [{ title: 'SOPS', sessions: [{ event: 'Devoxx', date: '2018-04-17' }] }],
@@ -336,9 +336,9 @@ test('timeline: everything by year, newest first, undated events last, concerts 
     trips: [{ year: '2018', start: '2018-07-01' }],
   }, item => item.fileSlug ?? item.title);
   assert.deepEqual(years.map(({ year }) => year), ['2019', '2018', '2017', '2013']);
-  assert.deepEqual(years[0], { year: '2019', events: [], concerts: 2, trips: 0 });
+  assert.equal(years[0].concerts, 2);
+  assert.deepEqual(years[0].events.map(({ title, detail }) => [title, detail]), [['onepoint', 'Développeur']]);
   assert.deepEqual(years[1].events.map(({ kind }) => kind), ['post', 'talk', 'project']);
   assert.equal(years[1].trips, 1);
-  // The first role is the last of the list: the one the job started with
   assert.deepEqual(years[2].events.map(({ title, detail }) => [title, detail]), [['onepoint', 'Alternant'], ['EPSI Bordeaux', undefined]]);
 });
