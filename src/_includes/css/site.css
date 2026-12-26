@@ -1427,6 +1427,127 @@ a abbr[title] {
   font: inherit;
 }
 
+/* Map of the homelab (partials/homelab-map.njk): four machines side by side,
+   between the way in and the backups */
+.homelab-map {
+  margin-block: 0.8rem 2rem;
+  font: 400 0.8rem/1.4 var(--mono);
+  text-align: center;
+}
+
+.homelab-map .row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.homelab-map .machine {
+  display: block;
+  width: min(14rem, 60%);
+  margin-inline: auto;
+  padding: 0.6rem 0.3rem;
+  border: 1.5px solid var(--muted);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.homelab-map .row .machine {
+  width: calc(100% - 0.6rem);
+}
+
+.homelab-map .machine:hover {
+  border-color: var(--accent);
+}
+
+.homelab-map strong,
+.homelab-map small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.homelab-map small,
+.homelab-map .edge {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.homelab-map .visitor::after {
+  content: '';
+  display: block;
+  width: 0;
+  height: 1.6rem;
+  margin: 0.2rem auto 0;
+  border-left: 2px solid var(--accent);
+}
+
+.prose .homelab-map p {
+  max-width: none;
+  margin: 0;
+}
+
+/* The left border is the line in the middle, the label sits on its right */
+.prose .homelab-map .edge {
+  margin-left: calc(50% - 1px);
+  padding: 0.35rem 0.6rem;
+  border-left: 2px solid var(--accent);
+  text-align: left;
+}
+
+.homelab-map .backups.edge {
+  border-left: 2px dashed var(--muted);
+}
+
+.homelab-map svg {
+  display: block;
+  width: 100%;
+  height: 1.6rem;
+  overflow: visible;
+}
+
+.homelab-map path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.homelab-map .backups path {
+  stroke: var(--muted);
+  stroke-dasharray: 5 5;
+}
+
+.homelab-hosts > div {
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.homelab-hosts > div:target {
+  border-top-color: var(--accent);
+}
+
+.homelab-hosts dt {
+  font: 600 1rem/1.5 var(--mono);
+}
+
+.homelab-hosts dt small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.homelab-hosts dd {
+  margin: 0;
+}
+
+.homelab-hosts .chips {
+  margin-top: 0.6rem;
+  padding-left: 0;
+}
+
+.homelab-hosts .chips li {
+  margin: 0;
+}
+
 /* Screenshot of a project page, a phone one kept shorter than the window */
 .prose .screenshot {
   margin-block: 1.6rem;

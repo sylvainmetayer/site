@@ -24,6 +24,7 @@
     {{ content | safe }}
     <h2 id="points">{{ 'projects.points' | t }}</h2>
     <ul>{% for point in points %}<li>{{ point }}</li>{% endfor %}</ul>
+    {% if translationKey == 'projets:homelab' %}{% include 'partials/homelab-map.njk' %}{% endif %}
     {% if screenshot %}<div class="screenshot"><img src="{{ screenshot }}" alt="{{ screenshotAlt }}"></div>{% endif %}
     <p><a href="{{ 'url.projects' | t }}">{{ 'projects.all' | t }}</a></p>
   </div>
