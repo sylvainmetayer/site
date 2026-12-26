@@ -1,0 +1,40 @@
+{
+  "help": [
+    "ls [dossier]        lister les pages",
+    "cd <dossier>        changer de dossier",
+    "cat <page>          lire un article ici",
+    "open <page>         ouvrir la page",
+    "grep <mots>         chercher dans tout le site",
+    "theme <dark|light|auto>",
+    "whoami, pwd, clear, exit",
+    "↑ et ↓ : commandes précédentes. Tab : compléter."
+  ],
+  "missing": "{name} : aucune page ni dossier de ce nom",
+  "notDirectory": "{name} : ce n'est pas un dossier, essayez « cat » ou « open »",
+  "isDirectory": "{name} : c'est un dossier, essayez « ls » ou « open »",
+  "usage": "{name} : il manque un argument, voir « help »",
+  "unknown": "{name} : commande introuvable, voir « help »",
+  "none": "Rien pour « {name} »",
+  "sudo": "Bien essayé. Cet incident sera signalé.",
+  "unavailable": "Contenu indisponible pour le moment, réessayez.",
+  "en": {
+    "help": [
+      "ls [directory]      list the pages",
+      "cd <directory>      change directory",
+      "cat <page>          read an article here",
+      "open <page>         open the page",
+      "grep <words>        search the whole site",
+      "theme <dark|light|auto>",
+      "whoami, pwd, clear, exit",
+      "↑ and ↓: previous commands. Tab: complete."
+    ],
+    "missing": "{name}: no such page or directory",
+    "notDirectory": "{name}: not a directory, try “cat” or “open”",
+    "isDirectory": "{name}: is a directory, try “ls” or “open”",
+    "usage": "{name}: missing argument, see “help”",
+    "unknown": "{name}: command not found, see “help”",
+    "none": "Nothing for “{name}”",
+    "sudo": "Nice try. This incident will be reported.",
+    "unavailable": "Content unavailable for now, try again."
+  }
+}
