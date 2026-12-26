@@ -85,6 +85,21 @@
   </div>
 {% endmacro %}
 
+{# Lines of a .timeline, from the events of the `timeline` filter (src/11ty/timeline.js) #}
+{% macro timelineEvents(events) %}
+  {% for event in events %}
+    {% set url = event.url or ((langPrefix + '/talks/#' if event.kind == 'talk' else 'url.projects' | t + '#') + event.anchor if event.anchor) %}
+    {% set foreign = event.lang and event.lang != lang %}
+    <li>
+      <span class="when">{{ ('timeline.' + event.kind) | t }}</span>
+      <div>
+        <h3>{% if url %}<a href="{{ url }}"{% if foreign %} lang="{{ event.lang }}" hreflang="{{ event.lang }}"{% endif %}>{{ event.title }}</a>{% else %}{{ event.title }}{% endif %}{% if foreign %} <span class="post-lang">{{ 'lang.inFrench' | t }}{% if event.detail or event.date.length > 4 %} ·{% endif %}</span>{% endif %}
+          {%- if event.detail or event.date.length > 4 %}<span class="visually-hidden">, </span><small>{% if event.detail %}{{ event.detail }}{% endif %}{% if event.detail and event.date.length > 4 %} · {% endif %}{% if event.date.length > 4 %}<time datetime="{{ event.date }}">{{ event.date | date('MMMM') }}</time>{% endif %}</small>{% endif %}</h3>
+      </div>
+    </li>
+  {% endfor %}
+{% endmacro %}
+
 {# Breadcrumb written as the path of the page: ~/articles/slug.md. trail: the
    links between the home page and the page, [{ name, url }] #}
 {% macro breadcrumb(trail, current) %}

@@ -8,6 +8,7 @@ metaDesc: "Les slash pages de sylvain.dev : now, uses, colophon, blogroll, liens
 
 Les [slash pages](https://slashpages.net/) de ce site : des pages à l'adresse convenue, que l'on retrouve d'un site personnel à l'autre.
 
+- [/2026](/2026/) : mon année 2026.
 - [/ai](/ai/) : comment j'utilise l'IA.
 - [/archive](/articles/) : tous les articles.
 - [/blank](/blank/) : une page laissée blanche.

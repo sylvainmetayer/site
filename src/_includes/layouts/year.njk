@@ -1,0 +1,53 @@
+{# Review of a year (`year` front matter), in French (src/2026.njk) and English (src/en/2026.njk).
+   Made of dated content: the page stays right once the year is over #}
+{% extends 'layouts/base.njk' %}
+{% from 'partials/macros.njk' import cmd, projectCards, timelineEvents with context %}
+{% from 'partials/concert-ticket.njk' import ticket with context %}
+
+{% block content %}
+{% set review = { events: [], trips: 0 } %}
+{% for item in {
+  posts: collections.postsAllEn if lang == 'en' else collections.posts,
+  notes: collections.notes,
+  talks: talks.talks,
+  trips: trek.pastTrips if trek else []
+} | timeline %}{% if item.year == year | string %}{% set review = item %}{% endif %}{% endfor %}
+{% set projects = collections.projets | translated(collections.all) | whereData('year', year) %}
+{% set shows = [] %}
+{% for show in setlistfm %}{% if show.year == year | string %}{% set shows = (shows.push(show), shows) %}{% endif %}{% endfor %}
+<section class="section" aria-labelledby="page-title">
+  {{ cmd('git shortlog --since=' + year + '-01-01') }}
+  <h1 id="page-title" class="page-title">{{ title }}</h1>
+  <p class="page-lead">{{ 'year.lead' | t({ year: year }) }}</p>
+</section>
+{% set kinds = review.events | groupby('kind') %}
+<dl class="tiles">
+  {% for tile in [
+    ['articles', (kinds.post or []).length],
+    ['notes', (kinds.note or []).length],
+    ['talks', (kinds.talk or []).length],
+    ['projects', projects.length],
+    ['concerts', shows.length],
+    ['trips', review.trips]
+  ] %}
+    {% if tile[1] %}<div><dt>{{ ('year.' + tile[0]) | t({ count: tile[1] }) }}</dt><dd>{{ tile[1] }}</dd></div>{% endif %}
+  {% endfor %}
+</dl>
+<section class="section" aria-labelledby="published">
+  <h2 id="published">{{ 'year.published' | t }}</h2>
+  <ol class="timeline compact">{{ timelineEvents(review.events) }}</ol>
+</section>
+{% if projects.length %}
+  <section class="section" aria-labelledby="built">
+    <h2 id="built">{{ 'year.built' | t }}</h2>
+    {{ projectCards(projects) }}
+  </section>
+{% endif %}
+{% if shows.length %}
+  <section class="section" aria-labelledby="seen">
+    <h2 id="seen">{{ 'year.seen' | t }}</h2>
+    <ol class="tickets">{% for show in shows %}{{ ticket(show) }}{% endfor %}</ol>
+  </section>
+{% endif %}
+<p>{{ 'year.more' | t({ changelog: langPrefix + '/changelog/', timeline: '/en/timeline/' if lang == 'en' else '/chronologie/' }) | safe }}</p>
+{% endblock %}

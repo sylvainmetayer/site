@@ -1,6 +1,6 @@
 {# Everything dated on the site, year by year, in French (src/chronologie.njk) and English (src/en/timeline.njk) #}
 {% extends 'layouts/base.njk' %}
-{% from 'partials/macros.njk' import cmd with context %}
+{% from 'partials/macros.njk' import cmd, timelineEvents with context %}
 
 {% block content %}
 {% set years = {
@@ -25,17 +25,7 @@
   <section class="section" aria-labelledby="y{{ item.year }}">
     <h2 id="y{{ item.year }}">{{ item.year }}</h2>
     <ol class="timeline compact">
-      {% for event in item.events %}
-        {% set url = event.url or ((langPrefix + '/talks/#' if event.kind == 'talk' else 'url.projects' | t + '#') + event.anchor if event.anchor) %}
-        {% set foreign = event.lang and event.lang != lang %}
-        <li>
-          <span class="when">{{ ('timeline.' + event.kind) | t }}</span>
-          <div>
-            <h3>{% if url %}<a href="{{ url }}"{% if foreign %} lang="{{ event.lang }}" hreflang="{{ event.lang }}"{% endif %}>{{ event.title }}</a>{% else %}{{ event.title }}{% endif %}{% if foreign %} <span class="post-lang">{{ 'lang.inFrench' | t }}{% if event.detail or event.date.length > 4 %} ·{% endif %}</span>{% endif %}
-              {%- if event.detail or event.date.length > 4 %}<span class="visually-hidden">, </span><small>{% if event.detail %}{{ event.detail }}{% endif %}{% if event.detail and event.date.length > 4 %} · {% endif %}{% if event.date.length > 4 %}<time datetime="{{ event.date }}">{{ event.date | date('MMMM') }}</time>{% endif %}</small>{% endif %}</h3>
-          </div>
-        </li>
-      {% endfor %}
+      {{ timelineEvents(item.events) }}
       {% if item.concerts or item.trips %}
         <li>
           <span class="when">{{ 'timeline.life' | t }}</span>

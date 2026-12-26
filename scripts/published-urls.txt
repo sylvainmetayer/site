@@ -1,6 +1,7 @@
 # URLs déjà publiées qui doivent continuer à répondre (page ou redirection).
 # Vérifiées par scripts/check-links.mjs ; ajouter chaque nouvelle page publiée.
 /
+/2026/
 /404.html
 /article/ajout-commentaires/
 /article/ansible/
@@ -28,6 +29,7 @@
 /article/tbm-interruption/
 /devto.rss.xml
 /en/
+/en/2026/
 /en/404.html
 /en/article/ansible/
 /en/article/cartographie-gdpr/

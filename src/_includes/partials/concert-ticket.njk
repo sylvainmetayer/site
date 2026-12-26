@@ -1,11 +1,11 @@
-{# One concert (src/11ty/concerts.js) as a ticket: date, headliner, support acts, venue #}
+{# One concert (src/11ty/concerts.js) as a ticket: date, headliner, support acts, venue. Import it with context, for the language #}
 {% macro ticket(show) %}
 <li class="ticket">
   <time class="ticket-date" datetime="{{ show.date }}">{{ show.date | date('D MMM YYYY') }}</time>
   {% set headliner = show.artists[0] %}
   <p class="ticket-headliner"><a href="{{ headliner.url }}">{{ headliner.name }}</a></p>
   {% if show.artists.length > 1 %}
-    <p class="ticket-support">avec {% for artist in show.artists.slice(1) %}<a href="{{ artist.url }}">{{ artist.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+    <p class="ticket-support">{{ 'concerts.with' | t }} {% for artist in show.artists.slice(1) %}<a href="{{ artist.url }}">{{ artist.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
   {% endif %}
   <p class="ticket-venue">{{ show.venue }}, {{ show.city }}</p>
 </li>
