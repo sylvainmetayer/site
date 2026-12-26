@@ -328,9 +328,10 @@ test('searchWords: words of the page once, without accents, tags nor link target
 
 test('projects: a page (`points`) exists in both languages, with its screenshot', () => {
   const read = file => matter(readFileSync(`src/projets/${file}`, 'utf8')).data;
-  for (const file of readdirSync('src/projets').filter(name => name.endsWith('.en.md'))) {
-    const [french, english] = [read(file.replace('.en.md', '.md')), read(file)];
-    assert.equal(french.points?.length, english.points?.length, file);
+  for (const file of readdirSync('src/projets').filter(name => name.endsWith('.md') && !name.endsWith('.en.md'))) {
+    const translation = file.replace('.md', '.en.md');
+    const [french, english] = [read(file), existsSync(`src/projets/${translation}`) ? read(translation) : {}];
+    assert.equal(french.points?.length ?? 0, english.points?.length ?? 0, file);
     for (const { screenshot, screenshotAlt } of [french, english]) {
       assert.ok(!screenshot || (existsSync(`src${screenshot}`) && screenshotAlt), `${file}: screenshot`);
     }

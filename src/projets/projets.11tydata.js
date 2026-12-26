@@ -6,7 +6,7 @@ import { baseSlug, entryData } from '../11ty/i18n.js';
 export default {
   layout: 'layouts/project.njk',
   eleventyComputed: {
-    permalink: data => Boolean(data.points) && `${entryData(data, 'projets').lang === 'en' ? '/en/projects' : '/projets'}/${baseSlug(data.page.fileSlug)}/`,
+    permalink: data => Boolean(data.points?.length) && `${entryData(data, 'projets').lang === 'en' ? '/en/projects' : '/projets'}/${baseSlug(data.page.fileSlug)}/`,
     lang: data => entryData(data, 'projets').lang,
     translationKey: data => entryData(data, 'projets').translationKey,
     updated: data => data.updated && new Date(data.updated),

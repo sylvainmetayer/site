@@ -23,8 +23,13 @@ export default async function githubRepos() {
       const get = path => Fetch(`https://api.github.com/repos/${name}${path}`, { duration: '1d', type: 'json', fetchOptions: { headers } });
       const data = await get('');
       const [commit] = await get(`/commits?sha=${encodeURIComponent(data.default_branch)}&per_page=1`);
-      const releases = await get('/releases?per_page=10');
-      const release = releases.find(item => !item.prerelease && /^v?\d/.test(item.tag_name));
+      // Its failure only hides the version, not the stars and the last commit
+      const releases = await get('/releases?per_page=10').catch(error => {
+        console.warn(`[githubRepos] ${name} releases : ${error.message}`);
+        return [];
+      });
+      // A token with push access also lists the drafts, which have no date nor public page
+      const release = releases.find(item => !item.draft && !item.prerelease && /^v?\d/.test(item.tag_name));
       return [repo, {
         stars: data.stargazers_count,
         lastCommit: commit.commit.committer.date,
