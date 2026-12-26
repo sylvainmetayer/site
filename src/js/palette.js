@@ -47,7 +47,8 @@
   }
 
   // Without a query: pages, the latest articles and actions.
-  // Otherwise every word must match; title prefixes, then word starts in titles, rank first.
+  // Otherwise every word must match; title prefixes, then word starts in titles, rank first,
+  // words only found in the body of the page rank last.
   function search(query) {
     var words = normalize(query).split(/\s+/).filter(Boolean);
     if (!words.length) {
@@ -61,8 +62,10 @@
       .map(function (entry) {
         var score = 0;
         for (var word of words) {
-          if (!entry.haystack.includes(word)) return null;
-          if (entry.title.startsWith(word)) score += 4;
+          if (!entry.haystack.includes(word)) {
+            if (!entry.b?.includes(word)) return null;
+            score -= 1;
+          } else if (entry.title.startsWith(word)) score += 4;
           else if (new RegExp('(^|[^a-z0-9])' + word.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)).test(entry.title)) score += 2;
           else if (entry.title.includes(word)) score += 1;
         }

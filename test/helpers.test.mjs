@@ -12,6 +12,7 @@ import { pastTrips, tripCountries } from '../src/11ty/trips.js';
 import { countryAt, worldMap } from '../src/11ty/world-map.js';
 import { bars, countByYear, dawarichStats, lastMonths } from '../src/11ty/today.js';
 import { playlistVideos } from '../src/11ty/playlist.js';
+import { searchWords } from '../src/11ty/search-words.js';
 import { JSDOM } from 'jsdom';
 import { videoLength } from '../src/11ty/shortcodes/youtube.js';
 import { markAbbreviations } from '../src/transforms/abbreviations.js';
@@ -314,4 +315,10 @@ test('missingVariables: an empty variable stops the production build only', asyn
   assert.equal(missingVariables('trek', ['A'], { CF_PAGES: '1', CF_PAGES_BRANCH: 'feat' }), true);
   assert.throws(() => missingVariables('trek', ['A'], { A: ' \n', ...production }), /empty or missing: A/);
   assert.equal(missingVariables('trek', ['A'], {}), true);
+});
+
+test('searchWords: words of the page once, without accents, tags nor link targets', () => {
+  assert.equal(searchWords('Récupérer un `mysqldump`, [récupérer](https://caché.example/chemin) {# secret #}{{ global.url }}'), 'recuperer mysqldump');
+  assert.equal(searchWords('Un <a href="/x/">lien</a> vers https://exemple.fr/page <!-- todo --> docker-compose.yml.'), 'lien vers docker-compose.yml');
+  assert.equal(searchWords(''), '');
 });

@@ -13,6 +13,7 @@ import youtube from './src/11ty/shortcodes/youtube.js';
 import { mastodonAccount } from './src/11ty/fediverse.js';
 import { bars, countByYear } from './src/11ty/today.js';
 import { worldMap } from './src/11ty/world-map.js';
+import { searchWords } from './src/11ty/search-words.js';
 import parseTransform from './src/transforms/parse-transform.js';
 import markdownLibrary from './src/utils/markdown.js';
 import site from './src/_data/site.json' with { type: 'json' };
@@ -323,6 +324,9 @@ export default function eleventyConfig(config) {
     const link = new RegExp(`/article/${slug}(/|#|\\)|"|$)`, 'm');
     return posts.filter(post => baseSlug(post.fileSlug) !== slug && link.test(post.rawInput));
   });
+
+  // Words of the body of a page, for the search index
+  config.addFilter('searchWords', searchWords);
 
   // Slug shared by an entry and its translation: anchors, search index
   config.addFilter('baseSlug', baseSlug);

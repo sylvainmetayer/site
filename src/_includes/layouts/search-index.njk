@@ -1,5 +1,6 @@
 {#- Index of the Ctrl+K palette (src/js/palette.js), in French (src/search-index.njk) and
-    English (src/en/search-index.njk): t title, u url, k kind, d detail shown on the right, a action -#}
+    English (src/en/search-index.njk): t title, u url, k kind, d detail shown on the right, a action,
+    b words of the body (src/11ty/search-words.js), searched after the rest -#}
 {%- set entries = [] -%}
 {%- set entries = (entries.push({ t: 'palette.home' | t, u: langPrefix + '/', k: 'page', d: site.url | displayUrl }), entries) -%}
 {%- for item in navigation.items -%}
@@ -10,15 +11,15 @@
 {%- for item in navigation.items %}{% set listed = (listed.push(item.url), listed) %}{% endfor -%}
 {%- for item in collections.all | sitePages(lang) -%}
   {%- if item.url not in listed -%}
-    {%- set entries = (entries.push({ t: item.data.title, u: item.url, k: 'page', s: [item.url].concat(item.data.redirect_from or []) | join(' ') }), entries) -%}
+    {%- set entries = (entries.push({ t: item.data.title, u: item.url, k: 'page', s: [item.url].concat(item.data.redirect_from or []) | join(' '), b: (item.rawInput | searchWords) if '.md' in item.inputPath else '' }), entries) -%}
   {%- endif -%}
 {%- endfor -%}
 {%- for post in (collections.postsAllEn if lang == 'en' else collections.posts) -%}
-  {%- set entries = (entries.push({ t: post.data.title, u: post.url, k: 'article', d: (post.date | date('YYYY')) + ((' · ' + ('lang.inFrench' | t)) if post.data.lang != lang else ''), s: (post.data.tags or []) | join(' ') }), entries) -%}
+  {%- set entries = (entries.push({ t: post.data.title, u: post.url, k: 'article', d: (post.date | date('YYYY')) + ((' · ' + ('lang.inFrench' | t)) if post.data.lang != lang else ''), s: (post.data.tags or []) | join(' '), b: post.rawInput | searchWords }), entries) -%}
 {%- endfor -%}
 {#- Notes: French only, listed on both palettes like the untranslated articles -#}
 {%- for note in collections.notes -%}
-  {%- set entries = (entries.push({ t: note.data.title, u: note.url, k: 'palette.kindNote' | t, d: (note.date | date('YYYY')) + ((' · ' + ('lang.inFrench' | t)) if lang != 'fr' else '') }), entries) -%}
+  {%- set entries = (entries.push({ t: note.data.title, u: note.url, k: 'palette.kindNote' | t, d: (note.date | date('YYYY')) + ((' · ' + ('lang.inFrench' | t)) if lang != 'fr' else ''), b: note.rawInput | searchWords }), entries) -%}
 {%- endfor -%}
 {%- for talk in talks.talks -%}
   {%- set entries = (entries.push({ t: talk.title, u: langPrefix + '/talks/#' + (talk.title | slugify), k: 'talk', d: 'talks.sessions' | t({ count: talk.sessions | length }), s: talk.sessions | uniqueValues('event') | join(' ') }), entries) -%}
