@@ -1517,6 +1517,29 @@ a abbr[title] {
   stroke-dasharray: 5 5;
 }
 
+/* On a phone, four boxes side by side break their words: two by two, and the
+   branches give way to a straight line */
+@media (max-width: 34rem) {
+  .homelab-map .row {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 0.6rem;
+  }
+
+  .homelab-map svg {
+    width: 0;
+    margin-inline: auto;
+    border-left: 2px solid var(--accent);
+  }
+
+  .homelab-map svg.backups {
+    border-left: 2px dashed var(--muted);
+  }
+
+  .homelab-map path {
+    display: none;
+  }
+}
+
 .homelab-hosts > div {
   padding: 0.8rem 0;
   border-top: 1px solid var(--line);

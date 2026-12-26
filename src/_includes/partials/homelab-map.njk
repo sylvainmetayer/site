@@ -6,6 +6,7 @@
   <a class="machine" href="#hote-{{ host.id }}"><strong>{{ host.name }}</strong> <small>{{ host.where }}</small></a>
 {%- endmacro -%}
 {#- The first machine is the way in, the last one keeps the backups -#}
+{#- shortcut: the lines and the columns (site.css) assume four machines in between, redraw them for another count -#}
 {%- set entrance = homelab.hosts | first -%}
 {%- set storage = homelab.hosts | last -%}
 <h2 id="schema">{{ 'homelab.map' | t }}</h2>
