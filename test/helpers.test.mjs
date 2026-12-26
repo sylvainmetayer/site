@@ -320,5 +320,6 @@ test('missingVariables: an empty variable stops the production build only', asyn
 test('searchWords: words of the page once, without accents, tags nor link targets', () => {
   assert.equal(searchWords('Récupérer un `mysqldump`, [récupérer](https://caché.example/chemin) {# secret #}{{ global.url }}'), 'recuperer mysqldump');
   assert.equal(searchWords('Un <a href="/x/">lien</a> vers https://exemple.fr/page <!-- todo --> docker-compose.yml.'), 'lien vers docker-compose.yml');
+  assert.equal(searchWords('Merci <3\nnœud <<< fin > ok {% raw %}{% fa_svg %}{% endraw %}'), 'merci noeud fin fa_svg');
   assert.equal(searchWords(''), '');
 });
