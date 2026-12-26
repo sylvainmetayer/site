@@ -3,11 +3,17 @@
 // accents like the palette normalizes a query, 3 characters or more. Template
 // tags, comments and link targets are left out: they are not on the page. What
 // {% raw %} protects is on it. A tag starts with a letter: `<3` or `<<<` do not.
+const HIDDEN = [/\{#[\s\S]*?#\}/g, /\{%[\s\S]*?%\}/g, /\{\{[\s\S]*?\}\}/g, /<!--[\s\S]*?-->/g];
+const withoutHidden = text => HIDDEN.reduce((rest, pattern) => rest.replace(pattern, ' '), text);
+
 export function searchWords(markdown) {
   const text = markdown
-    .replace(/\{%-?\s*raw\s*-?%\}([\s\S]*?)\{%-?\s*endraw\s*-?%\}|\{#[\s\S]*?#\}|\{%[\s\S]*?%\}|\{\{[\s\S]*?\}\}|<!--[\s\S]*?-->/g, (match, raw) => raw ?? ' ')
+    // One part in two is between {% raw %} and {% endraw %}
+    .split(/\{%-?\s*(?:end)?raw\s*-?%\}/)
+    .map((part, index) => (index % 2 ? part : withoutHidden(part)))
+    .join('')
     .replace(/\]\([^)\s]*/g, '] ')
     .replace(/<\/?[a-z][^<>]*>|https?:\/\/\S+/gi, ' ')
-    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae');
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replaceAll('œ', 'oe').replaceAll('æ', 'ae');
   return [...new Set(text.match(/[a-z0-9][a-z0-9_.-]*[a-z0-9]/g))].filter(word => word.length > 2).join(' ');
 }

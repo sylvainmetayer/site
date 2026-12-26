@@ -25,7 +25,7 @@
   var active = 0;
 
   function normalize(text) {
-    return String(text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae');
+    return String(text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replaceAll('œ', 'oe').replaceAll('æ', 'ae');
   }
 
   function load() {
