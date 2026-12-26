@@ -3,17 +3,24 @@
 // shortcut: Chrome's API, behind a flag or an origin trial token (site.originTrialToken).
 // The draft of December 2026 moves it to window.toolManager: follow when a browser ships it.
 
-const normalize = text => String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const normalize = text => String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replaceAll('œ', 'oe').replaceAll('æ', 'ae');
 const MAX_RESULTS = 20;
+
+// l’api and api, find api: cut like the index (src/11ty/search-words.js), as js/palette.js does
+function has(text, word) {
+  if (text.includes(word)) return true;
+  const parts = (word.match(/[a-z0-9][a-z0-9_.-]*[a-z0-9]/g) ?? []).filter(part => part.length > 2);
+  return parts.length > 0 && parts.every(part => text.includes(part));
+}
 
 // Every word must be found in an entry of the search index, titles first
 export function search(entries, query, origin) {
-  const words = normalize(query).split(/\s+/).filter(Boolean);
+  const words = normalize(query).split(/\s+/).filter(word => /[a-z0-9]/.test(word));
   if (!words.length) return [];
-  const inTitle = entry => words.filter(word => normalize(entry.t).includes(word)).length;
+  const inTitle = entry => words.filter(word => has(normalize(entry.t), word)).length;
   return entries
     .filter(entry => entry.u && entry.k !== 'action')
-    .filter(entry => words.every(word => normalize([entry.t, entry.s, entry.d, entry.b].join(' ')).includes(word)))
+    .filter(entry => words.every(word => has(normalize([entry.t, entry.s, entry.d, entry.k, entry.b].join(' ')), word)))
     .sort((a, b) => inTitle(b) - inTitle(a))
     .slice(0, MAX_RESULTS)
     .map(entry => ({ title: entry.t, url: origin + entry.u, kind: entry.k, detail: entry.d }));
@@ -44,13 +51,13 @@ export function tools({ index, origin, load }) {
       description: 'Read an article of this site in full, as Markdown.',
       inputSchema: {
         type: 'object',
-        properties: { url: { type: 'string', description: 'Address of the article, as given by search_site, e.g. /article/ansible/' } },
+        properties: { url: { type: 'string', description: 'Address of a result of kind article given by search_site, e.g. /article/ansible/' } },
         required: ['url'],
       },
       annotations,
       execute: async ({ url }) => {
         const markdown = markdownUrl(url, origin);
-        return markdown ? load(markdown) : 'Not an article of this site: use an address given by search_site.';
+        return markdown ? load(markdown) : 'Not an article of this site: only the results of kind article of search_site can be read.';
       },
     },
   ];
@@ -65,6 +72,6 @@ if (typeof document !== 'undefined' && document.modelContext?.registerTool) {
   const index = document.documentElement.lang === 'en' ? '/en/search.json' : '/search.json';
   for (const tool of tools({ index, origin: location.origin, load })) {
     // An experimental API: a refusal must not show as an error of the site
-    Promise.resolve(document.modelContext.registerTool(tool)).catch(error => console.info(`[webmcp] ${tool.name}: ${error.message}`));
+    Promise.try(() => document.modelContext.registerTool(tool)).catch(error => console.info(`[webmcp] ${tool.name}: ${error.message}`));
   }
 }

@@ -15,6 +15,11 @@ test('webmcp: search, all words, titles first, no action', () => {
   assert.deepEqual(search(entries, 'SECRETS chiffres', origin), [{ title: entries[1].t, url: `${origin}/article/ansible/`, kind: 'article', detail: '2018' }]);
   assert.deepEqual(search(entries, 'ansible absent', origin), []);
   assert.deepEqual(search(entries, ' ', origin), []);
+  assert.deepEqual(search(entries, ' ? ', origin), []);
+  assert.equal(search(entries, 'l’Ansible, secrets ?', origin).length, 1);
+  assert.equal(search(entries, 'article ansible', origin).length, 1);
+  assert.equal(search([{ t: 'Cœur', u: '/a/' }], 'coeur', origin).length, 1);
+  assert.equal(search([{ t: 'A', u: '/a/', b: 'oeuvre' }], 'œuvre', origin).length, 1);
 });
 
 test('webmcp: only the articles of the site can be read', async () => {
