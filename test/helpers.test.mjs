@@ -315,3 +315,33 @@ test('missingVariables: an empty variable stops the production build only', asyn
   assert.throws(() => missingVariables('trek', ['A'], { A: ' \n', ...production }), /empty or missing: A/);
   assert.equal(missingVariables('trek', ['A'], {}), true);
 });
+
+test('today: GitHub commits, all twelve months or none, a partial answer not kept', async () => {
+  const { mkdtempSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { default: githubCommits } = await import('../src/_data/githubCommits.js');
+  const { fetch: realFetch } = globalThis;
+  const cwd = process.cwd();
+  const directory = mkdtempSync(join(tmpdir(), 'commits-'));
+  const urls = [];
+  let incomplete = true;
+  globalThis.fetch = async url => {
+    urls.push(url);
+    return Response.json({ total_count: 0, incomplete_results: incomplete });
+  };
+  try {
+    process.chdir(directory); // eleventy-fetch writes its .cache/ in the current folder
+    assert.deepEqual(await githubCommits(), []);
+    incomplete = false;
+    const months = await githubCommits();
+    assert.equal(months.length, 12);
+    assert.equal(months[0].value, 0);
+    assert.equal(urls.length, 24);
+    assert.ok(urls.every(url => url.includes('+is:public+')));
+  } finally {
+    globalThis.fetch = realFetch;
+    process.chdir(cwd);
+    rmSync(directory, { recursive: true, force: true });
+  }
+});

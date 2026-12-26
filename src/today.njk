@@ -1,7 +1,7 @@
 ---js
 // What I have been up to, in figures from the sources the build already reads
 // (src/_data/: dawarich, trek, setlistfm, visitedCountries, githubCommits,
-// freshrss, karakeep).
+// freshrss, karakeep, links).
 // Months already over only (src/11ty/today.js): the current year of the
 // concerts counts up to the last month. Each part shows only
 // when its source answered.
@@ -103,11 +103,13 @@ const eleventyComputed = { feeds: data => blogroll(data.freshrss) };
 </div>
 {% endif %}
 
-{% if feeds.length or karakeep.length %}
+{# Shared links: the same two lists as /liens/ #}
+{% set shared = links.links.length + karakeep.length %}
+{% if feeds.length or shared %}
 <div>
   <h2>Lecture</h2>
   {% if feeds.length %}<p>Je suis <strong>{{ feeds.length }}</strong> {{ 'site' if feeds.length < 2 else 'sites' }} par leur flux RSS, listés sur <a href="/blogroll/">/blogroll</a>.</p>{% endif %}
-  {% if karakeep.length %}<p>J'ai partagé <strong>{{ karakeep.length }}</strong> {{ 'lien' if karakeep.length < 2 else 'liens' }} sur <a href="/liens/">/liens</a>.</p>{% endif %}
+  {% if shared %}<p>J'ai partagé <strong>{{ shared }}</strong> {{ 'lien' if shared < 2 else 'liens' }} sur <a href="/liens/">/liens</a>.</p>{% endif %}
 </div>
 {% endif %}
 
