@@ -25,7 +25,7 @@
   var active = 0;
 
   function normalize(text) {
-    return String(text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    return String(text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replaceAll('œ', 'oe').replaceAll('æ', 'ae');
   }
 
   function load() {
@@ -47,7 +47,8 @@
   }
 
   // Without a query: pages, the latest articles and actions.
-  // Otherwise every word must match; title prefixes, then word starts in titles, rank first.
+  // Otherwise every word must match; title prefixes, then word starts in titles, rank first,
+  // words only found in the body of the page rank last.
   function search(query) {
     var words = normalize(query).split(/\s+/).filter(Boolean);
     if (!words.length) {
@@ -61,8 +62,12 @@
       .map(function (entry) {
         var score = 0;
         for (var word of words) {
-          if (!entry.haystack.includes(word)) return null;
-          if (entry.title.startsWith(word)) score += 4;
+          if (!entry.haystack.includes(word)) {
+            // Cut like the index (src/11ty/search-words.js): l'api finds api, 1 or 2 letters are not in it
+            var parts = (word.match(/[a-z0-9][a-z0-9_.-]*[a-z0-9]/g) || []).filter(function (part) { return part.length > 2; });
+            if (!parts.length || !parts.every(function (part) { return entry.b?.includes(part); })) return null;
+            score -= 1;
+          } else if (entry.title.startsWith(word)) score += 4;
           else if (new RegExp('(^|[^a-z0-9])' + word.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)).test(entry.title)) score += 2;
           else if (entry.title.includes(word)) score += 1;
         }
