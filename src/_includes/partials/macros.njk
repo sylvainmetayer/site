@@ -47,6 +47,18 @@
   </ol>
 {% endmacro %}
 
+{# GitHub stats of a repository (src/_data/githubRepos.js), nothing when it is unknown #}
+{% macro repoStats(repo) %}
+  {% set github = githubRepos[repo] %}
+  {% if github %}
+    <p class="repo-stats">
+      <span aria-hidden="true">★ {{ github.stars }}</span><span class="visually-hidden">{{ 'projects.stars' | t({ count: github.stars }) }}</span>
+      · {{ 'projects.pushed' | t({ date: '<time datetime="' + github.lastCommit + '">' + (github.lastCommit | date('MMMM YYYY')) + '</time>' }) | safe }}
+      {%- if github.archived %} · {{ 'projects.archived' | t }}{% endif %}
+    </p>
+  {% endif %}
+{% endmacro %}
+
 {# level: heading level of the card titles, one below the section heading #}
 {% macro projectCards(projects, level = 3) %}
   <div class="cards">
@@ -54,21 +66,14 @@
       <article class="card" id="{{ project.fileSlug | baseSlug }}">
         {# On an English page, a project without translation keeps its French description #}
         {% set untranslated = project.data.lang != lang %}
-        <h{{ level }} class="card-title">{{ project.data.title }} <small>{% if untranslated %}<span class="post-lang">{{ 'lang.inFrench' | t }}</span> · {% endif %}{{ project.data.year }}{% if project.data.updated %} · {{ 'post.updated' | t({ date: '<time datetime="' + (project.data.updated | w3DateFilter) + '">' + (project.data.updated | date('LL')) + '</time>' }) | safe }}{% endif %}</small></h{{ level }}>
+        <h{{ level }} class="card-title">{% if project.url %}<a href="{{ project.url }}">{{ project.data.title }}</a>{% else %}{{ project.data.title }}{% endif %} <small>{% if untranslated %}<span class="post-lang">{{ 'lang.inFrench' | t }}</span> · {% endif %}{{ project.data.year }}{% if project.data.updated %} · {{ 'post.updated' | t({ date: '<time datetime="' + (project.data.updated | w3DateFilter) + '">' + (project.data.updated | date('LL')) + '</time>' }) | safe }}{% endif %}</small></h{{ level }}>
         <div class="desc"{% if untranslated %} lang="{{ project.data.lang }}"{% endif %}>{{ project.templateContent | safe }}</div>
         {% if project.data.stack %}
           <ul class="chips">
             {% for tech in project.data.stack %}<li>{{ tech }}</li>{% endfor %}
           </ul>
         {% endif %}
-        {% set github = githubRepos[project.data.repo] %}
-        {% if github %}
-          <p class="repo-stats">
-            <span aria-hidden="true">★ {{ github.stars }}</span><span class="visually-hidden">{{ 'projects.stars' | t({ count: github.stars }) }}</span>
-            · {{ 'projects.pushed' | t({ date: '<time datetime="' + github.lastCommit + '">' + (github.lastCommit | date('MMMM YYYY')) + '</time>' }) | safe }}
-            {%- if github.archived %} · {{ 'projects.archived' | t }}{% endif %}
-          </p>
-        {% endif %}
+        {{ repoStats(project.data.repo) }}
         {% if project.data.repo or project.data.article %}
           <p class="actions">
             {# The project name makes the repeated "sources" / "article" links unambiguous out of context #}

@@ -1427,6 +1427,17 @@ a abbr[title] {
   font: inherit;
 }
 
+/* Screenshot of a project page, a phone one kept shorter than the window */
+.prose .screenshot {
+  margin-block: 1.6rem;
+}
+
+.prose .screenshot img {
+  width: auto;
+  max-height: 36rem;
+  border: 1px solid var(--line);
+}
+
 /* 88x31-style club badges on /green/, side by side at their own size */
 .prose .badges img {
   display: inline-block;

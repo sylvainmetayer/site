@@ -1,6 +1,8 @@
 // Unit tests of the build helpers: npm test (node --test)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import matter from 'gray-matter';
 import { wrap } from '../src/11ty/og-image.js';
 import { mastodonAccount } from '../src/11ty/fediverse.js';
 import { pangolinHeaders } from '../src/11ty/pangolin.js';
@@ -322,4 +324,15 @@ test('searchWords: words of the page once, without accents, tags nor link target
   assert.equal(searchWords('Un <a href="/x/">lien</a> vers https://exemple.fr/page <!-- todo --> docker-compose.yml.'), 'lien vers docker-compose.yml');
   assert.equal(searchWords('Merci <3\nnœud <<< fin > ok {% raw %}{% fa_svg %}{% endraw %}'), 'merci noeud fin fa_svg');
   assert.equal(searchWords(''), '');
+});
+
+test('projects: a page (`points`) exists in both languages, with its screenshot', () => {
+  const read = file => matter(readFileSync(`src/projets/${file}`, 'utf8')).data;
+  for (const file of readdirSync('src/projets').filter(name => name.endsWith('.en.md'))) {
+    const [french, english] = [read(file.replace('.en.md', '.md')), read(file)];
+    assert.equal(french.points?.length, english.points?.length, file);
+    for (const { screenshot, screenshotAlt } of [french, english]) {
+      assert.ok(!screenshot || (existsSync(`src${screenshot}`) && screenshotAlt), `${file}: screenshot`);
+    }
+  }
 });

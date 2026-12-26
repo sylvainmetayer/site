@@ -7,7 +7,8 @@ import matter from 'gray-matter';
 // limit (60 requests an hour without it). A repository the API does not
 // answer for is left out.
 // Last commit: the latest of the default branch, not pushed_at, which moves
-// with any branch (Renovate). { 'https://github.com/owner/name': { stars, lastCommit, archived } }
+// with any branch (Renovate). Release: the latest version tag, if any.
+// { 'https://github.com/owner/name': { stars, lastCommit, archived, release: { name, date, url } } }
 const dir = new URL('../projets/', import.meta.url);
 const repos = [...new Set(readdirSync(dir)
   .filter(file => file.endsWith('.md'))
@@ -22,7 +23,14 @@ export default async function githubRepos() {
       const get = path => Fetch(`https://api.github.com/repos/${name}${path}`, { duration: '1d', type: 'json', fetchOptions: { headers } });
       const data = await get('');
       const [commit] = await get(`/commits?sha=${encodeURIComponent(data.default_branch)}&per_page=1`);
-      return [repo, { stars: data.stargazers_count, lastCommit: commit.commit.committer.date, archived: data.archived }];
+      const releases = await get('/releases?per_page=10');
+      const release = releases.find(item => !item.prerelease && /^v?\d/.test(item.tag_name));
+      return [repo, {
+        stars: data.stargazers_count,
+        lastCommit: commit.commit.committer.date,
+        archived: data.archived,
+        release: release && { name: release.tag_name, date: release.published_at, url: release.html_url },
+      }];
     } catch (error) {
       console.warn(`[githubRepos] ${name} : ${error.message}`);
       return null;

@@ -25,7 +25,7 @@
   {%- set entries = (entries.push({ t: talk.title, u: langPrefix + '/talks/#' + (talk.title | slugify), k: 'talk', d: 'talks.sessions' | t({ count: talk.sessions | length }), s: talk.sessions | uniqueValues('event') | join(' ') }), entries) -%}
 {%- endfor -%}
 {%- for project in collections.projets | translated(collections.all) -%}
-  {%- set entries = (entries.push({ t: project.data.title, u: ('url.projects' | t) + '#' + (project.fileSlug | baseSlug), k: 'palette.kindProject' | t, d: project.data.year, s: (project.data.stack or []) | join(' ') }), entries) -%}
+  {%- set entries = (entries.push({ t: project.data.title, u: project.url or (('url.projects' | t) + '#' + (project.fileSlug | baseSlug)), k: 'palette.kindProject' | t, d: project.data.year, s: (project.data.stack or []) | join(' '), b: (project.rawInput + ' ' + ((project.data.points or []) | join(' '))) | searchWords }), entries) -%}
 {%- endfor -%}
 {%- for tag in collections.posts | postTags -%}
   {%- set entries = (entries.push({ t: '#' + tag, u: '/tags/' + tag + '/', k: 'tag' }), entries) -%}

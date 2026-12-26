@@ -46,6 +46,11 @@
 /en/cv/pdf/
 /en/feed.xml
 /en/projects/
+/en/projects/ardoise/
+/en/projects/homelab/
+/en/projects/kdrive-version-cleaner/
+/en/projects/planning-equipes/
+/en/projects/promptoramix/
 /en/talks/
 /en/terminal/
 /experiences/
@@ -53,6 +58,12 @@
 /humans.txt
 /manifest.json
 /offline/
+/projets/
+/projets/ardoise/
+/projets/homelab/
+/projets/kdrive-version-cleaner/
+/projets/planning-equipes/
+/projets/promptoramix/
 /robots.txt
 /sitemap.xml
 /tags/android/

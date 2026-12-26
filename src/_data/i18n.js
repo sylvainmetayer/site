@@ -142,6 +142,10 @@ export default {
     'period.since': 'depuis {start}',
 
     'projects.dir': 'projets/',
+    'projects.title': 'Projets',
+    'projects.release': 'version {name} du {date}',
+    'projects.points': 'Ce qu\'il fait',
+    'projects.all': 'tous les projets',
     'projects.lead': 'Projets personnels et projets d\'études, avec leur code source quand il est public. Les autres projets d\'études sont décrits dans les articles <a href="/article/projets-dut-info/">DUT</a>, <a href="/article/projets-dawin/">DAWIN</a> et <a href="/article/projets-epsi/">EPSI</a>.',
     'projects.sources': 'sources',
     'projects.sourcesOf': ' de {title}',
@@ -339,6 +343,10 @@ export default {
     'period.since': 'since {start}',
 
     'projects.dir': 'projects/',
+    'projects.title': 'Projects',
+    'projects.release': 'version {name}, {date}',
+    'projects.points': 'What it does',
+    'projects.all': 'all projects',
     'projects.lead': 'Personal and school projects, with their source code when it is public. Other school projects are described (in French) in the <a href="/article/projets-dut-info/">DUT</a>, <a href="/article/projets-dawin/">DAWIN</a> and <a href="/article/projets-epsi/">EPSI</a> articles.',
     'projects.sources': 'source',
     'projects.sourcesOf': ' of {title}',

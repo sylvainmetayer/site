@@ -210,3 +210,5 @@ Linkx
 Marmelab
 MoneyBuster
 ardoise
+Borgmatic
+Cospend
