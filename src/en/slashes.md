@@ -15,6 +15,7 @@ The [slash pages](https://slashpages.net/) of this site: pages at an agreed addr
 - [/blogroll](/blogroll/): the sites I follow (in French).
 {% endif -%}
 - [/changelog](/en/changelog/): the major changes to the site.
+- [/cli](/cli): the site in a terminal (in French), with `curl -L sylvain.dev/cli`.
 - [/colophon](/en/under-the-hood/): how this site is made.
 {% if setlistfm.length -%}
 - [/concerts](/concerts/): the concerts I went to (in French).

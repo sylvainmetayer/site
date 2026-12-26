@@ -1,0 +1,40 @@
+---js
+// The site in a terminal: curl -L sylvain.dev/cli (-L: the apex redirects to www).
+// Plain text with ANSI colours, served as text/plain by src/_headers.
+const permalink = '/cli';
+const eleventyExcludeFromCollections = true;
+// No file extension: the address is typed by hand
+const eleventyAllowMissingExtension = true;
+const bold = '\u001b[1m';
+const blue = '\u001b[34m';
+const green = '\u001b[32m';
+const dim = '\u001b[2m';
+const reset = '\u001b[0m';
+---
+  {{ green }}${{ reset }} {{ dim }}whoami{{ reset }}
+  {{ bold }}{{ site.authorName | safe }}{{ reset }}
+  {{ site.role | safe }}, onepoint, Bordeaux
+
+  {{ green }}${{ reset }} {{ dim }}ls -t articles/ | head -{{ collections.postFeed.length }}{{ reset }}
+{%- for post in collections.postFeed %}
+  {{ post.data.title | safe }}
+    {{ blue }}{{ site.url }}{{ post.url }}{{ reset }}
+{%- endfor %}
+
+  {{ green }}${{ reset }} {{ dim }}ls projets/{{ reset }}
+{%- for project in collections.projets | withData('featured') %}
+  {{ project.data.title }} {{ dim }}({{ project.data.stack | join(', ') }}){{ reset }}
+    {{ blue }}{{ project.data.repo }}{{ reset }}
+{%- endfor %}
+
+  {{ green }}${{ reset }} {{ dim }}ls talks/{{ reset }}
+{%- for talk in talks.talks %}
+  {{ talk.title | safe }}
+{%- endfor %}
+    {{ blue }}{{ site.url }}/talks/{{ reset }}
+
+  {{ green }}${{ reset }} {{ dim }}cat contact{{ reset }}
+{%- for link in social.links %}
+  {{ link.label }} {{ blue }}{{ link.url }}{{ reset }}
+{%- endfor %}
+  e-mail {{ blue }}{{ site.authorEmail }}{{ reset }}
