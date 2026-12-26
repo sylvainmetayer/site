@@ -23,6 +23,7 @@ export function createShell({ entries, text, load }) {
     dirs.get(dir).set(name, entry);
   }
   let cwd = '';
+  const here = () => (cwd ? `~/${cwd}` : '~');
 
   const fill = (message, values) => message.replace(/\{(\w+)\}/g, (match, name) => values[name] ?? match);
   const fail = (message, name) => ({ lines: [fill(message, { name })] });
@@ -42,8 +43,7 @@ export function createShell({ entries, text, load }) {
     if (steps.length > 2) return null;
     // A name that is both a page and a directory (/talks/) is a directory
     if (steps.length < 2 && dirs.has(steps[0] ?? '')) return { dir: steps[0] ?? '' };
-    const [name, dir = ''] = steps.reverse();
-    return { dir, name };
+    return { dir: steps.length > 1 ? steps[0] : '', name: steps.at(-1) };
   }
 
   // The entry behind a path: a page, or the list page of a directory
@@ -54,7 +54,7 @@ export function createShell({ entries, text, load }) {
 
   const commands = {
     help: () => ({ lines: text.help }),
-    pwd: () => ({ lines: [`~${cwd && `/${cwd}`}`] }),
+    pwd: () => ({ lines: [here()] }),
     whoami: () => ({ lines: [text.whoami] }),
     clear: () => ({ clear: true, lines: [] }),
     exit: () => ({ open: dirs.get('').get('index')?.u ?? '/', lines: [] }),
@@ -65,7 +65,7 @@ export function createShell({ entries, text, load }) {
       if (!target) return fail(text.missing, path);
       const files = dirs.get(target.dir);
       if (target.name) return files?.has(target.name) ? { lines: [[link(target.name, files.get(target.name))]] } : fail(text.missing, path);
-      const folders = target.dir ? [] : [...dirs.keys()].filter(Boolean).sort().map(name => ({ text: `${name}/`, cd: name }));
+      const folders = target.dir ? [] : [...dirs.keys()].filter(Boolean).sort((a, b) => a.localeCompare(b)).map(name => ({ text: `${name}/`, cd: name }));
       const pages = [...files].filter(([name]) => target.dir || !dirs.has(name));
       return { lines: [[...folders, ...pages.map(([name, entry]) => link(name, entry))]] };
     },
@@ -123,7 +123,7 @@ export function createShell({ entries, text, load }) {
   };
 
   return {
-    prompt: () => `~${cwd && `/${cwd}`} $`,
+    prompt: () => `${here()} $`,
 
     async run(line) {
       const [name, ...args] = line.trim().split(/\s+/);
