@@ -18,6 +18,7 @@
   "location": "Talence",
   "country": "France",
   "drivingLicence": "Permis B",
+  "originTrialToken": "",
   "cfBeaconToken": "b127465eed91464f811fad719b0c0cb7",
   "feedIdBase": "https://sylvain.dev",
   "webmentionDomain": "www.sylvain.dev",
