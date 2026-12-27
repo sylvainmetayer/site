@@ -18,7 +18,7 @@ export function toc(html) {
     const [, double, single] = attributes.match(ID) ?? [];
     const id = double ?? single;
     // Without the footnote numbers, nor the tags
-    const text = content.replace(FOOTNOTE, '').replace(/<[^>]*>?/g, '').trim();
+    const text = content.replace(FOOTNOTE, '').split(/<[^>]*>?/).join('').trim();
     const heading = id && text ? { id, text, children: [] } : undefined;
     if (heading) (level === '3' && section ? section.children : top).push(heading);
     // An h2 left out takes its h3 with it to the top level, not under the h2 before
