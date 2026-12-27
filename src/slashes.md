@@ -48,6 +48,7 @@ Les [slash pages](https://slashpages.net/) de ce site : des pages à l'adresse c
 - [/since](/since/) : depuis combien de temps.
 - [/sitemap](/plan/) : toutes les pages du site.
 - [/speaking](/talks/) : mes talks.
+- [/terminal](/terminal/) : le site en ligne de commande, dans le navigateur.
 {% if collections.notes.length -%}
 - [/til](/notes/) : des notes courtes, ce que j'apprends au fil des jours.
 {% endif -%}

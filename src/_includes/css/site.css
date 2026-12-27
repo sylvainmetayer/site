@@ -1362,6 +1362,71 @@ a abbr[title] {
   border-radius: var(--radius);
 }
 
+/* Command line of /terminal/ (src/js/terminal.js), dark in both themes like the code blocks */
+.terminal {
+  margin-block: 1.4rem;
+  padding: 1rem;
+  border: 1px solid var(--code-line);
+  border-radius: var(--radius);
+  background: var(--code-bg);
+  color: var(--code-fg);
+  font: 400 0.88rem/1.6 var(--mono);
+}
+
+/* Dark theme colours inside, the light ones are under 3:1 on the box. Not on the box
+   itself: its focus ring is drawn on the page */
+.terminal > * {
+  --accent: #62acff;
+  --visited: #c49bff;
+}
+
+.terminal-output {
+  max-height: 60vh;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.terminal-typed {
+  color: var(--code-muted);
+}
+
+.terminal :is(a, button) {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* The ring around the whole box: around the field, it would cover the last links */
+.terminal:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.terminal input:focus-visible {
+  outline: none;
+}
+
+.terminal form {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.terminal input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
 /* 88x31-style club badges on /green/, side by side at their own size */
 .prose .badges img {
   display: inline-block;

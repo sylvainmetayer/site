@@ -1,0 +1,31 @@
+{# Command line over the site, in French (src/terminal.njk) and English (src/en/terminal.njk).
+   Hidden until src/js/terminal.js runs #}
+{% extends 'layouts/base.njk' %}
+{% from 'partials/macros.njk' import breadcrumb with context %}
+
+{% block content %}
+<article class="post" aria-labelledby="page-title">
+  <header class="post-head">
+    {{ breadcrumb([], 'terminal') }}
+    <h1 id="page-title" class="page-title">{{ title }}</h1>
+  </header>
+  <div class="prose">
+    <p>{{ 'terminal.lead' | t | safe }}</p>
+    <noscript><p>{{ 'terminal.noScript' | t({ plan: 'url.sitemap' | t }) | safe }}</p></noscript>
+    <div class="terminal" data-terminal hidden
+      data-index="{{ langPrefix }}/search.json"
+      data-text="{{ terminal | dump }}"
+      data-whoami="{{ site.authorName }}, {{ site.role }}"
+      data-welcome="{{ 'terminal.welcome' | t }}">
+      <div class="terminal-output" data-output role="log" tabindex="0" aria-label="{{ 'terminal.output' | t }}"></div>
+      <form>
+        <label for="terminal-input"><span class="visually-hidden">{{ 'terminal.label' | t }}</span><span data-prompt aria-hidden="true">~ $</span></label>
+        <input id="terminal-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send">
+        <button type="submit">{{ 'terminal.run' | t }}</button>
+      </form>
+    </div>
+    <p>{{ 'terminal.curl' | t | safe }}</p>
+  </div>
+</article>
+<script type="module" src="{{ '/js/terminal.js' | hashed }}"></script>
+{% endblock %}

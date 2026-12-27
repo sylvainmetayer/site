@@ -194,6 +194,14 @@ export default {
     'discussion.title': 'Discussion',
     'discussion.reply': 'Répondre sur {network}',
     'discussion.on': 'a répondu sur {network}',
+
+    'terminal.lead': 'Le site en ligne de commande. La liste des commandes : <code>help</code>.',
+    'terminal.noScript': 'Le terminal a besoin de JavaScript. Sans lui, tout est dans <a href="{plan}">le plan du site</a>.',
+    'terminal.label': 'Ligne de commande',
+    'terminal.run': 'exécuter',
+    'terminal.output': 'Sortie du terminal',
+    'terminal.welcome': 'Tapez « help », puis Entrée.',
+    'terminal.curl': 'Dans un vrai terminal : <code>curl -L sylvain.dev/cli</code>.',
   },
 
   en: {
@@ -383,5 +391,13 @@ export default {
     'discussion.title': 'Discussion',
     'discussion.reply': 'Reply on {network}',
     'discussion.on': 'replied on {network}',
+
+    'terminal.lead': 'This site as a command line. For the list of commands: <code>help</code>.',
+    'terminal.noScript': 'The terminal needs JavaScript. Without it, everything is on <a href="{plan}">the sitemap</a>.',
+    'terminal.label': 'Command line',
+    'terminal.run': 'run',
+    'terminal.output': 'Terminal output',
+    'terminal.welcome': 'Type “help”, then Enter.',
+    'terminal.curl': 'In a real terminal: <code>curl -L sylvain.dev/cli</code> (in French).',
   },
 };

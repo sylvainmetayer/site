@@ -4,7 +4,7 @@ import { localize, langPrefix, otherLang } from '../11ty/i18n.js';
 
 const LOCALIZED = [
   'site', 'navigation', 'talks', 'formations', 'certifications',
-  'skills', 'languages', 'interests',
+  'skills', 'languages', 'interests', 'terminal',
 ];
 
 export default {

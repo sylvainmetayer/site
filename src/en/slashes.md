@@ -48,6 +48,7 @@ The [slash pages](https://slashpages.net/) of this site: pages at an agreed addr
 - [/since](/en/since/): for how long.
 - [/sitemap](/en/sitemap/): every page of the site.
 - [/speaking](/en/talks/): my talks.
+- [/terminal](/en/terminal/): this site as a command line, in the browser.
 {% if collections.notes.length -%}
 - [/til](/notes/): short notes, what I learn day by day (in French).
 {% endif -%}
