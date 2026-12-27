@@ -6,7 +6,7 @@ eleventyExcludeFromCollections: true
   "id": "/",
   "name": "{{ site.authorName }}",
   "short_name": "{{ site.name }}",
-  "description": "{{ site.shortDesc }}",
+  "description": {{ site.shortDesc | dump | safe }},
   "lang": "{{ site.locale }}",
   "dir": "ltr",
   "start_url": "/",

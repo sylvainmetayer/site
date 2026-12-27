@@ -101,9 +101,7 @@
 <section class="section" aria-labelledby="languages-title">
   <h2 id="languages-title">{{ 'cv.languages' | t }}</h2>
   <ul class="interests">
-    {% for language in languages.languages %}
-      <li><strong>{{ language.label }}</strong> · {% if language.certification %}{% for cert in certifications.certifications %}{% if cert.title == language.certification %}{{ cert.title }} {{ cert.summary }}{% endif %}{% endfor %}{% else %}{{ language.level }}{% endif %}</li>
-    {% endfor %}
+    {% include 'partials/languages.njk' %}
   </ul>
 </section>
 

@@ -1,0 +1,4 @@
+{# The languages I speak, for the CV and /languages/ #}
+{% for language in languages.languages %}
+  <li><strong>{{ language.label }}</strong> · {% if language.certification %}{% for cert in certifications.certifications %}{% if cert.title == language.certification %}{{ cert.title }} {{ cert.summary }}{% endif %}{% endfor %}{% else %}{{ language.level }}{% endif %}</li>
+{% endfor %}

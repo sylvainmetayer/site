@@ -21,6 +21,8 @@ export default {
     translationKey: data => entryData(data, 'post').translationKey,
     // Last review (`updated` front matter), a Date even when written as a quoted string
     updated: data => data.updated && new Date(data.updated),
+    // An empty list, as the CMS may write it, is no summary (an empty array is true in Nunjucks)
+    tldr: data => data.tldr?.length ? data.tldr : undefined,
     // A generated share image with the title, unless the front matter sets one;
     // none for unpublished posts, whose title would end up in dist/img/
     socialImage: data => data.socialImage || (isPublished(data) && ogImage({

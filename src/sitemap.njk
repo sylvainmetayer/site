@@ -14,8 +14,6 @@ eleventyExcludeFromCollections: true
         {%- if item.data.updated or item.data.date %}
         <lastmod>{{ (item.data.updated or item.date) | dateToRfc3339 }}</lastmod>
         {%- endif %}
-        <changefreq>{{ item.data.changefreq or "monthly" }}</changefreq>
-        <priority>{{ item.data.priority or "0.5" }}</priority>
       </url>
     {% endif %}
   {%- endfor %}

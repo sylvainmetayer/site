@@ -1,5 +1,5 @@
-import { readFileSync } from 'node:fs';
 import Fetch from '@11ty/eleventy-fetch';
+import { targetPath } from '../11ty/target-path.js';
 import site from './site.json' with { type: 'json' };
 
 // Webmentions received by webmention.io for the site, fetched at build time.
@@ -7,30 +7,6 @@ import site from './site.json' with { type: 'json' };
 // WEBMENTION_IO_TOKEN variable (local and preview builds), there are none and
 // the articles show nothing.
 const ENDPOINT = `https://webmention.io/api/mentions.jf2?domain=${site.webmentionDomain}&per-page=1000`;
-
-// Old URLs redirected to an article (src/_redirects) keep their mentions
-const redirects = Object.fromEntries(
-  readFileSync(new URL('../_redirects', import.meta.url), 'utf8')
-    .split('\n')
-    .map(line => line.trim().split(/\s+/))
-    .filter(([from, to]) => from && to && from.startsWith('/') && to.startsWith('/'))
-    .map(([from, to]) => [withSlash(from), withSlash(to.split('#')[0])])
-);
-
-function withSlash(path) {
-  return path.endsWith('/') ? path : `${path}/`;
-}
-
-// Path of the site page a mention targets, whatever the host it was sent for
-// (apex, www, old Netlify domain)
-function targetPath(target) {
-  try {
-    const path = withSlash(new URL(target).pathname);
-    return redirects[path] || path;
-  } catch {
-    return null;
-  }
-}
 
 // Links come from third parties: only http(s) ones are kept
 const httpUrl = url => (typeof url === 'string' && /^https?:\/\//i.test(url) ? url : null);
