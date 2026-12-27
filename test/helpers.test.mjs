@@ -11,7 +11,8 @@ import check from '../src/11ty/front-matter.js';
 import { frenchCountries } from '../src/11ty/countries.js';
 import { concerts } from '../src/11ty/concerts.js';
 import { pastTrips, tripCountries } from '../src/11ty/trips.js';
-import { countryAt, worldMap } from '../src/11ty/world-map.js';
+import { CITIES, countryAt, sessionCities, worldMap } from '../src/11ty/world-map.js';
+import talks from '../src/_data/talks.json' with { type: 'json' };
 import { bars, countByYear, dawarichStats, lastMonths } from '../src/11ty/today.js';
 import { playlistVideos } from '../src/11ty/playlist.js';
 import { searchWords } from '../src/11ty/search-words.js';
@@ -336,4 +337,10 @@ test('projects: a page (`points`) exists in both languages, with its screenshot'
       assert.ok(!screenshot || (existsSync(`src${screenshot}`) && screenshotAlt), `${file}: screenshot`);
     }
   }
+});
+
+test('talks: every city of a session has its place on the map', () => {
+  const cities = sessionCities(talks.talks);
+  assert.ok(cities.length);
+  assert.deepEqual(cities.map(city => city.address).filter(address => !CITIES[address]), []);
 });
