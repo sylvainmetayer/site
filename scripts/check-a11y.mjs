@@ -9,8 +9,7 @@
 // PUPPETEER_EXECUTABLE_PATH (CI: google-chrome): Puppeteer downloads none
 // (.puppeteerrc.cjs).
 import { once } from 'node:events';
-import { readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { resolve } from 'node:path';
 import pa11y from 'pa11y';
 import puppeteer from 'puppeteer';
 import { serveDist } from './lib/serve-dist.mjs';
@@ -28,12 +27,14 @@ const dist = resolve(process.argv[2] || 'dist');
 if (!process.env.PUPPETEER_EXECUTABLE_PATH) {
   throw new Error('PUPPETEER_EXECUTABLE_PATH absent : chemin de Chrome ou Chromium, ex. /usr/bin/chromium-browser');
 }
-const paths = [...readFileSync(join(dist, 'sitemap.xml'), 'utf8').matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map(match => match[1]);
-if (!paths.length) throw new Error('Aucune page dans sitemap.xml');
-
 const server = serveDist(dist).listen(0, '127.0.0.1');
 await once(server, 'listening');
 const local = `http://127.0.0.1:${server.address().port}`;
+const sitemap = await (await fetch(`${local}/sitemap.xml`)).text();
+// The path of each URL, with the XML escapes of the template undone
+const paths = [...sitemap.matchAll(/<loc>https?:\/\/[^/<]+((?:\/[^<]*)?)<\/loc>/g)]
+  .map(match => match[1].replaceAll('&#39;', "'").replaceAll('&amp;', '&'));
+if (!paths.length) throw new Error('Aucune page dans sitemap.xml');
 const browser = await puppeteer.launch({ args: ['--no-sandbox'] });
 
 const queue = [...paths];
