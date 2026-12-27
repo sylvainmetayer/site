@@ -10,7 +10,7 @@ tldr:
   - "mise reprend l'idée d'asdf et décrit les outils, les tâches et l'environnement d'un projet dans un seul `mise.toml`."
   - "La bascule est rapide : mise lit les fichiers `.tool-versions` existants, on migre projet par projet."
   - "Les secrets restent dans un fichier SOPS à part, que mise déchiffre à la volée ; avec `mise activate`, ils restent dans le shell tant qu'on est dans le dossier."
-  - "Pour des versions reproductibles, `mise.lock` ; et un `mise.toml` peut exécuter du code, d'où `mise trust`."
+  - "Pour des versions reproductibles, `mise.lock` ; et un `mise.toml` peut exécuter du code : à lire avant de lancer `mise` dans un dépôt cloné."
 tags:
   - blog
   - mise
@@ -36,7 +36,7 @@ Pourtant, j'ai mis du temps à passer le cap. J'avais vu mise prendre de l'ample
 
 > **À compléter par Sylvain :** ce qui t'a vraiment décidé à passer à mise (un collègue, un projet, autre chose ?), combien de temps la migration a pris, et si tu as renoncé à refaire ton talk. Rien n'est affirmé ici tant que tu ne l'as pas écrit.
 
-## Ce qu'asdf faisait très bien
+## Qu'est-ce qu'asdf faisait très bien ?
 
 Un fichier `.tool-versions` à la racine du projet, une ligne par outil, et chaque personne qui clone le dépôt a les mêmes versions que moi. Fini le « chez moi ça marche » parce que j'ai Node 20 et toi Node 22.
 
@@ -114,9 +114,9 @@ Si SOPS ne vous dit rien, j'en ai parlé dans [un autre talk](/talks/#sops-passe
 
 Tout n'est pas rose pour autant.
 
-**Les versions qui bougent.** `node = "26"` prend la dernière 26.x disponible : pratique, mais deux machines peuvent se retrouver avec deux versions différentes. Pour un projet où ça compte, j'épingle la version complète, et Renovate, qui sait lire un `mise.toml`, me propose les mises à jour. Autre option : `mise.lock`. Avec `lockfile = true` dans la section `[settings]`, mise écrit dans ce fichier les versions exactes qu'il a résolues (avec les adresses de téléchargement et les sommes de contrôle quand c'est possible). On le commite à côté du `mise.toml`, et `mise install --locked` installe exactement ce qu'il contient. Il ne couvre que les outils, pas les dépendances npm. [La documentation](https://mise.jdx.dev/dev-tools/mise-lock.html) détaille le reste.
+**Les versions qui bougent.** `node = "26"` prend la dernière 26.x disponible : pratique, mais deux machines peuvent se retrouver avec deux versions différentes. Pour un projet où ça compte, j'épingle la version complète, et Renovate, qui sait lire un `mise.toml`, me propose les mises à jour. Autre option : `mise.lock`. Avec `lockfile = true` dans la section `[settings]`, mise écrit dans ce fichier les versions exactes qu'il a résolues (avec les adresses de téléchargement et les sommes de contrôle quand c'est possible). On le commite à côté du `mise.toml`, et `mise install --locked` installe exactement ce qu'il contient. Il ne couvre que des outils : ni les dépendances npm, ni les versions restées dans un `.tool-versions`. [La documentation](https://mise.jdx.dev/dev-tools/mise-lock.html) détaille le reste.
 
-**Un `mise.toml` exécute du code.** Entre les tâches et les modèles de l'environnement, un `mise.toml` peut faire exécuter des commandes. Pour un fichier de ce genre, mise demande donc de lui faire confiance (`mise trust`) avant de le charger. Un « oui » réflexe sur un dépôt cloné, et on lance le code de quelqu'un d'autre : à lire avant, comme un script.
+**Un `mise.toml` exécute du code.** Entre les tâches et les modèles de l'environnement, un `mise.toml` peut faire exécuter des commandes. mise a bien un système de confiance (`mise trust`), mais une commande tapée dans le terminal approuve d'elle-même la config du projet. Un `mise run` réflexe sur un dépôt cloné, et on lance le code de quelqu'un d'autre : à lire avant, comme un script.
 
 **La CI.** Si la CI installe ses outils de son côté, on maintient les versions à deux endroits, et elles finissent par diverger. Il existe une [action GitHub](https://github.com/jdx/mise-action) qui installe les outils du `mise.toml`.
 
@@ -124,6 +124,6 @@ Tout n'est pas rose pour autant.
 
 ## Et maintenant ?
 
-Si vous utilisez déjà asdf, la bascule ne coûte presque rien : installez mise, lancez-le dans un projet avec un `.tool-versions`, et tout fonctionne. Ensuite, déplacez une tâche, puis une variable d'environnement, et voyez si vous revenez en arrière.
+Si vous utilisez déjà asdf, la bascule ne coûte presque rien : installez mise, lancez `mise install` dans un projet avec un `.tool-versions` (il réinstalle ses propres copies des outils), et retirez asdf de votre shell une fois que tout fonctionne. Ensuite, déplacez une tâche, puis une variable d'environnement, et voyez si vous revenez en arrière.
 
 Pour ma part, asdf reste un excellent outil, et c'est grâce à lui que j'ai pris l'habitude d'épingler mes versions 😉
