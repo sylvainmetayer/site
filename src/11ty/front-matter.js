@@ -1,6 +1,7 @@
 // Front matter checks of the articles (eleventyDataSchema, src/posts/posts.11tydata.js):
 // a typo in the CMS or in a file fails the build with the field and the reason,
-// instead of a silently broken page. A field left empty in the CMS counts as absent.
+// instead of a silently broken page. A field left empty in the CMS counts as absent,
+// except `draft`: it would publish the article.
 const isUrl = value => /^https?:\/\/\S+$/.test(value);
 const isPath = value => typeof value === 'string' && value.startsWith('/');
 
@@ -24,7 +25,7 @@ const RULES = {
 
 export default function checkPostFrontMatter(data) {
   const errors = Object.entries(RULES)
-    .map(([field, rule]) => [field, rule(data[field] === '' || data[field] === null ? undefined : data[field])])
+    .map(([field, rule]) => [field, rule(field !== 'draft' && (data[field] === '' || data[field] === null) ? undefined : data[field])])
     .filter(([, result]) => result !== true)
     .map(([field, reason]) => `${field === 'page' ? 'date' : field} : ${reason}`);
   // Without a date the article is never published (isLive, posts.11tydata.js),

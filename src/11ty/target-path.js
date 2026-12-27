@@ -19,7 +19,8 @@ const fromPosts = readdirSync(posts)
   .flatMap(file => {
     const { short, redirect_from: old } = matter(readFileSync(new URL(file, posts), 'utf8')).data;
     const path = `${isEnglishFile(file) ? '/en' : ''}/article/${baseSlug(file.slice(0, -3))}/`;
-    return [old || [], short ? `/s/${short}` : []].flat().map(from => [withSlash(from), path]);
+    // A wrong value is left to the front matter check, which names it
+    return [old || [], short ? `/s/${short}` : []].flat().filter(from => typeof from === 'string' && from).map(from => [withSlash(from), path]);
   });
 
 const redirects = new Map([...fromPosts, ...manual]);
