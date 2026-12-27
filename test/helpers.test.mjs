@@ -16,6 +16,7 @@ import talks from '../src/_data/talks.json' with { type: 'json' };
 import { bars, countByYear, dawarichStats, lastMonths } from '../src/11ty/today.js';
 import { playlistVideos } from '../src/11ty/playlist.js';
 import { searchWords } from '../src/11ty/search-words.js';
+import { toc } from '../src/11ty/toc.js';
 import { JSDOM } from 'jsdom';
 import { videoLength } from '../src/11ty/shortcodes/youtube.js';
 import { markAbbreviations } from '../src/transforms/abbreviations.js';
@@ -343,4 +344,12 @@ test('talks: every city of a session has its place on the map', () => {
   const cities = sessionCities(talks.talks);
   assert.ok(cities.length);
   assert.deepEqual(cities.map(city => city.address).filter(address => !CITIES[address]), []);
+});
+
+test('toc: h3 under the h2 before it, headings without id left out, text kept escaped', () => {
+  assert.equal(toc('<p>no heading</p><h2>no id</h2>'), undefined);
+  assert.equal(
+    toc('<h3 id="intro">Intro</h3><h2 id="a" tabindex="-1"><a href="#a">A &amp; <code>b</code></a></h2><h3 id="a1">A1 #</h3><h4 id="deep">Deep</h4><h2 id="b">B</h2>'),
+    '<div class="toc-nav"><ol><li><a href="#intro">Intro</a></li><li><a href="#a">A &amp; b</a><ol><li><a href="#a1">A1</a></li></ol></li><li><a href="#b">B</a></li></ol></div>'
+  );
 });

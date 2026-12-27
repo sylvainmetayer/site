@@ -1118,7 +1118,7 @@ a abbr[title] {
 }
 
 /* Decorative arrows (← → ↓) drawn in CSS: a text node made only of a symbol
-   cannot be checked for contrast by axe (pa11y-ci), and screen readers skip
+   cannot be checked for contrast by axe (pa11y), and screen readers skip
    generated content with an empty alternative text */
 .arrow::before {
   content: attr(data-arrow);
@@ -1976,7 +1976,7 @@ a abbr[title] {
 }
 
 /* Cities of the talks (/talks/, src/11ty/world-map.js). Left out of pa11y
-   (.pa11yci.json): axe cannot tell the background of SVG text; decorative, the
+   (scripts/check-a11y.mjs): axe cannot tell the background of SVG text; decorative, the
    caption names the cities */
 .talks-map {
   max-width: 34rem;
