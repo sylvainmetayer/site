@@ -46,6 +46,14 @@
   </ol>
 </section>
 
+<section class="section" aria-labelledby="cities-title">
+  <h2 id="cities-title">{{ 'talks.cities' | t }}</h2>
+  <figure class="talks-map">
+    {{ talks.talks | talksMap(lang) | safe }}
+    <figcaption>{{ talks.talks | talkCities(lang) | join(', ') }}</figcaption>
+  </figure>
+</section>
+
 {# Playlist videos no session links to yet (src/_data/youtubePlaylist.js) #}
 {% if youtubePlaylist.length %}
 <section class="section" aria-labelledby="other-videos-title">

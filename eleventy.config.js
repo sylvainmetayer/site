@@ -12,7 +12,7 @@ import baseline from './src/11ty/shortcodes/baseline.js';
 import youtube from './src/11ty/shortcodes/youtube.js';
 import { mastodonAccount } from './src/11ty/fediverse.js';
 import { bars, countByYear } from './src/11ty/today.js';
-import { worldMap } from './src/11ty/world-map.js';
+import { cityMap, cityName, sessionCities, worldMap } from './src/11ty/world-map.js';
 import { searchWords } from './src/11ty/search-words.js';
 import parseTransform from './src/transforms/parse-transform.js';
 import markdownLibrary from './src/utils/markdown.js';
@@ -186,6 +186,9 @@ export default function eleventyConfig(config) {
   config.addFilter('bars', bars);
   // SVG world map of /pays/, the countries ({ code }) of the list filled
   config.addFilter('worldMap', countries => worldMap(countries.map(country => country.code)));
+  // Map and names of the cities of the talks
+  config.addFilter('talksMap', (talks, lang) => cityMap(sessionCities(talks), lang));
+  config.addFilter('talkCities', (talks, lang) => sessionCities(talks).map(city => cityName(city.address, lang)));
   // 23979 → « 23 979 », French thousands separator
   config.addFilter('number', value => Math.round(value).toLocaleString('fr-FR'));
 

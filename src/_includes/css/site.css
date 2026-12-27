@@ -1975,6 +1975,56 @@ a abbr[title] {
   }
 }
 
+/* Cities of the talks (/talks/, src/11ty/world-map.js). Left out of pa11y
+   (.pa11yci.json): axe cannot tell the background of SVG text; decorative, the
+   caption names the cities */
+.talks-map {
+  max-width: 34rem;
+  margin: 0.8rem 0 0;
+}
+
+.talks-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.talks-map path {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.talks-map circle {
+  fill: var(--accent);
+}
+
+.talks-map text {
+  fill: var(--fg);
+  font: 500 20px/1 var(--mono);
+}
+
+.talks-map figcaption {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (forced-colors: active) {
+  .talks-map path {
+    forced-color-adjust: none;
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  .talks-map circle,
+  .talks-map text {
+    fill: CanvasText;
+  }
+}
+
 /* Concerts as tickets (/concerts/, /today/): a dashed tear line with a notch
    on each side, cut in the page background */
 .tickets {
