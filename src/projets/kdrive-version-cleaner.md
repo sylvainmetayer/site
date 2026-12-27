@@ -17,3 +17,5 @@ points:
 ---
 
 Mesurer l'espace occupé par les anciennes versions des fichiers d'un kDrive, et les supprimer sans risque, depuis le terminal.
+
+Présentation, guides et téléchargements : [kdvc.sylvain.dev](https://kdvc.sylvain.dev/).

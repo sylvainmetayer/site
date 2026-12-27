@@ -17,3 +17,5 @@ points:
 ---
 
 Measure the space taken by old file versions on a kDrive, and delete them safely, from the terminal.
+
+Overview, guides and downloads (in French): [kdvc.sylvain.dev](https://kdvc.sylvain.dev/).
