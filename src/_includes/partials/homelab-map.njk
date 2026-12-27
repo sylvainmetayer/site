@@ -1,0 +1,33 @@
+{#- Map of the homelab (src/_data/homelab.json): boxes that lead to the details of
+    each machine below. Only what the README of the public repository and /uses/
+    already show. The boxes are HTML and only the lines are SVG: the text stays
+    readable on a phone, and axe cannot check the contrast of a text in or over an SVG. -#}
+{%- macro machine(host) -%}
+  <a class="machine" href="#hote-{{ host.id }}"><strong>{{ host.name }}</strong> <small>{{ host.where }}</small></a>
+{%- endmacro -%}
+{#- The first machine is the way in, the last one keeps the backups -#}
+{#- shortcut: the lines and the columns (site.css) assume four machines in between, redraw them for another count -#}
+{%- set entrance = homelab.hosts | first -%}
+{%- set storage = homelab.hosts | last -%}
+<h2 id="schema">{{ 'homelab.map' | t }}</h2>
+<div class="homelab-map" role="group" aria-label="{{ 'homelab.mapLabel' | t }}">
+  <p class="visitor">{{ 'homelab.browser' | t }}</p>
+  {{ machine(entrance) }}
+  <p class="edge">{{ 'homelab.tunnels' | t }}</p>
+  <svg viewBox="0 0 8 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 1V0H7V1M3 0V1M5 0V1"/></svg>
+  <div class="row">{% for host in homelab.hosts %}{% if not loop.first and not loop.last %}{{ machine(host) }}{% endif %}{% endfor %}</div>
+  <svg class="backups" viewBox="0 0 8 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 0V1H7V0M3 0V1M5 0V1"/></svg>
+  <p class="edge backups">{{ 'homelab.backups' | t }}</p>
+  {{ machine(storage) }}
+</div>
+<dl class="homelab-hosts">
+  {% for host in homelab.hosts %}
+    <div id="hote-{{ host.id }}">
+      <dt>{{ host.name }} <small>{{ host.where }}</small></dt>
+      <dd>{{ host.role }}
+        <ul class="chips">{% for app in host.apps %}<li><a href="{{ app.url }}">{{ app.name }}</a></li>{% endfor %}</ul>
+      </dd>
+    </div>
+  {% endfor %}
+</dl>
+<p>{{ 'homelab.more' | t | safe }}</p>
