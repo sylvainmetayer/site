@@ -46,7 +46,7 @@ The services running on it, nearly all behind single sign-on:
 - **Media**: [Jellyfin](https://jellyfin.org/).
 - **Reading**: [FreshRSS](https://freshrss.org/) for feeds, [Karakeep](https://karakeep.app/) for bookmarks.
 - **Documents**: [BookStack](https://www.bookstackapp.com/) as a wiki, [Stirling-PDF](https://www.stirlingpdf.com/) for PDFs.
-- **Home**: [KitchenOwl](https://kitchenowl.org/) for groceries and recipes, [Homebox](https://homebox.software/) for the home inventory, [Wishlist](https://github.com/cmintey/wishlist) for gift lists.
+- **Home**: [KitchenOwl](https://kitchenowl.org/) for groceries and recipes, [Wishlist](https://github.com/cmintey/wishlist) for gift lists.
 - **Travel**: [TREK](https://github.com/liketrek/TREK).
 - **Network**: [Blocky](https://0xerr0r.github.io/blocky/), the house DNS, which blocks ads and trackers.
 - **Monitoring**: [Beszel](https://beszel.dev/) for the machines, [VictoriaLogs](https://docs.victoriametrics.com/victorialogs/) for logs, [Uptime Kuma](https://uptime.kuma.pet/) for uptime, [Speedtest Tracker](https://github.com/alexjustesen/speedtest-tracker) for the internet line, and [ntfy](https://ntfy.sh/) for notifications.
