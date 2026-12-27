@@ -1,6 +1,7 @@
 // Tools for the AI agents of a browser (WebMCP, https://developer.chrome.com/docs/ai/webmcp):
 // search the site, read an article. Read-only, nothing leaves the site.
-// shortcut: Chrome's API, behind a flag or an origin trial token (site.originTrialToken).
+// shortcut: Chrome's API, behind a flag or an origin trial token (site.originTrialToken,
+// for www.sylvain.dev until 2027-05-25).
 // The draft of December 2026 moves it to window.toolManager: follow when a browser ships it.
 
 const normalize = text => String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replaceAll('œ', 'oe').replaceAll('æ', 'ae');
