@@ -56,8 +56,10 @@
   Content-Type: text/plain; charset=utf-8
 
 # SocialSpec (https://socialspec.org) : lisibles depuis n'importe quelle origine.
+# noindex : Google proposait ce fichier XML dans ses résultats
 /.well-known/following.opml
   Content-Type: text/x-opml; charset=utf-8
+  X-Robots-Tag: noindex
   Access-Control-Allow-Origin: *
 /.well-known/about.md
   Content-Type: text/markdown; charset=utf-8
