@@ -3,7 +3,7 @@ title: Changelog
 permalink: /en/changelog/
 layout: layouts/page.njk
 translationKey: changelog
-updated: 2026-12-01
+updated: 2026-12-27
 metaDesc: "The major changes to sylvain.dev, most recent first."
 ---
 
@@ -11,6 +11,11 @@ The major changes to the site. The details are in [the git history]({{ global.re
 
 ## 2026
 
+- **27 December**: the site as a command line on [/terminal](/en/terminal/); one page per project, and a clickable diagram of [my homelab](/en/projects/homelab/); on [/talks](/en/talks/), a map of the cities where I have spoken.
+- **26 December**: the site can also be read with `curl -L sylvain.dev/cli` (in French); the <kbd>Ctrl</kbd>+<kbd>K</kbd> palette searches the text of the pages; [ardoise](/en/projects/ardoise/) and [promptoramix](/en/projects/promptoramix/) project cards.
+- **11 December**: a banner at the top of the articles written with the help of an AI.
+- **6 December**: under each article, reply by email or on LinkedIn and copy the text as Markdown; a hidden keyboard easter egg.
+- **3 December**: [/today](/today/) page, what I am up to in figures, and /pays, the countries I have been to (both in French); a summary in two or three points at the top of new articles.
 - **1 December**: fairer reading time, header that no longer shifts while the page loads.
 - **30 November**: /voyages page (in French), my travels in figures; on [/talks](/en/talks/), the videos not filed yet; automatic posting to Mastodon and Bluesky is paused.
 - **27 November**: delegated [IndieAuth](https://indieauth.net/) sign-in, [planning-equipes](/en/projects/#planning-equipes) project card.
