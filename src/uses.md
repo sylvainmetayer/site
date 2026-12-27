@@ -46,7 +46,7 @@ Les services qui y tournent, presque tous derrière une authentification unique 
 - **Médias** : [Jellyfin](https://jellyfin.org/).
 - **Lecture** : [FreshRSS](https://freshrss.org/) pour les flux, [Karakeep](https://karakeep.app/) pour les favoris.
 - **Documents** : [BookStack](https://www.bookstackapp.com/) en wiki, [Stirling-PDF](https://www.stirlingpdf.com/) pour les PDF.
-- **Maison** : [KitchenOwl](https://kitchenowl.org/) pour les courses et les recettes, [Homebox](https://homebox.software/) pour l'inventaire, [Wishlist](https://github.com/cmintey/wishlist) pour les listes de cadeaux.
+- **Maison** : [KitchenOwl](https://kitchenowl.org/) pour les courses et les recettes, [Wishlist](https://github.com/cmintey/wishlist) pour les listes de cadeaux.
 - **Voyages** : [TREK](https://github.com/liketrek/TREK).
 - **Réseau** : [Blocky](https://0xerr0r.github.io/blocky/), le DNS de la maison, qui bloque publicités et traqueurs.
 - **Supervision** : [Beszel](https://beszel.dev/) pour les machines, [VictoriaLogs](https://docs.victoriametrics.com/victorialogs/) pour les logs, [Uptime Kuma](https://uptime.kuma.pet/) pour la disponibilité, [Speedtest Tracker](https://github.com/alexjustesen/speedtest-tracker) pour la connexion, et [ntfy](https://ntfy.sh/) pour les notifications.

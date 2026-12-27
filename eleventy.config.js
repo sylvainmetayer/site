@@ -5,14 +5,15 @@ import matter from 'gray-matter';
 import markdownIt from 'markdown-it';
 import QRCode from 'qrcode';
 import rssPlugin from '@11ty/eleventy-plugin-rss';
-import pluginTOC from 'eleventy-plugin-toc';
 
 import filters from './src/11ty/filters/index.js';
 import baseline from './src/11ty/shortcodes/baseline.js';
 import youtube from './src/11ty/shortcodes/youtube.js';
 import { mastodonAccount } from './src/11ty/fediverse.js';
 import { bars, countByYear } from './src/11ty/today.js';
-import { worldMap } from './src/11ty/world-map.js';
+import { cityMap, cityName, sessionCities, worldMap } from './src/11ty/world-map.js';
+import { searchWords } from './src/11ty/search-words.js';
+import { toc } from './src/11ty/toc.js';
 import parseTransform from './src/transforms/parse-transform.js';
 import markdownLibrary from './src/utils/markdown.js';
 import site from './src/_data/site.json' with { type: 'json' };
@@ -185,6 +186,9 @@ export default function eleventyConfig(config) {
   config.addFilter('bars', bars);
   // SVG world map of /pays/, the countries ({ code }) of the list filled
   config.addFilter('worldMap', countries => worldMap(countries.map(country => country.code)));
+  // Map and names of the cities of the talks
+  config.addFilter('talksMap', (talks, lang) => cityMap(sessionCities(talks), lang));
+  config.addFilter('talkCities', (talks, lang) => sessionCities(talks).map(city => cityName(city.address, lang)));
   // 23979 → « 23 979 », French thousands separator
   config.addFilter('number', value => Math.round(value).toLocaleString('fr-FR'));
 
@@ -324,6 +328,9 @@ export default function eleventyConfig(config) {
     return posts.filter(post => baseSlug(post.fileSlug) !== slug && link.test(post.rawInput));
   });
 
+  // Words of the body of a page, for the search index
+  config.addFilter('searchWords', searchWords);
+
   // Slug shared by an entry and its translation: anchors, search index
   config.addFilter('baseSlug', baseSlug);
 
@@ -339,11 +346,7 @@ export default function eleventyConfig(config) {
   });
 
   config.addPlugin(rssPlugin);
-  config.addPlugin(pluginTOC, {
-    tags: ['h2', 'h3'],
-    wrapper: 'div',
-    wrapperClass: 'toc-nav'
-  });
+  config.addFilter('toc', toc);
 
   config.setLibrary('md', markdownLibrary);
 

@@ -133,6 +133,9 @@ content:
       - { name: stack, label: Technologies, type: string, list: true }
       - { name: repo, label: Dépôt, type: string }
       - { name: article, label: Article associé, type: string, description: "Chemin de l'article, ex. /article/ansible/ (en anglais /en/article/… s'il est traduit)" }
+      - { name: points, label: Points forts, type: string, list: true, description: "Remplis, ils donnent au projet sa propre page, /projets/<slug>/." }
+      - { name: screenshot, label: Capture d'écran, type: string, description: "Chemin de l'image, ex. /images/projects/ardoise-fr.webp, montrée sur la page du projet." }
+      - { name: screenshotAlt, label: Texte alternatif de la capture, type: string }
       - { name: featured, label: Afficher sur l'accueil, type: boolean, default: false }
       - { name: body, component: body, label: Description }
 

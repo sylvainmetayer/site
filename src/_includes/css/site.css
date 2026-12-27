@@ -1118,7 +1118,7 @@ a abbr[title] {
 }
 
 /* Decorative arrows (← → ↓) drawn in CSS: a text node made only of a symbol
-   cannot be checked for contrast by axe (pa11y-ci), and screen readers skip
+   cannot be checked for contrast by axe (pa11y), and screen readers skip
    generated content with an empty alternative text */
 .arrow::before {
   content: attr(data-arrow);
@@ -1360,6 +1360,233 @@ a abbr[title] {
 .prose img {
   display: block;
   border-radius: var(--radius);
+}
+
+/* Command line of /terminal/ (src/js/terminal.js), dark in both themes like the code blocks */
+.terminal {
+  margin-block: 1.4rem;
+  padding: 1rem;
+  border: 1px solid var(--code-line);
+  border-radius: var(--radius);
+  background: var(--code-bg);
+  color: var(--code-fg);
+  font: 400 0.88rem/1.6 var(--mono);
+}
+
+/* Dark theme colours inside, the light ones are under 3:1 on the box. Not on the box
+   itself: its focus ring is drawn on the page */
+.terminal > * {
+  --accent: #62acff;
+  --visited: #c49bff;
+}
+
+.terminal-output {
+  max-height: 60vh;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.terminal-typed {
+  color: var(--code-muted);
+}
+
+.terminal :is(a, button) {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* The ring around the whole box: around the field, it would cover the last links */
+.terminal:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.terminal input:focus-visible {
+  outline: none;
+}
+
+.terminal form {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.terminal input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+/* Map of the homelab (partials/homelab-map.njk): four machines side by side,
+   between the way in and the backups */
+.homelab-map {
+  margin-block: 0.8rem 2rem;
+  font: 400 0.8rem/1.4 var(--mono);
+  text-align: center;
+}
+
+.homelab-map .row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.homelab-map .machine {
+  display: block;
+  width: min(14rem, 60%);
+  margin-inline: auto;
+  padding: 0.6rem 0.3rem;
+  border: 1.5px solid var(--muted);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.homelab-map .row .machine {
+  width: calc(100% - 0.6rem);
+}
+
+.homelab-map .machine:hover {
+  border-color: var(--accent);
+}
+
+.homelab-map strong,
+.homelab-map small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.homelab-map small,
+.homelab-map .edge {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.homelab-map .visitor::after {
+  content: '';
+  display: block;
+  width: 0;
+  height: 1.6rem;
+  margin: 0.2rem auto 0;
+  border-left: 2px solid var(--accent);
+}
+
+.prose .homelab-map p {
+  max-width: none;
+  margin: 0;
+}
+
+/* The left border is the line in the middle, the label sits on its right */
+.prose .homelab-map .edge {
+  margin-left: calc(50% - 1px);
+  padding: 0.35rem 0.6rem;
+  border-left: 2px solid var(--accent);
+  text-align: left;
+}
+
+.homelab-map .backups.edge {
+  border-left: 2px dashed var(--muted);
+}
+
+.homelab-map svg {
+  display: block;
+  width: 100%;
+  height: 1.6rem;
+  overflow: visible;
+}
+
+.homelab-map path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.homelab-map .backups path {
+  stroke: var(--muted);
+  stroke-dasharray: 5 5;
+}
+
+/* On a phone, four boxes side by side break their words: two by two, and the
+   branches give way to a straight line */
+@media (max-width: 34rem) {
+  .homelab-map .row {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 0.6rem;
+  }
+
+  .homelab-map svg {
+    width: 0;
+    margin-inline: auto;
+    border-left: 2px solid var(--accent);
+  }
+
+  .homelab-map svg.backups {
+    border-left: 2px dashed var(--muted);
+  }
+
+  .homelab-map path {
+    display: none;
+  }
+}
+
+.homelab-hosts > div {
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.homelab-hosts > div:target {
+  border-top-color: var(--accent);
+}
+
+.homelab-hosts dt {
+  font: 600 1rem/1.5 var(--mono);
+}
+
+.homelab-hosts dt small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.homelab-hosts dd {
+  margin: 0;
+}
+
+.homelab-hosts .chips {
+  margin-top: 0.6rem;
+  padding-left: 0;
+}
+
+.homelab-hosts .chips li {
+  margin: 0;
+}
+
+/* Screenshot of a project page, a phone one kept shorter than the window */
+.prose .screenshot {
+  margin-block: 1.6rem;
+}
+
+.prose .screenshot img {
+  width: auto;
+  max-height: 36rem;
+  border: 1px solid var(--line);
+}
+
+/* 88x31-style club badges on /green/, side by side at their own size */
+.prose .badges img {
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: 0;
 }
 
 .prose figure img {
@@ -1744,6 +1971,56 @@ a abbr[title] {
   }
 
   .world-map .visited {
+    fill: CanvasText;
+  }
+}
+
+/* Cities of the talks (/talks/, src/11ty/world-map.js). Left out of pa11y
+   (scripts/check-a11y.mjs): axe cannot tell the background of SVG text; decorative, the
+   caption names the cities */
+.talks-map {
+  max-width: 34rem;
+  margin: 0.8rem 0 0;
+}
+
+.talks-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.talks-map path {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.talks-map circle {
+  fill: var(--accent);
+}
+
+.talks-map text {
+  fill: var(--fg);
+  font: 500 20px/1 var(--mono);
+}
+
+.talks-map figcaption {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (forced-colors: active) {
+  .talks-map path {
+    forced-color-adjust: none;
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  .talks-map circle,
+  .talks-map text {
     fill: CanvasText;
   }
 }

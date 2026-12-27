@@ -13,7 +13,7 @@ noToc: false
 aiAssisted: true
 ---
 
-[Sources (GitHub)](https://github.com/sylvainmetayer/kdrive-version-cleaner) [Dernière version](https://github.com/sylvainmetayer/kdrive-version-cleaner/releases/latest)
+[Le site de kdvc](https://kdvc.sylvain.dev/) [Sources (GitHub)](https://github.com/sylvainmetayer/kdrive-version-cleaner) [Dernière version](https://github.com/sylvainmetayer/kdrive-version-cleaner/releases/latest)
 
 ## Le besoin
 
@@ -60,7 +60,7 @@ Le plus simple est de passer par [mise](https://mise.jdx.dev) :
 mise use -g github:sylvainmetayer/kdrive-version-cleaner
 ```
 
-Des binaires pour Linux, macOS et Windows sont aussi disponibles sur la [page des releases](https://github.com/sylvainmetayer/kdrive-version-cleaner/releases/latest).
+Le [guide d'installation](https://kdvc.sylvain.dev/installer-kdvc/) détaille chaque système. Des binaires pour Linux, macOS et Windows sont aussi disponibles sur la [page des releases](https://github.com/sylvainmetayer/kdrive-version-cleaner/releases/latest).
 
 Il faudra ensuite créer un [token d'API Infomaniak](https://manager.infomaniak.com/v3/ng/profile/user/token/list) avec le scope `drive` (et `accounts` pour que l'outil trouve vos comptes tout seul), puis l'exporter dans `KDRIVE_TOKEN`. Le [README](https://github.com/sylvainmetayer/kdrive-version-cleaner#readme) détaille le reste.
 

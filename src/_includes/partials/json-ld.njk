@@ -30,6 +30,8 @@
   {%- set crumbs = [{ name: 'palette.home' | t, url: base + langPrefix + '/' }] -%}
   {%- if isArticle -%}
     {%- set crumbs = (crumbs.push({ name: 'posts.title' | t, url: base + langPrefix + '/articles/' }), crumbs) -%}
+  {%- elif page.url.startsWith('url.projects' | t) and page.url != ('url.projects' | t) -%}
+    {%- set crumbs = (crumbs.push({ name: 'projects.title' | t, url: base + ('url.projects' | t) }), crumbs) -%}
   {%- elif page.url.startsWith('/notes/') and page.url != '/notes/' -%}
     {%- set crumbs = (crumbs.push({ name: 'Notes', url: base + '/notes/' }), crumbs) -%}
   {%- endif -%}

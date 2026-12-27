@@ -1,0 +1,70 @@
+{
+  "hosts": [
+    {
+      "id": "pangolin",
+      "name": "Pangolin",
+      "where": "Hetzner",
+      "role": "La seule porte d'entrée : elle reçoit toutes les requêtes et les fait descendre par un tunnel jusqu'à la bonne machine.",
+      "role_en": "The only way in: it receives every request and sends it down a tunnel to the right machine.",
+      "apps": [{ "name": "Pangolin", "url": "https://github.com/fosrl/pangolin" }]
+    },
+    {
+      "id": "docker",
+      "name": "VM Docker",
+      "name_en": "Docker VM",
+      "where": "Maison, Proxmox",
+      "where_en": "Home, Proxmox",
+      "role": "La plupart des services tournent ici, chacun avec Docker Compose.",
+      "role_en": "Most services run here, each with Docker Compose.",
+      "apps": [
+        { "name": "Nextcloud", "url": "https://nextcloud.com/" },
+        { "name": "FreshRSS", "url": "https://freshrss.org/" },
+        { "name": "Karakeep", "url": "https://karakeep.app/" },
+        { "name": "BookStack", "url": "https://www.bookstackapp.com/" },
+        { "name": "TREK", "url": "https://github.com/liketrek/TREK" },
+        { "name": "Wishlist", "url": "https://github.com/cmintey/wishlist" },
+        { "name": "Beszel", "url": "https://beszel.dev/" },
+        { "name": "VictoriaLogs", "url": "https://docs.victoriametrics.com/victorialogs/" },
+        { "name": "Speedtest Tracker", "url": "https://github.com/alexjustesen/speedtest-tracker" }
+      ]
+    },
+    {
+      "id": "pi",
+      "name": "Raspberry Pi",
+      "where": "Maison",
+      "where_en": "Home",
+      "role": "Les photos.",
+      "role_en": "Photos.",
+      "apps": [{ "name": "Immich", "url": "https://immich.app/" }]
+    },
+    {
+      "id": "nas",
+      "name": "NAS Ugreen",
+      "name_en": "Ugreen NAS",
+      "where": "Maison",
+      "where_en": "Home",
+      "role": "Les films et les séries, sans accès public.",
+      "role_en": "Films and series, with no public access.",
+      "apps": [{ "name": "Jellyfin", "url": "https://jellyfin.org/" }]
+    },
+    {
+      "id": "flip",
+      "name": "flip",
+      "where": "Hetzner",
+      "role": "Mes propres applications en production.",
+      "role_en": "My own applications in production.",
+      "apps": [
+        { "name": "planning-equipes", "url": "https://github.com/sylvainmetayer/planning-equipes" },
+        { "name": "promptoramix", "url": "https://github.com/sylvainmetayer/promptoramix" }
+      ]
+    },
+    {
+      "id": "storage",
+      "name": "Storage Box",
+      "where": "Hetzner",
+      "role": "Les sauvegardes de chaque application, envoyées toutes les nuits par Borgmatic.",
+      "role_en": "The backups of every application, sent each night by Borgmatic.",
+      "apps": [{ "name": "Borgmatic", "url": "https://torsion.org/borgmatic/" }]
+    }
+  ]
+}

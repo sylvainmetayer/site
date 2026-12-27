@@ -209,3 +209,10 @@ Breizh
 pyenv
 tfenv
 pipx
+promptoramix
+Linkx
+Marmelab
+MoneyBuster
+ardoise
+Borgmatic
+Cospend

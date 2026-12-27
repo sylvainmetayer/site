@@ -1,0 +1,32 @@
+{# Page of a project with `points` (src/projets/projets.11tydata.js) #}
+{% extends 'layouts/base.njk' %}
+{% from 'partials/macros.njk' import breadcrumb, repoStats with context %}
+
+{% block content %}
+{% set github = githubRepos[repo] %}
+<article class="post" aria-labelledby="page-title">
+  <header class="post-head">
+    {{ breadcrumb([{ name: 'projects.dir' | t | replace('/', ''), url: 'url.projects' | t }], page.fileSlug | baseSlug) }}
+    <h1 id="page-title">{{ title }}</h1>
+    <ul class="meta">
+      <li>{{ year }}</li>
+      {% if github.release %}<li><a href="{{ github.release.url }}">{{ 'projects.release' | t({ name: github.release.name, date: github.release.date | date('LL') }) }}</a></li>{% endif %}
+      {% if repo %}<li><a href="{{ repo }}">{{ 'projects.sources' | t }}</a></li>{% endif %}
+      {% if article %}
+        {% set linked = article | localLink(collections.all) %}
+        <li><a href="{{ linked.url }}"{% if linked.lang != lang %} hreflang="{{ linked.lang }}"{% endif %}>article</a>{% if linked.lang != lang %} <span class="post-lang">{{ 'lang.inFrench' | t }}</span>{% endif %}</li>
+      {% endif %}
+    </ul>
+    {{ repoStats(repo) }}
+    {% if stack %}<ul class="chips">{% for tech in stack %}<li>{{ tech }}</li>{% endfor %}</ul>{% endif %}
+  </header>
+  <div class="prose">
+    {{ content | safe }}
+    <h2 id="points">{{ 'projects.points' | t }}</h2>
+    <ul>{% for point in points %}<li>{{ point }}</li>{% endfor %}</ul>
+    {% if translationKey == 'projets:homelab' %}{% include 'partials/homelab-map.njk' %}{% endif %}
+    {% if screenshot %}<div class="screenshot"><img src="{{ screenshot }}" alt="{{ screenshotAlt }}"></div>{% endif %}
+    <p><a href="{{ 'url.projects' | t }}">{{ 'projects.all' | t }}</a></p>
+  </div>
+</article>
+{% endblock %}

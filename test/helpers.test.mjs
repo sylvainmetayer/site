@@ -1,6 +1,8 @@
 // Unit tests of the build helpers: npm test (node --test)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import matter from 'gray-matter';
 import { wrap } from '../src/11ty/og-image.js';
 import { mastodonAccount } from '../src/11ty/fediverse.js';
 import { pangolinHeaders } from '../src/11ty/pangolin.js';
@@ -9,9 +11,12 @@ import check from '../src/11ty/front-matter.js';
 import { frenchCountries } from '../src/11ty/countries.js';
 import { concerts } from '../src/11ty/concerts.js';
 import { pastTrips, tripCountries } from '../src/11ty/trips.js';
-import { countryAt, worldMap } from '../src/11ty/world-map.js';
+import { CITIES, countryAt, sessionCities, worldMap } from '../src/11ty/world-map.js';
+import talks from '../src/_data/talks.json' with { type: 'json' };
 import { bars, countByYear, dawarichStats, lastMonths } from '../src/11ty/today.js';
 import { playlistVideos } from '../src/11ty/playlist.js';
+import { searchWords } from '../src/11ty/search-words.js';
+import { toc } from '../src/11ty/toc.js';
 import { JSDOM } from 'jsdom';
 import { videoLength } from '../src/11ty/shortcodes/youtube.js';
 import { markAbbreviations } from '../src/transforms/abbreviations.js';
@@ -314,4 +319,41 @@ test('missingVariables: an empty variable stops the production build only', asyn
   assert.equal(missingVariables('trek', ['A'], { CF_PAGES: '1', CF_PAGES_BRANCH: 'feat' }), true);
   assert.throws(() => missingVariables('trek', ['A'], { A: ' \n', ...production }), /empty or missing: A/);
   assert.equal(missingVariables('trek', ['A'], {}), true);
+});
+
+test('searchWords: words of the page once, without accents, tags nor link targets', () => {
+  assert.equal(searchWords('Récupérer un `mysqldump`, [récupérer](https://caché.example/chemin) {# secret #}{{ global.url }}'), 'recuperer mysqldump');
+  assert.equal(searchWords('Un <a href="/x/">lien</a> vers https://exemple.fr/page <!-- todo --> docker-compose.yml.'), 'lien vers docker-compose.yml');
+  assert.equal(searchWords('Merci <3\nnœud <<< fin > ok {% raw %}{% fa_svg %}{% endraw %}'), 'merci noeud fin fa_svg');
+  assert.equal(searchWords(''), '');
+});
+
+test('projects: a page (`points`) exists in both languages, with its screenshot', () => {
+  const read = file => matter(readFileSync(`src/projets/${file}`, 'utf8')).data;
+  for (const file of readdirSync('src/projets').filter(name => name.endsWith('.md') && !name.endsWith('.en.md'))) {
+    const translation = file.replace('.md', '.en.md');
+    const [french, english] = [read(file), existsSync(`src/projets/${translation}`) ? read(translation) : {}];
+    assert.equal(french.points?.length ?? 0, english.points?.length ?? 0, file);
+    for (const { screenshot, screenshotAlt } of [french, english]) {
+      assert.ok(!screenshot || (existsSync(`src${screenshot}`) && screenshotAlt), `${file}: screenshot`);
+    }
+  }
+});
+
+test('talks: every city of a session has its place on the map', () => {
+  const cities = sessionCities(talks.talks);
+  assert.ok(cities.length);
+  assert.deepEqual(cities.map(city => city.address).filter(address => !CITIES[address]), []);
+});
+
+test('toc: h3 under the h2 before it, headings without id or text and comments left out, text kept escaped', () => {
+  assert.equal(toc('<p>no heading</p><h2>no id</h2>'), undefined);
+  assert.equal(
+    toc('<h3 id="intro">Intro</h3><h2 id="a" tabindex="-1"><a href="#a">A &amp; <code>b</code></a></h2><h3 id="a1">A1 #2<sup class="footnote-ref"><a href="#fn1">1</a></sup></h3><h4 id="deep">Deep</h4><h2 id="b">B</h2>'),
+    '<div class="toc-nav"><ol><li><a href="#intro">Intro</a></li><li><a href="#a">A &amp; b</a><ol><li><a href="#a1">A1 #2</a></li></ol></li><li><a href="#b">B</a></li></ol></div>'
+  );
+  assert.equal(
+    toc('<h2 id="a">A</h2><!-- <h2 id="old">Old</h2> --><h2><img></h2><h3 id=\'b\'>B</h3><h2 id="-1"><img></h2>'),
+    '<div class="toc-nav"><ol><li><a href="#a">A</a></li><li><a href="#b">B</a></li></ol></div>'
+  );
 });

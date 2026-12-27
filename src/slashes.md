@@ -15,6 +15,7 @@ Les [slash pages](https://slashpages.net/) de ce site : des pages à l'adresse c
 - [/blogroll](/blogroll/) : les sites que je suis.
 {% endif -%}
 - [/changelog](/changelog/) : les grands changements du site.
+- [/cli](/cli) : le site dans un terminal, avec `curl -L sylvain.dev/cli`.
 - [/colophon](/sous-le-capot/) : comment ce site est fait.
 {% if setlistfm.length -%}
 - [/concerts](/concerts/) : les concerts auxquels j'ai assisté.
@@ -47,6 +48,7 @@ Les [slash pages](https://slashpages.net/) de ce site : des pages à l'adresse c
 - [/since](/since/) : depuis combien de temps.
 - [/sitemap](/plan/) : toutes les pages du site.
 - [/speaking](/talks/) : mes talks.
+- [/terminal](/terminal/) : le site en ligne de commande, dans le navigateur.
 {% if collections.notes.length -%}
 - [/til](/notes/) : des notes courtes, ce que j'apprends au fil des jours.
 {% endif -%}
