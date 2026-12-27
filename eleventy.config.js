@@ -5,7 +5,6 @@ import matter from 'gray-matter';
 import markdownIt from 'markdown-it';
 import QRCode from 'qrcode';
 import rssPlugin from '@11ty/eleventy-plugin-rss';
-import pluginTOC from 'eleventy-plugin-toc';
 
 import filters from './src/11ty/filters/index.js';
 import baseline from './src/11ty/shortcodes/baseline.js';
@@ -14,6 +13,7 @@ import { mastodonAccount } from './src/11ty/fediverse.js';
 import { bars, countByYear } from './src/11ty/today.js';
 import { cityMap, cityName, sessionCities, worldMap } from './src/11ty/world-map.js';
 import { searchWords } from './src/11ty/search-words.js';
+import { toc } from './src/11ty/toc.js';
 import parseTransform from './src/transforms/parse-transform.js';
 import markdownLibrary from './src/utils/markdown.js';
 import site from './src/_data/site.json' with { type: 'json' };
@@ -346,11 +346,7 @@ export default function eleventyConfig(config) {
   });
 
   config.addPlugin(rssPlugin);
-  config.addPlugin(pluginTOC, {
-    tags: ['h2', 'h3'],
-    wrapper: 'div',
-    wrapperClass: 'toc-nav'
-  });
+  config.addFilter('toc', toc);
 
   config.setLibrary('md', markdownLibrary);
 
