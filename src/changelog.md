@@ -3,7 +3,7 @@ title: Changelog
 permalink: /changelog/
 layout: layouts/page.njk
 translationKey: changelog
-updated: 2026-12-01
+updated: 2026-12-27
 redirect_from: /log/
 metaDesc: "Les grands changements de sylvain.dev, des plus récents aux plus anciens."
 ---
@@ -12,6 +12,11 @@ Les grands changements du site. Le détail est dans [l'historique git]({{ global
 
 ## 2026
 
+- **27 décembre** : le site en ligne de commande sur [/terminal](/terminal/) ; une page par projet, et un schéma cliquable de [mon homelab](/projets/homelab/) ; sur [/talks](/talks/), la carte des villes où j'ai parlé.
+- **26 décembre** : le site se lit aussi avec `curl -L sylvain.dev/cli` ; la palette <kbd>Ctrl</kbd>+<kbd>K</kbd> cherche dans le texte des pages ; fiches des projets [ardoise](/projets/ardoise/) et [promptoramix](/projets/promptoramix/).
+- **11 décembre** : un bandeau en tête des articles rédigés avec l'aide d'une IA.
+- **6 décembre** : sous chaque article, répondre par e-mail ou sur LinkedIn et copier le texte en Markdown ; un clin d'œil caché au clavier.
+- **3 décembre** : pages [/today](/today/), ce que je fais en chiffres, et /pays, les pays où je suis passé ; un résumé en deux ou trois points en tête des nouveaux articles.
 - **1er décembre** : temps de lecture plus juste, en-tête qui ne bouge plus au chargement.
 - **30 novembre** : page /voyages, mes voyages en chiffres ; sur [/talks](/talks/), les vidéos pas encore rangées ; la publication automatique sur Mastodon et Bluesky est en pause.
 - **27 novembre** : connexion [IndieAuth](https://indieauth.net/) déléguée, fiche du projet [planning-equipes](/projets/#planning-equipes).
