@@ -9,6 +9,8 @@
 {#- Every other page of the language (the list of the sitemap), slash pages included: also found by its path and its aliases -#}
 {%- set listed = [langPrefix + '/'] -%}
 {%- for item in navigation.items %}{% set listed = (listed.push(item.url), listed) %}{% endfor -%}
+{#- A project page is listed once, as a project (below) -#}
+{%- for project in collections.projets | translated(collections.all) %}{% set listed = (listed.push(project.url), listed) %}{% endfor -%}
 {%- for item in collections.all | sitePages(lang) -%}
   {%- if item.url not in listed -%}
     {%- set entries = (entries.push({ t: item.data.title, u: item.url, k: 'page', s: [item.url].concat(item.data.redirect_from or []) | join(' '), b: (item.rawInput | searchWords) if '.md' in item.inputPath else '' }), entries) -%}
@@ -25,7 +27,7 @@
   {%- set entries = (entries.push({ t: talk.title, u: langPrefix + '/talks/#' + (talk.title | slugify), k: 'talk', d: 'talks.sessions' | t({ count: talk.sessions | length }), s: talk.sessions | uniqueValues('event') | join(' ') }), entries) -%}
 {%- endfor -%}
 {%- for project in collections.projets | translated(collections.all) -%}
-  {%- set entries = (entries.push({ t: project.data.title, u: ('url.projects' | t) + '#' + (project.fileSlug | baseSlug), k: 'palette.kindProject' | t, d: project.data.year, s: (project.data.stack or []) | join(' ') }), entries) -%}
+  {%- set entries = (entries.push({ t: project.data.title, u: project.url or (('url.projects' | t) + '#' + (project.fileSlug | baseSlug)), k: 'palette.kindProject' | t, d: project.data.year, s: (project.data.stack or []) | join(' '), b: (project.rawInput + ' ' + ((project.data.points or []) | join(' '))) | searchWords }), entries) -%}
 {%- endfor -%}
 {%- for tag in collections.posts | postTags -%}
   {%- set entries = (entries.push({ t: '#' + tag, u: '/tags/' + tag + '/', k: 'tag' }), entries) -%}
