@@ -35,14 +35,14 @@ jobs:
 
       # Ces pages disparaissent sans bruit quand leur source ne répond pas au
       # build (clé révoquée, API en panne) : le job passe au rouge, et le log
-      # du build Cloudflare Pages dit pourquoi (« [setlistfm] … », « [trek] … »).
+      # du build Cloudflare Pages dit pourquoi (« [setlistfm] … », « [trek] … », « [freshrss] … »).
       # shortcut: attente fixe de 10 minutes, le build en prend 2 ; interroger l'API Pages si ça ne suffit plus.
       - name: Check the pages fed at build time
         run: |
           triggered=$(date -u +%F)
           sleep 600
           missing=0
-          for path in /concerts/ /voyages/; do
+          for path in /concerts/ /voyages/ /blogroll/; do
             code=$(curl --silent --max-time 30 --retry 3 --retry-delay 10 --output /dev/null --write-out '%{http_code}' "https://www.sylvain.dev$path")
             echo "$path $code"
             if [ "$code" != 200 ]; then

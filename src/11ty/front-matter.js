@@ -1,6 +1,7 @@
 // Front matter checks of the articles (eleventyDataSchema, src/posts/posts.11tydata.js):
 // a typo in the CMS or in a file fails the build with the field and the reason,
-// instead of a silently broken page.
+// instead of a silently broken page. A field left empty in the CMS counts as absent,
+// except `draft`: it would publish the article.
 const isUrl = value => /^https?:\/\/\S+$/.test(value);
 const isPath = value => typeof value === 'string' && value.startsWith('/');
 
@@ -9,7 +10,7 @@ const RULES = {
   page: value => !Number.isNaN(value.date.getTime()) || 'date invalide',
   tags: value => value === undefined || (Array.isArray(value) && value.every(tag => /^[\p{Ll}\p{N}-]+$/u.test(tag))) || 'liste de mots en minuscules, sans espace',
   excerpt: value => value === undefined || typeof value === 'string' || 'texte',
-  tldr: value => value === undefined || (Array.isArray(value) && value.length > 0 && value.every(point => typeof point === 'string' && point.trim() !== '')) || 'liste de phrases',
+  tldr: value => value === undefined || (Array.isArray(value) && value.every(point => typeof point === 'string' && point.trim() !== '')) || 'liste de phrases',
   draft: value => value === undefined || typeof value === 'boolean' || 'true ou false',
   aiAssisted: value => value === undefined || typeof value === 'boolean' || 'true ou false',
   star: value => value === undefined || typeof value === 'boolean' || 'true ou false',
@@ -24,7 +25,7 @@ const RULES = {
 
 export default function checkPostFrontMatter(data) {
   const errors = Object.entries(RULES)
-    .map(([field, rule]) => [field, rule(data[field])])
+    .map(([field, rule]) => [field, rule(field !== 'draft' && (data[field] === '' || data[field] === null) ? undefined : data[field])])
     .filter(([, result]) => result !== true)
     .map(([field, reason]) => `${field === 'page' ? 'date' : field} : ${reason}`);
   // Without a date the article is never published (isLive, posts.11tydata.js),

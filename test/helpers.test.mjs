@@ -8,6 +8,7 @@ import { mastodonAccount } from '../src/11ty/fediverse.js';
 import { pangolinHeaders } from '../src/11ty/pangolin.js';
 import markdown from '../src/utils/markdown.js';
 import check from '../src/11ty/front-matter.js';
+import { targetPath } from '../src/11ty/target-path.js';
 import { frenchCountries } from '../src/11ty/countries.js';
 import { concerts } from '../src/11ty/concerts.js';
 import { pastTrips, tripCountries } from '../src/11ty/trips.js';
@@ -59,9 +60,18 @@ test('checkPostFrontMatter: names every invalid field', () => {
   assert.throws(() => check({ title: 'Date vide', date: null, page }), /date : obligatoire/);
   assert.doesNotThrow(() => check({ title: 'Brouillon sans date', draft: true, page }));
   assert.doesNotThrow(() => check({ title: 'En bref', date: page.date, page, tldr: ['Un point.', 'Un autre.'] }));
+  assert.doesNotThrow(() => check({ title: 'Champs vides du CMS', date: page.date, page, tldr: [], tags: [], short: '', series: '', canonical: '', original: null }));
   assert.throws(() => check({ title: 'En bref', date: page.date, page, tldr: 'pas une liste' }), /tldr : liste de phrases/);
+  assert.throws(() => check({ title: 'Brouillon ?', date: page.date, page, draft: null }), /draft : true ou false/);
   assert.throws(() => check({ title: 'IA', date: page.date, page, aiAssisted: 'oui' }), /aiAssisted : true ou false/);
   assert.throws(() => check({ title: '', date: page.date, page, tags: ['Bad Tag'], canonical: 'dev.to/x' }), /title.*tags.*canonical/);
+});
+
+test('targetPath: old URLs and short links lead to their article, whatever the host', () => {
+  assert.equal(targetPath('https://www.sylvain.dev/s/kdvc'), '/article/kdrive-version-cleaner/');
+  assert.equal(targetPath('https://sylvain.dev/blog/l-effet-parthenay/'), '/article/l-effet-parthenay/');
+  assert.equal(targetPath('https://www.sylvain.dev/article/ansible'), '/article/ansible/');
+  assert.equal(targetPath('not a url'), null);
 });
 
 test('videoLength: clock on the thumbnail, words for screen readers', () => {

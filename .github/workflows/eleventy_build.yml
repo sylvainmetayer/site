@@ -2,14 +2,16 @@ name: CI
 
 # Un seul build de production, puis les contrôles sur ce même dist/ :
 # liens et CV (build), HTML valide (html), accessibilité WCAG 2 AA (accessibility).
+# pull_request, et non push sur les branches : une PR venue d'un fork a aussi ses contrôles.
 on:
   push:
-    branches-ignore: [badges]
+    branches: [main]
+  pull_request:
 
 permissions:
   contents: read
 
-# Un push remplace le run précédent de la même branche ; sur main, chaque
+# Un push remplace le run précédent de la même PR ; sur main, chaque
 # commit a son propre groupe (sinon un run en attente serait annulé par le
 # suivant) et garde son run jusqu'au bout.
 concurrency:
