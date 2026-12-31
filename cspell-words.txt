@@ -205,6 +205,10 @@ Timefold
 décommenter
 Webring
 tldr
+Breizh
+pyenv
+tfenv
+pipx
 promptoramix
 Linkx
 Marmelab
