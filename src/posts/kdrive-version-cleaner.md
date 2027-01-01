@@ -34,7 +34,7 @@ En revanche, Infomaniak propose une [API](https://developer.infomaniak.com/docs/
 - une recherche par nom, extension, taille ou nombre de versions
 - le journal des suppressions, exportable en CSV
 
-Pour faire le ménage, on sélectionne un fichier ou un dossier, et on choisit une règle : garder les N dernières versions, supprimer celles de plus de X jours, ou tout supprimer sauf la version courante.
+Pour [faire le ménage](https://kdvc.sylvain.dev/supprimer-anciennes-versions-kdrive/), on sélectionne un fichier ou un dossier, et on choisit une règle : garder les N dernières versions, supprimer celles de plus de X jours, ou tout supprimer sauf la version courante.
 
 ## Supprimer, oui, mais pas n'importe quoi
 
