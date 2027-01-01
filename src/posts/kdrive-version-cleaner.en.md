@@ -12,7 +12,7 @@ noToc: false
 aiAssisted: true
 ---
 
-[kdvc website (in French)](https://kdvc.sylvain.dev/) [Sources (GitHub)](https://github.com/sylvainmetayer/kdrive-version-cleaner) [Latest release](https://github.com/sylvainmetayer/kdrive-version-cleaner/releases/latest)
+[kdvc website](https://kdvc.sylvain.dev/en/) [Sources (GitHub)](https://github.com/sylvainmetayer/kdrive-version-cleaner) [Latest release](https://github.com/sylvainmetayer/kdrive-version-cleaner/releases/latest)
 
 ## The need
 
