@@ -6,6 +6,7 @@ import markdownIt from 'markdown-it';
 import QRCode from 'qrcode';
 import rssPlugin from '@11ty/eleventy-plugin-rss';
 
+import indexnow from './src/11ty/indexnow.js';
 import filters from './src/11ty/filters/index.js';
 import baseline from './src/11ty/shortcodes/baseline.js';
 import youtube from './src/11ty/shortcodes/youtube.js';
@@ -17,6 +18,7 @@ import { toc } from './src/11ty/toc.js';
 import parseTransform from './src/transforms/parse-transform.js';
 import markdownLibrary from './src/utils/markdown.js';
 import site from './src/_data/site.json' with { type: 'json' };
+import helpers from './src/_data/helpers.js';
 import i18n from './src/_data/i18n.js';
 import { DEFAULT_LANG, baseSlug, isEnglishFile, otherLang, translationIndex, urlIndex } from './src/11ty/i18n.js';
 
@@ -270,6 +272,8 @@ export default function eleventyConfig(config) {
       writeFileSync(`${directories.output}${path.slice(1).replace(/^js\/(.+)\.js$/, `js/v/$1.${hash}.js`)}`, minify(readFileSync(`src${path}`, 'utf8'), 'js'));
     }
   });
+
+  config.on('eleventy.after', ({ directories }) => indexnow(directories.output, helpers.url()));
 
   // Size in kilobytes of a file of the site, rounded up: '/uploads/CV-METAYER-Sylvain.pdf' -> 87
   config.addFilter('fileSizeKb', path => Math.ceil(statSync(`src${path}`).size / 1024));
