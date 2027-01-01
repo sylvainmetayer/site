@@ -1,6 +1,7 @@
 // IndexNow tells Bing (and the assistants that rely on it) which pages are new or changed.
 // shortcut: only a new <lastmod> counts as a change; a page without lastmod is announced once, when it is created.
 // shortcut: sent during the build, a minute before the deployment is live; send it after the deployment if Bing reads too early.
+// shortcut: a failed send is not retried: the next build sees these pages as live; keep the last announced state elsewhere if sends often fail.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 // Public by design: IndexNow reads it back at /<key>.txt.
@@ -12,6 +13,8 @@ const entries = (xml) =>
 /** URLs of the built sitemap missing from the live one, or whose lastmod changed. */
 export function changedUrls(built, live) {
   const before = entries(live);
+  // A 200 that is not a sitemap would announce the whole site
+  if (!before.size) throw new Error('live sitemap: no <url>');
   return [...entries(built)].filter(([loc, lastmod]) => !before.has(loc) || before.get(loc) !== lastmod).map(([loc]) => loc);
 }
 
@@ -30,6 +33,7 @@ export default async function indexnow(output, origin) {
       body: JSON.stringify({ host: new URL(origin).host, key: KEY, urlList }),
       signal: AbortSignal.timeout(10_000),
     });
+    if (!response.ok) throw new Error(`HTTP ${response.status}, ${urlList.length} page(s) not announced`);
     console.log(`IndexNow: ${urlList.length} page(s) announced, HTTP ${response.status}`);
   } catch (error) {
     console.warn(`IndexNow skipped: ${error.message}`);
